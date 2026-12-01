@@ -7,6 +7,68 @@ tags: text-entry gesture-typing xr
 categories: papers
 thumbnail: /assets/img/publication_preview/Gesture2Text.jpg
 related_posts: false
+paper_post: true
+paper:
+  kind: Journal article
+  venue: IEEE TVCG 2024 (ISMAR '24)
+  authors: Junxiao Shen, Khadija Khaldi, Enmin Zhou, Hemant Bhaskar Surale, Amy Karlson
+  affiliation: Reality Labs Research, Meta; University of Bristol
+  venue_full: IEEE Transactions on Visualization and Computer Graphics (presented at IEEE ISMAR 2024)
+  links:
+    - { label: PDF, url: /assets/pdf/Gesture2Text.pdf, local: true }
+    - { label: IEEE Xplore, url: "https://doi.org/10.1109/TVCG.2024.3456198" }
+    - { label: All publications, url: "/publications/#shen2024Gesture2Text", local: true }
+tldr: One decoder, pre-trained only on phone and synthetic swipes, reached 90.4% Top-4 word accuracy on four AR and VR keyboards it had never seen, 37.2 points above the SHARK² decoder in Top-1 accuracy.
+glance:
+  - { value: "90.4%", label: "Top-4 accuracy on four unseen XR keyboards" }
+  - { value: "+37.2", label: "Top-1 points over SHARK², the usual XR decoder" }
+  - { value: "4 MB", label: "model size after quantization" }
+  - { value: "97 ms", label: "to decode a swipe on Quest 3" }
+abstract: >-
+  Text entry with word-gesture keyboards (WGK) is emerging as a popular method and becoming a key interaction for Extended Reality (XR). However, the diversity of interaction modes, keyboard sizes, and visual feedback in these environments introduces divergent word-gesture trajectory data patterns, thus leading to complexity in decoding trajectories into text. Template-matching decoding methods, such as SHARK<sup>2</sup> [32], are commonly used for these WGK systems because they are easy to implement and configure. However, these methods are susceptible to decoding inaccuracies for noisy trajectories. While conventional neural-network-based decoders (neural decoders) trained on word-gesture trajectory data have been proposed to improve accuracy, they have their own limitations: they require extensive data for training and deep-learning expertise for implementation. To address these challenges, we propose a novel solution that combines ease of implementation with high decoding accuracy: a generalizable neural decoder enabled by pre-training on large-scale coarsely discretized word-gesture trajectories. This approach produces a ready-to-use WGK decoder that is generalizable across mid-air and on-surface WGK systems in augmented reality (AR) and virtual reality (VR), which is evident by a robust average Top-4 accuracy of 90.4% on four diverse datasets. It significantly outperforms SHARK<sup>2</sup> with a 37.2% enhancement and surpasses the conventional neural decoder by 7.4%. Moreover, the <em>Pre-trained Neural Decoder</em>'s size is only 4 MB after quantization, without sacrificing accuracy, and it can operate in real-time, executing in just 97 milliseconds on Quest 3.
+jump:
+  - { id: see-it-work, label: See it work }
+  - { id: how-the-decoder-works, label: How it works }
+  - { id: what-we-found, label: Findings }
+  - { id: what-this-means, label: What this means }
+  - { id: limitations, label: Limitations }
+  - { id: study-blueprints, label: Study blueprints }
+  - { id: cite-this-paper, label: Cite }
+charts:
+  adkc:
+    title: Average distance from touch points to key centres
+    max: 0.17
+    note: On a keyboard scaled to unit width (Table 1). The spread of touch points, measured as the major axis of each key's 95% ellipse, followed the same order, from 0.045 for VR pinch to 0.27 on the phone.
+    bars:
+      - { label: Phone (training data), value: 0.15, tone: alt }
+      - { label: On-surface, value: 0.12 }
+      - { label: AR poke, value: 0.042 }
+      - { label: VR poke, value: 0.03, display: "0.030" }
+      - { label: VR pinch, value: 0.028 }
+  enc:
+    title: Top-1 accuracy on the on-surface keyboard, by input design
+    unit: "%"
+    max: 100
+    note: Tables 4 and 5. Squares did slightly better than ellipses on average, though not significantly, and are cheaper to compute. One-hot beat integer encoding on all four keyboards.
+    bars:
+      - { label: "One-hot, square regions (ours)", value: 83.0, display: "83.0", tone: best }
+      - { label: "One-hot, ellipse regions", value: 83.2, tone: alt }
+      - { label: "Integer encoding", value: 64.2, tone: worst }
+cite:
+  text: >-
+    Junxiao Shen, Khadija Khaldi, Enmin Zhou, Hemant Bhaskar Surale, and Amy Karlson. 2024. Gesture2Text: A Generalizable Decoder for Word-Gesture Keyboards in XR Through Trajectory Coarse Discretization and Pre-Training. <em>IEEE Transactions on Visualization and Computer Graphics</em> 30, 11 (November 2024), 7118-7128. <a href="https://doi.org/10.1109/TVCG.2024.3456198">https://doi.org/10.1109/TVCG.2024.3456198</a>
+  bibtex: |
+    @article{shen2024Gesture2Text,
+      title     = {Gesture2Text: A Generalizable Decoder for Word-Gesture Keyboards in XR Through Trajectory Coarse Discretization and Pre-Training},
+      author    = {Shen, Junxiao and Khaldi, Khadija and Zhou, Enmin and Surale, Hemant Bhaskar and Karlson, Amy},
+      journal   = {IEEE Transactions on Visualization and Computer Graphics},
+      volume    = {30},
+      number    = {11},
+      pages     = {7118--7128},
+      year      = {2024},
+      publisher = {IEEE},
+      doi       = {10.1109/TVCG.2024.3456198}
+    }
 _styles: |
   .qp-fig { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin: 1.5rem 0 0; }
   .qp-fig svg { flex: 1 1 380px; min-width: 0; max-width: 540px; height: auto; }
@@ -17,63 +79,38 @@ _styles: |
   .qp-fig .qp-muted { fill: var(--global-text-color-light); }
   .qp-fig path, .qp-fig polyline, .qp-fig line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
   .qp-fig .qp-pointer { stroke: var(--global-theme-color); stroke-width: 2.5; }
-  .qp-fig .qp-gaze { stroke: #e07b39; stroke-width: 2.5; }
-  .qp-fig .qp-head { stroke: #8e6fd1; stroke-width: 2.5; }
-  .qp-fig .qp-hand { stroke: #2e9e6a; stroke-width: 2.5; }
-  .qp-fig .qp-dashed { stroke-dasharray: 5 4; }
   .qp-fig .t-pointer { fill: var(--global-theme-color); }
-  .qp-fig .t-gaze { fill: #e07b39; }
-  .qp-fig .t-head { fill: #8e6fd1; }
-  .qp-fig .t-hand { fill: #2e9e6a; }
-  .qp-fig .qp-guide { stroke: var(--global-text-color-light); stroke-width: 1; stroke-dasharray: 3 4; opacity: 0.7; }
-  .qp-fig .qp-axis { stroke: var(--global-text-color-light); stroke-width: 1; }
   .qp-fig .qp-frame { stroke: var(--global-text-color-light); stroke-width: 1; fill: none; opacity: 0.6; }
   .qp-fig .qp-link { stroke: var(--global-text-color-light); stroke-width: 1; opacity: 0.8; }
-  .qp-fig .qp-ring { stroke: var(--global-text-color); stroke-width: 1.5; fill: none; }
   .qp-fig .qp-key { stroke: var(--global-text-color-light); stroke-width: 1; fill: none; }
   .qp-fig .qp-hit { fill: var(--global-theme-color); fill-opacity: 0.15; }
   .qp-fig .qp-cell { stroke: var(--global-text-color-light); stroke-width: 1; fill: none; }
   .qp-fig .qp-dot { fill: var(--global-theme-color); }
-  .qp-fig .qp-start { fill: #2e9e6a; }
-  .qp-fig .qp-end { stroke: #2e9e6a; stroke-width: 2; fill: none; }
   .qp-fig .qp-arrowhead { fill: var(--global-text-color-light); }
-  .qp-header { text-align: center; margin-bottom: 1.5rem; }
-  pre.highlight { white-space: pre-wrap; word-break: break-word; }
-  .qp-links { margin-top: 0.75rem; }
-  .qp-links a.btn { color: var(--global-text-color); border: 1px solid var(--global-text-color); padding: 0.25rem 1rem; margin: 0.2rem; }
-  .qp-links a.btn:hover { color: var(--global-theme-color); border-color: var(--global-theme-color); }
 ---
 
-<div class="qp-header">
-Junxiao Shen<sup>1,2</sup>, Khadija Khaldi<sup>1</sup>, Enmin Zhou<sup>1</sup>, Hemant Bhaskar Surale<sup>1</sup>, Amy Karlson<sup>1</sup><br>
-<sup>1</sup>Reality Labs Research, Meta &nbsp;&middot;&nbsp; <sup>2</sup>University of Bristol<br>
-<em>Journal article · IEEE Transactions on Visualization and Computer Graphics (presented at IEEE ISMAR 2024)</em>
-<div class="qp-links">
-<a href="{{ '/assets/pdf/Gesture2Text.pdf' | relative_url }}" class="btn btn-sm z-depth-0" role="button">PDF</a>
-<a href="https://doi.org/10.1109/TVCG.2024.3456198" class="btn btn-sm z-depth-0" role="button">IEEE Xplore</a>
-<a href="{{ '/publications/' | relative_url }}#shen2024Gesture2Text" class="btn btn-sm z-depth-0" role="button">Publication</a>
-<a href="#bibtex" class="btn btn-sm z-depth-0" role="button">BibTeX</a>
+{% include pp/hero.html %}
+{% include pp/jump.html %}
+
+## See it work
+
+<p class="pp-lede">Swipe typing now shows up all over XR: poking a virtual keyboard, pinching to drag a cursor across it, or swiping on a surface. Each mode leaves differently shaped swipes, so a decoder trained on one rarely transfers; ours first snaps every swipe to coarse key regions, so one pre-trained model can read them all.</p>
+
+{% include demos/one-swipe-decoder-for-many-xr-keyboards.html %}
+
+We pre-trained the decoder once on phone and synthetic swipes, then tested it with leave-one-subject-out evaluation on four XR keyboards it had never seen. We compared it with SHARK², the template-matching decoder most XR gesture keyboards use, and with a conventional neural decoder that has the same architecture but reads raw coordinates. Junxiao Shen (Reality Labs Research, Meta and University of Bristol) led the work.
+
+<details class="pp-more"><summary>The five keyboards and the datasets behind them</summary><div class="pp-more-body">
+<p>Three of the four XR datasets were collected for this work. For mid-air poking and pinching in VR, 200 volunteers (100 women, 100 men) typed at home on a retail Quest 2, about 30 minutes per condition. For on-surface swiping, 100 volunteers typed 160 words each on a Sensel touchpad, with the keyboard shown on a monitor, in sessions of about an hour. The AR poking data came from two earlier HoloLens 2 studies.</p>
+<div class="pp-figrow">
+<figure><img src="{{ '/assets/img/blog/one-swipe-decoder-for-many-xr-keyboards/fig1-teaser.png' | relative_url }}" alt="Illustrations of a person swiping on a phone, poking a mid-air keyboard in AR, poking and pinching mid-air keyboards in VR, and swiping on a surface, above colored ellipses showing how touch points spread around each key on each keyboard." loading="lazy"><figcaption>The five keyboards: phone, mid-air poke in AR, mid-air poke in VR, mid-air pinch in VR, and on-surface. Bottom row: how touch points spread around each key.</figcaption></figure>
+<figure><img src="{{ '/assets/img/blog/one-swipe-decoder-for-many-xr-keyboards/fig2-discretization.png' | relative_url }}" alt="A swipe drawn as a blue curve over a gray QWERTY keyboard, and an arrow to the same swipe shown as blue squares on a grid of overlapping gray squares that are larger than the keys." loading="lazy"><figcaption>Discretization turns a continuous swipe into a sequence of coarse "pixels" larger than the keys.</figcaption></figure>
 </div>
-</div>
+</div></details>
 
-{% include figure.html path="assets/img/blog/one-swipe-decoder-for-many-xr-keyboards/fig1-teaser.png" class="img-fluid rounded z-depth-1" alt="Illustrations of a person swiping on a phone, poking a mid-air keyboard in AR, poking and pinching mid-air keyboards in VR, and swiping on a surface, above colored ellipses showing how touch points spread around each key on each keyboard." %}
-<div class="caption">Five word-gesture keyboards: (a) mobile phone, (b) mid-air poke in AR, (c) mid-air poke in VR, (d) mid-air pinch in VR, and (e) on-surface. The bottom row shows how touch points spread around each key; every system leaves a different pattern. Figure from the paper.</div>
+## How the decoder works
 
-## Quick facts
-
-Swipe typing (word-gesture typing) now shows up all over XR: poking a virtual keyboard, pinching to drag a ray across it, or swiping on a surface. Each mode produces differently shaped swipes, which makes a neural decoder trained on one system hard to reuse on another. Led by Junxiao Shen (Reality Labs Research, Meta and University of Bristol), we built one decoder that works across them by turning each swipe into a coarse sequence of key regions before decoding. Overall, our work contributes:
-
-1. **Trajectory coarse discretization**, which makes it possible to pre-train a word-gesture neural decoder that generalizes to on-surface and mid-air keyboards in AR and VR. The resulting Pre-trained Neural Decoder is fast, easy to deploy, and needs no extra data collection for training or fine-tuning.
-2. **A validation on four AR/VR keyboard datasets** (three of them collected for this work), where the Pre-trained Neural Decoder reached 90.4% Top-4 word accuracy and performed significantly better than conventional decoders.
-3. **A real-time test on Quest 3**: after quantization the model is 4 MB and decodes with a latency of about 97 ms.
-
-## Abstract
-
-Text entry with word-gesture keyboards (WGK) is emerging as a popular method and becoming a key interaction for Extended Reality (XR). However, the diversity of interaction modes, keyboard sizes, and visual feedback in these environments introduces divergent word-gesture trajectory data patterns, thus leading to complexity in decoding trajectories into text. Template-matching decoding methods, such as SHARK<sup>2</sup> [32], are commonly used for these WGK systems because they are easy to implement and configure. However, these methods are susceptible to decoding inaccuracies for noisy trajectories. While conventional neural-network-based decoders (neural decoders) trained on word-gesture trajectory data have been proposed to improve accuracy, they have their own limitations: they require extensive data for training and deep-learning expertise for implementation. To address these challenges, we propose a novel solution that combines ease of implementation with high decoding accuracy: a generalizable neural decoder enabled by pre-training on large-scale coarsely discretized word-gesture trajectories. This approach produces a ready-to-use WGK decoder that is generalizable across mid-air and on-surface WGK systems in augmented reality (AR) and virtual reality (VR), which is evident by a robust average Top-4 accuracy of 90.4% on four diverse datasets. It significantly outperforms SHARK<sup>2</sup> with a 37.2% enhancement and surpasses the conventional neural decoder by 7.4%. Moreover, the *Pre-trained Neural Decoder*'s size is only 4 MB after quantization, without sacrificing accuracy, and it can operate in real-time, executing in just 97 milliseconds on Quest 3.
-
-## The idea: snap the swipe to keys, then pre-train once
-
-Most decoders read a swipe as a sequence of x, y coordinates. Those coordinates depend on the keyboard's size, the input mode, and how noisy the tracking is, so a swipe on a phone and the same swipe in a headset look quite different. Instead, we assign each point of the swipe to a coarse region around a key and give the decoder a sequence of one-hot key vectors. The input then lives in the same discrete space as the output (letters), and small offsets in where the finger or cursor went stop mattering.
+Most decoders read a swipe as x, y coordinates, which depend on the keyboard's size, the input mode and the tracking noise. We instead assign each point of the swipe to a square region around a key, larger than the key itself, and give the decoder a sequence of one-hot key vectors. The input then lives in the same discrete space as the output (letters), so small offsets in where the finger or cursor went stop mattering.
 
 <div class="qp-fig">
 <svg viewBox="0 0 440 300" role="img" aria-label="A swipe of the word the on a QWERTY keyboard. Twelve sample points along the path are each snapped to the key region they fall in, giving the sequence t y y h h h g g f r r e. Each cell of that sequence is one-hot encoded and fed to a BiLSTM decoder with CTC beam search, which outputs the word the.">
@@ -200,56 +237,61 @@ Most decoders read a swipe as a sequence of x, y coordinates. Those coordinates 
   <text class="qp-bold t-pointer" x="268" y="292" text-anchor="end">89.5%</text>
 </svg>
 </div>
-<div class="caption">The keyboard view shows a swipe of "the" resampled into points (12 shown here). Each point is assigned to a key region (tinted keys), so the decoder reads a sequence of keys instead of raw coordinates; passing over y, g, f, and r is fine, because the network learns which keys were intended. The pipeline view shows the payoff: the decoder is pre-trained once on phone and synthetic swipes and then used without fine-tuning on four XR keyboards.</div>
+<div class="caption">Left: a swipe of "the" resampled into points (12 shown). Each point is assigned to a key region (tinted keys), so the decoder reads a sequence of keys instead of raw coordinates; passing over y, g, f and r is fine, because the network learns which keys were intended. Right: the decoder is pre-trained once on phone and synthetic swipes, then used without fine-tuning on four XR keyboards.</div>
 
-## The decoder
+We sized the regions from how widely touch points spread around keys in the phone data. The decoder is two stacked bidirectional LSTM layers (hidden size 222) and a CTC beam search, chosen from a sweep of over 100 configurations while keeping the model under 5 MB. We pre-trained it on 95,649 swipes from the public How We Swipe phone dataset plus 100,000 synthetic swipes from a GAN trained on that same data: 32,347 unique words and no XR data at all.
 
-**Discretization.** We divide the keyboard into square regions, one per key, each larger than the key itself. The region size comes from how widely touch points spread around keys in the phone dataset, and the larger "pixels" make the input more tolerant of spatial noise and ambiguity. A mapping function assigns each trajectory point to its region, and the resulting sequence is one-hot encoded.
+## What we found
 
-{% include figure.html path="assets/img/blog/one-swipe-decoder-for-many-xr-keyboards/fig2-discretization.png" class="img-fluid rounded z-depth-1" alt="A swipe drawn as a blue curve over a gray QWERTY keyboard, and an arrow to the same swipe shown as blue squares on a grid of overlapping gray squares that are larger than the keys." %}
-<div class="caption">Discretization turns a continuous swipe into a sequence of coarse "pixels" that are larger than the keys, to absorb ambiguous and noisy input. Figure from the paper.</div>
+<div class="pp-findings">
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">1</span><h3 id="finding-fingerprint">Every XR keyboard leaves a different fingerprint</h3></div>
+<p>AR poking put touch points farther from key centres than VR poking or pinching, which we attribute to less accurate hand tracking on HoloLens 2 and to the lack of hand occlusion in optical see-through AR. Phone and on-surface swipes strayed farther still, a fat-finger effect of small touch surfaces. Shapes differed too: VR swipes were straighter and on-surface swipes the most curved.</p>
+{% include pp/bars.html chart=page.charts.adkc %}
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">2</span><h3 id="finding-baselines">One pre-trained decoder beat both baselines out of the box</h3></div>
+<p>Without any data from the four XR keyboards, the decoder averaged 83.3% Top-1 and 90.4% Top-4 accuracy across them. Adding a bigram language model and auto-correction raised the average Top-1 accuracy to 94.5%.</p>
+<div class="pp-pair">
+<div class="pp-stat is-good"><span class="pp-v">90.4%</span><span class="pp-l">average Top-4 accuracy</span></div>
+<div class="pp-stat"><span class="pp-v">83.3%</span><span class="pp-l">average Top-1 accuracy</span></div>
+<div class="pp-stat"><span class="pp-v">+37.2</span><span class="pp-l">Top-1 points over SHARK² (+37.6 in Top-4)</span></div>
+<div class="pp-stat"><span class="pp-v">+7.4</span><span class="pp-l">Top-1 points over the conventional neural decoder (+6.9 in Top-4)</span></div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">3</span><h3 id="finding-finetune">Fine-tuning helps, but only a little</h3></div>
+<p>Fine-tuning on each keyboard's training split raised Top-1 accuracy, but by much less than the gap to either baseline. For research use, the pre-trained decoder can be dropped in as is.</p>
+<div class="pp-pair">
+<div class="pp-stat"><span class="pp-v">+3.4</span><span class="pp-l">Top-1 points from fine-tuning, on average</span></div>
+<div class="pp-stat"><span class="pp-v">85.1 → 88.0%</span><span class="pp-l">VR poke, before and after fine-tuning</span></div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">4</span><h3 id="finding-encoding">The encoding matters more than the region shape</h3></div>
+<p>Integer encoding implies an order between keys that does not exist, and it cost up to 18.8 points. Swapping the LSTM for a transformer kept Top-1 accuracy below 60%. After quantization the model is 4 MB and decodes in 97 ms on Quest 3, with Top-1 accuracy unchanged.</p>
+{% include pp/bars.html chart=page.charts.enc %}
+</div>
+</div>
 
-**Pre-training data.** 95,649 swipes from the public "How We Swipe" phone dataset (1,338 users), plus 100,000 synthetic swipes from a GAN-based generator trained on that same phone data: 32,347 unique words in total. No XR data is used.
+<details class="pp-more"><summary>See the paper's curvature plot and the "quickly" example</summary><div class="pp-more-body">
+<div class="pp-figrow">
+<figure><img src="{{ '/assets/img/blog/one-swipe-decoder-for-many-xr-keyboards/fig5-curvature.png' | relative_url }}" alt="Box plots of trajectory curvature for five datasets. VR poke and VR pinch have lower medians with wide ranges; on-surface is highest." loading="lazy"><figcaption>Curvature of swipes in the five datasets.</figcaption></figure>
+<figure><img src="{{ '/assets/img/blog/one-swipe-decoder-for-many-xr-keyboards/fig6-quickly.png' | relative_url }}" alt="Four panels for the word quickly: the raw swipe on a QWERTY keyboard, a heatmap of the conventional decoder's letter probabilities over time, a heatmap of the one-hot coarse input, and a heatmap of the pre-trained decoder's letter probabilities." loading="lazy"><figcaption>Decoding "quickly": the conventional decoder outputs only "quick"; ours outputs "quickly". The one-hot input (c) has the same shape as the output.</figcaption></figure>
+</div>
+</div></details>
 
-**Model.** Two stacked bidirectional LSTM layers (hidden size 222, dropout 0.3), a fully connected layer, and a CTC beam-search decoder that turns per-time-step letter probabilities into word candidates. We picked this configuration from a sweep of over 100 configurations while keeping the model under 5 MB.
+## What this means
 
-## Evaluation
-
-**Keyboards.** Four XR keyboard systems that the decoder never saw in training: mid-air poking in AR (public HoloLens 2 data from two earlier studies, 25,513 swipes), mid-air poking and mid-air pinching in VR (Quest 2, about 51,400 swipes each), and on-surface swiping on a Sensel touchpad with the keyboard shown on a monitor (33,594 swipes).
-
-**Participants.** For the VR datasets, 200 volunteers (100 women, 100 men) typed at home on a retail Quest 2, about 30 minutes per condition. For the on-surface dataset, 100 volunteers typed 160 words each in sessions of about one hour.
-
-**Baselines.** SHARK<sup>2</sup>, the template-matching decoder most XR gesture keyboards use, and a conventional neural decoder with the same architecture as ours but raw Cartesian coordinates as input. We used leave-one-subject-out testing.
-
-**Measures.** Top-1 and Top-4 word accuracy: how often the intended word is the first suggestion, or among the first four.
-
-## What do we learn?
-
-### 1. Every XR keyboard leaves a different fingerprint
-
-On a unit-width keyboard, touch points for AR mid-air poking sat farther from key centers (0.042 on average) than for VR poking (0.030) or VR pinching (0.028). We attribute this to less accurate hand tracking on HoloLens 2 and to the lack of hand occlusion in optical see-through AR. Phone and on-surface swipes landed farther from key centers still (0.15 and 0.12) and spread more widely (0.27 and 0.23), a "fat finger" effect of small touch surfaces. The shapes differ too: VR swipes were straighter and more varied, and on-surface swipes were the most curved.
-
-{% include figure.html path="assets/img/blog/one-swipe-decoder-for-many-xr-keyboards/fig5-curvature.png" class="img-fluid rounded z-depth-1 mx-auto d-block" alt="Box plots of trajectory curvature for five datasets. Mobile Phone and AR poke sit around 165 to 168; VR poke and VR pinch have lower medians around 157 with wide ranges; On-surface is highest, near 177, with a very narrow range." %}
-<div class="caption">Curvature of swipes in the five datasets. Figure from the paper.</div>
-
-### 2. One pre-trained decoder beats both baselines out of the box
-
-Averaged over the four XR datasets, the Pre-trained Neural Decoder reached 83.3% Top-1 and 90.4% Top-4 accuracy without any data from those keyboards. That is 37.2 percentage points above SHARK<sup>2</sup> in Top-1 accuracy (37.6 in Top-4) and 7.4 points above the conventional neural decoder (6.9 in Top-4). Top-4 accuracy was 89.8% for AR poking, 91.9% for VR poking, 90.2% for VR pinching, and 89.5% on-surface. Adding a bigram language model and auto-correction raised the average Top-1 accuracy to 94.5%.
-
-{% include figure.html path="assets/img/blog/one-swipe-decoder-for-many-xr-keyboards/fig6-quickly.png" class="img-fluid rounded z-depth-1" alt="Four panels for the word quickly: the raw swipe on a QWERTY keyboard, a heatmap of the conventional decoder's letter probabilities over time, a heatmap of the one-hot coarse input, and a heatmap of the pre-trained decoder's letter probabilities." %}
-<div class="caption">Decoding "quickly". (a) The raw swipe. (b) The conventional neural decoder, which reads coordinates, outputs only "quick". (c) The one-hot coarse input, which has the same shape as the output. (d) The Pre-trained Neural Decoder outputs "quickly". Red cells mark confident letters at each time step. Figure from the paper.</div>
-
-### 3. Fine-tuning helps, but only a little
-
-Fine-tuning on each dataset's training split raised Top-1 accuracy by 3.4 points on average (for example, from 85.1% to 88.0% for VR poking). That gain is much smaller than the gap between the pre-trained decoder and either baseline, so for research use the pre-trained decoder can be dropped in as is.
-
-### 4. The encoding matters more than the region shape
-
-One-hot encoding beat integer encoding on every dataset (83.0% vs 64.2% Top-1 on-surface, for example), likely because integers imply an order between keys that does not exist. Square and elliptical regions performed about the same, so we kept squares because they are cheaper to compute. Replacing the LSTM with a transformer kept Top-1 accuracy below 60%. After quantization, the model is 4 MB and runs with a latency of 97 ms on Quest 3, with Top-1 word accuracy unchanged.
+<div class="pp-use">
+<div class="pp-use-card is-yes"><p class="pp-use-k">For keyboard builders</p><ul><li><b>Drop in the pre-trained decoder</b>: no XR data collection and no fine-tuning.</li><li><b>Real time on a headset</b>: 4 MB and 97 ms on Quest 3.</li><li><b>Add a language model</b> for higher accuracy (94.5% Top-1 with a bigram model and auto-correction).</li></ul></div>
+<div class="pp-use-card is-next"><p class="pp-use-k">For decoder research</p><ul><li><b>Put the input in the output's space</b>: one-hot key regions let a model trained on phones transfer to XR.</li><li><b>Beyond swipes</b>: the same discretization could carry over to touch-typing decoders and other continuous input, such as eye tracking.</li></ul></div>
+<div class="pp-use-card is-no"><p class="pp-use-k">Not covered yet</p><ul><li><b>Other layouts</b> such as Metropolis, OPTI or Dvorak.</li><li><b>Curved keyboards</b> and gaze-based swiping were not tested.</li><li><b>Transformer decoders</b> stayed below 60% Top-1 with this much data.</li></ul></div>
+</div>
 
 ## Limitations
 
-The decoder is built for QWERTY and may not work out of the box on other layouts such as Metropolis, OPTI, or Dvorak, because discretization assumes the QWERTY key arrangement. We validated it on four keyboard systems but did not test less common designs, such as curved keyboards or eye-gaze-based gesture typing. A transformer-based decoder performed poorly, likely because of too little training data; training one on a larger combined dataset is future work.
+<div class="pp-note"><p>The decoder is built for QWERTY: discretization assumes its key arrangement, so it may not work out of the box on other layouts. We validated it on four keyboard systems but not on less common designs, such as curved keyboards or eye-gaze-based gesture typing. A transformer-based decoder performed poorly, likely because of too little training data; training one on a larger combined dataset is future work.</p></div>
 
 ## Study blueprints
 
@@ -257,31 +299,10 @@ How we designed, ran and analysed each of the 2 studies, in enough detail to fol
 
 {% include blueprints/one-swipe-decoder-for-many-xr-keyboards.html %}
 
-## Publication
+## Cite this paper
 
-Junxiao Shen, Khadija Khaldi, Enmin Zhou, Hemant Bhaskar Surale, and Amy Karlson. 2024. Gesture2Text: A Generalizable Decoder for Word-Gesture Keyboards in XR Through Trajectory Coarse Discretization and Pre-Training. *IEEE Transactions on Visualization and Computer Graphics* 30, 11 (November 2024), 7118-7128. [https://doi.org/10.1109/TVCG.2024.3456198](https://doi.org/10.1109/TVCG.2024.3456198)
+{% include pp/cite.html %}
 
-### BibTeX
+<p class="pp-contact">Questions? Contact Junxiao Shen (Reality Labs Research, Meta and University of Bristol) or email Hemant Bhaskar Surale at hemant.surale [at] gmail.com. The same team also built a ring for gesture typing on AR glasses: <a href="{{ '/blog/2024/typing-in-mid-air-with-a-ring/' | relative_url }}">typing in mid-air with a ring</a>.</p>
 
-```bibtex
-@article{shen2024Gesture2Text,
-  title     = {Gesture2Text: A Generalizable Decoder for Word-Gesture Keyboards in XR Through Trajectory Coarse Discretization and Pre-Training},
-  author    = {Shen, Junxiao and Khaldi, Khadija and Zhou, Enmin and Surale, Hemant Bhaskar and Karlson, Amy},
-  journal   = {IEEE Transactions on Visualization and Computer Graphics},
-  volume    = {30},
-  number    = {11},
-  pages     = {7118--7128},
-  year      = {2024},
-  publisher = {IEEE},
-  doi       = {10.1109/TVCG.2024.3456198}
-}
-```
-
-## Contact
-
-Questions? Feel free to contact:
-
-- **Junxiao Shen**, Reality Labs Research, Meta and University of Bristol
-- **Hemant Bhaskar Surale**, Reality Labs Research, Meta: hemant.surale [at] gmail.com
-
-<p class="caption">Figures are from the paper (© 2024 IEEE) and are reproduced here by the authors.</p>
+<p class="caption">Figures from the paper © 2024 IEEE, reproduced by the authors.</p>

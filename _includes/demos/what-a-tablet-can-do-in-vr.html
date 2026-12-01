@@ -1,0 +1,221 @@
+<div class="pp-demo" id="tiv">
+<style>
+#tiv .t-mv { transform-origin: 0 0; transform-box: view-box; transition: transform 0.8s ease, opacity 0.5s ease; }
+#tiv .t-grid { stroke: var(--pp-muted); stroke-width: 1; opacity: 0.45; }
+#tiv .t-ft, #tiv .t-fl, #tiv .t-fr { stroke: var(--global-text-color); stroke-width: 1.2; stroke-linejoin: round; }
+#tiv .t-ft { fill: color-mix(in srgb, var(--global-text-color) 8%, var(--global-bg-color)); }
+#tiv .t-fl { fill: color-mix(in srgb, var(--global-text-color) 20%, var(--global-bg-color)); }
+#tiv .t-fr { fill: color-mix(in srgb, var(--global-text-color) 32%, var(--global-bg-color)); }
+#tiv .t-ft.is-face { fill: var(--global-theme-color); }
+#tiv .is-sel polygon { stroke: var(--global-theme-color); stroke-width: 3; }
+#tiv .is-hov polygon { stroke: var(--pp-good); stroke-width: 3; stroke-dasharray: 5 3; }
+#tiv .t-ax { stroke: var(--pp-mode); stroke-width: 3; stroke-linecap: round; fill: none; }
+#tiv .t-axl { fill: var(--pp-mode); font-weight: 600; font-size: 14px; }
+#tiv .t-axd { fill: var(--pp-mode); }
+#tiv .t-frame { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2.5; }
+#tiv .t-scr { fill: var(--pp-faint); }
+#tiv .t-ln { stroke: var(--pp-muted); stroke-width: 1.5; fill: none; }
+#tiv .pp-demo-stage { max-height: 330px; }
+#tiv .t-key { fill: color-mix(in srgb, var(--global-text-color) 22%, transparent); }
+#tiv .t-ray { stroke: var(--global-theme-color); stroke-width: 2.5; stroke-dasharray: 7 5; }
+#tiv .t-touch { fill: var(--global-theme-color); stroke: var(--global-bg-color); stroke-width: 2; }
+#tiv .t-corner { fill: var(--pp-good); }
+#tiv .t-icon { fill: var(--global-theme-color); }
+#tiv .t-hand { color: color-mix(in srgb, var(--global-text-color) 72%, transparent); }
+#tiv .t-hand rect { fill: currentColor; }
+#tiv .t-hand polyline { fill: none; stroke: currentColor; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; }
+#tiv .t-note rect { fill: var(--global-bg-color); stroke: var(--global-theme-color); stroke-width: 1.5; }
+#tiv .t-small { fill: var(--pp-muted); font-size: 12px; }
+#tiv .tiv-dims { margin: 0.35rem 0 0; font-size: 0.8rem; color: var(--pp-muted); }
+#tiv .tiv-ch { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: flex-end; margin: 0.3rem 0 0.2rem; }
+#tiv .tiv-ch i { font-style: normal; font-size: 0.75rem; padding: 0.05rem 0.5rem; border-radius: 999px; border: 1px solid var(--global-divider-color); color: var(--pp-muted); }
+#tiv .tiv-ch i.is-on { color: var(--global-bg-color); background: var(--global-theme-color); border-color: var(--global-theme-color); }
+#tiv .tiv-ch i.is-on[data-c="P"] { background: var(--global-text-color); border-color: var(--global-text-color); }
+#tiv .tiv-ch i.is-on[data-c="H"] { background: var(--pp-good); border-color: var(--pp-good); }
+#tiv .tiv-nav .pp-demo-play + .pp-demo-play { margin-left: 0.3rem; }
+@media (max-width: 576px) { #tiv .tiv-ch { justify-content: flex-start; } }
+@media (prefers-reduced-motion: reduce) { #tiv .t-mv { transition: none !important; } }
+</style>
+<div class="pp-demo-tabs" role="group" aria-label="Choose an interaction">
+<button type="button" data-t="create" aria-pressed="true">Create</button>
+<button type="button" data-t="select" aria-pressed="false">Select</button>
+<button type="button" data-t="del" aria-pressed="false">Delete</button>
+<button type="button" data-t="xform" aria-pressed="false">Transform</button>
+<button type="button" data-t="slice" aria-pressed="false">Slice</button>
+<button type="button" data-t="extrude" aria-pressed="false">Extrude</button>
+<button type="button" data-t="nav" aria-pressed="false">Navigate</button>
+<button type="button" data-t="note" aria-pressed="false">Annotate</button>
+</div>
+<svg class="pp-demo-stage" viewBox="0 0 480 250" role="img" aria-label="Animated walkthrough of the TabletInVR vocabulary: a tracked tablet on the left, a cube and a distant cube on the right, and the dominant hand gesturing around them.">
+<g id="tiv-world" class="t-mv">
+<g id="tiv-grid"></g>
+<g id="tiv-far" transform="translate(432,58) scale(0.55)"></g>
+<g id="tiv-cube" class="t-mv"><g id="tiv-cs" class="t-mv"><g id="tiv-lo"></g><g id="tiv-ext" class="t-mv"></g><g id="tiv-up" class="t-mv"></g></g><g id="tiv-axes"></g></g>
+<g id="tiv-nw" class="t-mv" transform="translate(300,212) scale(0.5)"></g>
+<g id="tiv-na" class="t-mv" transform="translate(262,58) scale(0.45)"></g>
+<g id="tiv-note" class="t-mv t-note"><rect x="214" y="96" width="64" height="26" rx="4"/><text class="t-small" x="246" y="114" text-anchor="middle">note</text></g>
+</g>
+<g id="tiv-ray" class="t-mv"><line class="t-ray" x1="0" y1="0" x2="100" y2="0"/></g>
+<g id="tiv-tab" class="t-mv">
+<rect class="t-frame" x="-42" y="-58" width="84" height="116" rx="8"/>
+<rect class="t-scr" x="-36" y="-50" width="72" height="100" rx="3"/>
+<g id="tiv-vp" class="t-mv"><line class="t-ln" x1="-34" y1="14" x2="34" y2="14"/></g>
+<g id="tiv-list" class="t-mv" transform="scale(-1,1)"></g>
+<rect id="tiv-icon" class="t-mv t-icon" x="-6" y="-46" width="12" height="12" rx="2"/>
+<g id="tiv-kb" class="t-mv"></g>
+<circle class="t-corner" cx="42" cy="-58" r="5"/>
+<g id="tiv-tc"></g>
+</g>
+<g id="tiv-hand" class="t-mv t-hand"></g>
+</svg>
+<div class="pp-demo-readout">
+<div><span class="pp-k" id="tiv-k"></span><p class="pp-how" id="tiv-how"></p><p class="tiv-dims" id="tiv-dims"></p></div>
+<div class="pp-cost"><span class="pp-k">Input used</span><span class="tiv-ch"><i data-c="T">Touch</i><i data-c="P">Tablet pose</i><i data-c="H">Mid-air hand</i></span>
+<span class="tiv-nav"><button type="button" class="pp-demo-play" id="tiv-back">Back</button><button type="button" class="pp-demo-play" id="tiv-play">Pause</button><button type="button" class="pp-demo-play" id="tiv-next">Next</button></span></div>
+</div>
+</div>
+<p class="pp-demo-note">A step-through of the prototype's interaction vocabulary for 3D modeling, as described in the paper. The motion and layout are illustrative; the design dimensions under each step come from the paper's Table 3. Steps advance on their own; Back and Next step manually.</p>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("tiv");
+  if (!root) return;
+  function $(id) { return document.getElementById("tiv-" + id); }
+  function el(tag, a, parent) {
+    var e = document.createElementNS(NS, tag), k;
+    for (k in a) e.setAttribute(k, a[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  var FT = "0,-36 31,-18 0,0 -31,-18", FL = "-31,-18 0,0 0,36 -31,18", FR = "0,0 31,-18 31,18 0,36";
+  function cube(g) { el("polygon", { "class": "t-fl", points: FL }, g); el("polygon", { "class": "t-fr", points: FR }, g); return el("polygon", { "class": "t-ft", points: FT }, g); }
+  cube($("far")); cube($("ext")); cube($("nw")); cube($("na"));
+  var topF = cube($("up")), lo = $("lo");
+  el("polygon", { "class": "t-fl", points: "-31,0 0,18 0,36 -31,18" }, lo);
+  el("polygon", { "class": "t-fr", points: "0,18 31,0 31,18 0,36" }, lo);
+  el("polygon", { "class": "t-ft", points: "0,-18 31,0 0,18 -31,0" }, lo);
+  var i, g, grid = $("grid");
+  for (i = 0; i < 5; i++) el("line", { "class": "t-grid", x1: 200 + i * 10, y1: 192 + i * 13, x2: 480, y2: 192 + i * 13 }, grid);
+  for (i = 0; i < 7; i++) el("line", { "class": "t-grid", x1: 236 + i * 40, y1: 192, x2: 196 + i * 52, y2: 248 }, grid);
+  var AX = { x: [44, 26, 52, 36], y: [0, -54, 9, -48], z: [-40, 24, -52, 34] }, axes = {};
+  for (var a in AX) {
+    g = el("g", { "class": "t-mv" }, $("axes"));
+    el("line", { "class": "t-ax", x1: 0, y1: 0, x2: AX[a][0], y2: AX[a][1] }, g);
+    el("circle", { "class": "t-axd", cx: AX[a][0], cy: AX[a][1], r: 4 }, g);
+    el("text", { "class": "t-axl", x: AX[a][2], y: AX[a][3] + 5, "text-anchor": "middle" }, g).textContent = a;
+    axes[a] = g;
+  }
+  el("polygon", { "class": "t-ln", points: "0,-12 10,-6 10,6 0,12 -10,6 -10,-6" }, $("vp")); el("polyline", { "class": "t-ln", points: "-10,-6 0,0 10,-6" }, $("vp")); el("line", { "class": "t-ln", x1: 0, y1: 0, x2: 0, y2: 12 }, $("vp"));
+  for (i = 0; i < 3; i++) {
+    el("rect", { "class": "t-icon", x: -28, y: -36 + i * 26, width: 12, height: 12, rx: 2, opacity: 0.6 }, $("list"));
+    el("line", { "class": "t-ln", x1: -8, y1: -30 + i * 26, x2: 26, y2: -30 + i * 26 }, $("list"));
+  }
+  el("rect", { "class": "t-key", x: -32, y: -10, width: 64, height: 12, rx: 2 }, $("kb"));
+  for (i = 0; i < 18; i++) el("rect", { "class": "t-key", x: -32 + (i % 6) * 11, y: 8 + Math.floor(i / 6) * 11, width: 9, height: 9, rx: 1.5 }, $("kb"));
+  var dots = [];
+  for (i = 0; i < 5; i++) { dots.push(el("circle", { "class": "t-mv t-touch", r: 5.5 }, $("tc"))); }
+  var PH = {
+    open: [-12, -12, -14, -28, -17, -40, -4, -13, -4, -30, -5, -43, 4, -13, 5, -28, 6, -40, 12, -11, 14, -22, 16, -32, -16, 6, -28, -6, -33, -19],
+    pinch: [-12, -12, -18, -28, -26, -31, -4, -13, -5, -30, -7, -42, 4, -13, 5, -28, 6, -39, 12, -11, 14, -22, 16, -31, -16, 6, -29, -10, -27, -29],
+    point: [-12, -12, -13, -30, -14, -47, -4, -13, -4, -22, -3, -16, 4, -13, 4, -21, 5, -15, 12, -11, 12, -18, 12, -13, -16, 6, -25, -4, -27, -14],
+    knuckle: [-12, -12, -12, -21, -11, -15, -4, -13, -4, -22, -3, -16, 4, -13, 4, -21, 5, -15, 12, -11, 12, -18, 12, -13, -16, 6, -23, -4, -13, -9]
+  };
+  var hp = {};
+  for (var n in PH) {
+    g = el("g", { "class": "t-mv" }, $("hand")); hp[n] = g;
+    el("rect", { x: -17, y: -13, width: 34, height: 30, rx: 9 }, g);
+    for (i = 0; i < 30; i += 6) el("polyline", { points: PH[n].slice(i, i + 6).join(",") }, g);
+  }
+  var D3 = "D3 sit or stand", D4 = "D4 attention on the device", D6b = "D6 bimanual", D9c = "D9 continuous";
+  var TABS = {
+    create: { dims: "D1 tap on tablet · D2 dominant hand · D6 bimanual · D9 discrete", steps: [
+      { c: "Flip the tablet with the non-dominant hand and tap an object in the list on its back.", ch: "PT", tab: "flip", list: 1, tc: [[8, -30]] },
+      { c: "Its icon appears at the top of the tablet: creation mode is on. Point the ray at the floor grid and tap the screen to place the object there.", ch: "PT", icon: 1, ray: [25, 187], tc: [[4, 24]], nw: 1 },
+      { c: "Or pinch in mid-air with the dominant hand to create the object 50 cm in front of you.", ch: "H", icon: 1, nw: 1, na: 1, hand: [240, 104, "pinch"] },
+      { c: "Swipe in just over the screen to leave creation mode.", ch: "H", nw: 1, na: 1, hand: [112, 128, "open"] }] },
+    select: { dims: "D6 one or two hands · D8 interleaved · D10 direct and indirect · D11 physical and non-physical", steps: [
+      { c: "Far object: point the ray from the back of the tablet at it and tap the screen.", ch: "PT", ray: [-14.3, 305], tc: [[0, 10]], far: 1 },
+      { c: "Near object: pierce it with the highlighted corner of the tablet; the object under the corner lights up.", ch: "P", tab: "tilt", tp: [245, 159], cube: "hov" },
+      { c: "Then pinch with the other hand to select it.", ch: "PH", tab: "tilt", tp: [245, 159], cube: "sel", hand: [196, 70, "pinch"] },
+      { c: "Or tap the face of the object with the dominant hand.", ch: "H", cube: "sel", hand: [356, 172, "point"] },
+      { c: "Hold a knuckle posture while selecting to add more objects to the selection.", ch: "H", cube: "sel", far: 1, hand: [446, 94, "knuckle"] }] },
+    del: { dims: "D1 mid-air gesture · D6 unimanual · D8 interleaved", steps: [
+      { c: "Select the object, here with the ray and a tap.", ch: "PT", ray: [1.4, 172], tc: [[0, 10]], cube: "sel" },
+      { c: "Swipe in with the dominant hand just over the surface of the tablet.", ch: "H", cube: "sel", hand: [214, 128, "open"] },
+      { c: "The selected object is deleted.", ch: "H", gone: 1, hand: [96, 132, "open"] }] },
+    xform: { dims: "D1 drag on tablet · " + D6b + " · " + D9c, steps: [
+      { c: "With the object selected, the tablet's orientation fixes the axis: facing up picks the x-axis. The viewport hides so you watch the object.", ch: "P", tab: "up", tp: [130, 150], cube: "sel", ax: "x", novp: 1 },
+      { c: "Two fingers on the screen then drag to translate the object along that axis.", ch: "PT", tab: "up", tp: [130, 150], cube: "sel", ax: "x", novp: 1, tc: [[2, -14], [22, 4]], cx: [22, 13] },
+      { c: "Holding the tablet portrait and vertical picks the y-axis instead.", ch: "PT", cube: "sel", ax: "y", novp: 1, tc: [[-10, 4], [12, 18]], cx: [22, -12] },
+      { c: "Landscape picks the z-axis. Pinching the two fingers scales the object and twisting rotates it; all three transforms can run at once.", ch: "PT", tab: "land", cube: "sel", ax: "z", novp: 1, tc: [[-6, -4], [8, 10]], cx: [22, -12], cs: 0.8 }] },
+    slice: { dims: "D2 dominant hand · D5 tablet orientation and touch · D11 non-physical", steps: [
+      { c: "Select the object and hold the tablet through it with the non-dominant hand: the tablet's plane is the cut.", ch: "P", tab: "up", tp: [320, 146], ta: 0.8, cube: "sel", novp: 1 },
+      { c: "Pinch with the dominant hand to slice.", ch: "PH", tab: "up", tp: [320, 146], ta: 0.8, cube: "sel", novp: 1, hand: [414, 92, "pinch"] },
+      { c: "The half of the object above the tablet's screen is removed.", ch: "PH", cut: 1, hand: [404, 112, "open"] }] },
+    extrude: { dims: "D2 dominant hand · D5 tablet orientation and touch · D11 non-physical", steps: [
+      { c: "Select a cube and orient the tablet to pick one of its faces (here, the top).", ch: "P", tab: "up", tp: [130, 150], cube: "sel", face: 1, novp: 1 },
+      { c: "Drag two fingers horizontally on the screen to extrude the face outward or inward.", ch: "PT", tab: "up", tp: [130, 150], cube: "sel", face: 1, novp: 1, tc: [[10, -6], [26, 8]], ext: 1 }] },
+    nav: { dims: D3 + " · " + D4 + " · D5 tablet orientation and touch · " + D6b + " · D7 tablet viewport · " + D9c, steps: [
+      { c: "Touch the screen with five fingers. The world fades to black in the headset, leaving only the tablet's viewport, which makes motion sickness less likely.", ch: "T", w: 0.06, tc: [[-22, -12], [-10, -24], [2, -27], [14, -23], [-28, 14]] },
+      { c: "Drag to move along the tablet's plane, rotate the wrist to turn, or use a five-finger zoom to move forward or back where the tablet points.", ch: "PT", w: 0.06, tab: "twist", tc: [[-12, 0], [0, -12], [12, -15], [24, -11], [-18, 26]], vp: [10, 8] },
+      { c: "Lift the fingers and the world fades back in over 3 seconds.", ch: "T", wt: 3, d: 4400 }] },
+    note: { dims: D4 + " · D5 touch · D9 discrete", steps: [
+      { c: "A text object is placed like any other object: pick 'text' from the list on the back of the tablet.", ch: "PT", tab: "flip", list: 1, tc: [[8, 22]] },
+      { c: "Place it, select it, and a keyboard appears on the tablet, with a box above the keys showing the current text.", ch: "T", note: 1, kb: 1, tc: [[-14, 22]] },
+      { c: "Press Enter to commit the text. Typing stays on the tablet, so you need not look at the object.", ch: "T", note: 1, kb: 1, tc: [[18, 33]] }] }
+  };
+  var TP = { port: [0, 1, 1, 0], land: [-90, 1, 1, 0], up: [0, 1.05, 0.5, -30], flip: [0, -1, 1, 0], tilt: [30, 1, 1, 0], twist: [-14, 1, 1, 0] };
+  function tr(x, y, r, sx, sy, k) { return "translate(" + x + "px," + y + "px) rotate(" + (r || 0) + "deg) scale(" + (sx === undefined ? 1 : sx) + "," + (sy === undefined ? 1 : sy) + ") skewX(" + (k || 0) + "deg)"; }
+  function op(e, on) { e.style.opacity = on ? 1 : 0; }
+  var tab = "create", step = 0, timer = null, playing = true, visible = true;
+  var chips = root.querySelectorAll(".tiv-ch i");
+  function apply() {
+    var T = TABS[tab], s = T.steps[step], tp = s.tp || [130, 135], pz = TP[s.tab || "port"], j, c = s.cx || [0, 0];
+    $("tab").style.transform = tr(tp[0], tp[1], pz[0], pz[1], pz[2], pz[3]); $("tab").style.opacity = s.ta || 1;
+    $("ray").style.transform = tr(tp[0], tp[1], s.ray ? s.ray[0] : 0, s.ray ? s.ray[1] / 100 : 0.01, 1); op($("ray"), s.ray);
+    for (j = 0; j < 5; j++) { var t = s.tc && s.tc[j]; op(dots[j], t); if (t) dots[j].style.transform = tr(t[0], t[1]); }
+    if (s.hand) { $("hand").style.transform = tr(s.hand[0], s.hand[1], 0, 0.7, 0.7); for (var n in hp) op(hp[n], n === s.hand[2]); }
+    op($("hand"), s.hand);
+    $("cube").style.transform = tr(330 + c[0], 140 + c[1]); op($("cube"), !s.gone);
+    $("cs").style.transform = tr(0, 0, 0, s.cs || 1, s.cs || 1);
+    $("cs").setAttribute("class", "t-mv" + (s.cube ? " is-" + s.cube : ""));
+    op($("up"), !s.cut); op($("ext"), !s.cut); $("up").style.transform = tr(0, s.ext ? -26 : 0);
+    topF.setAttribute("class", "t-ft" + (s.face ? " is-face" : ""));
+    for (var a in axes) op(axes[a], s.ax === a);
+    $("far").setAttribute("class", s.far ? "is-sel" : "");
+    op($("nw"), s.nw); op($("na"), s.na); op($("note"), s.note);
+    $("world").style.transition = "opacity " + (s.wt || 0.6) + "s ease";
+    $("world").style.opacity = s.w || 1;
+    op($("list"), s.list); op($("icon"), s.icon); op($("kb"), s.kb); op($("vp"), !(s.list || s.kb || s.novp));
+    var v = s.vp || [0, 0]; $("vp").style.transform = tr(v[0], v[1]);
+    Array.prototype.forEach.call(chips, function (ch) { ch.className = s.ch.indexOf(ch.getAttribute("data-c")) >= 0 ? "is-on" : ""; });
+    $("k").textContent = "Step " + (step + 1) + " of " + T.steps.length;
+    $("how").textContent = s.c;
+    $("dims").textContent = "Design dimensions: " + T.dims;
+  }
+  function schedule() {
+    clearTimeout(timer); timer = null;
+    if (!playing || !visible) return;
+    timer = setTimeout(function () { step = (step + 1) % TABS[tab].steps.length; apply(); schedule(); }, TABS[tab].steps[step].d || 3400);
+  }
+  var playBtn = $("play");
+  function setPlaying(p) { playing = p; playBtn.textContent = p ? "Pause" : "Play"; schedule(); }
+  function go(d) { var L = TABS[tab].steps.length; step = (step + d + L) % L; apply(); setPlaying(false); }
+  $("next").addEventListener("click", function () { go(1); });
+  $("back").addEventListener("click", function () { go(-1); });
+  playBtn.addEventListener("click", function () { setPlaying(!playing); });
+  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+    b.addEventListener("click", function () {
+      tab = b.getAttribute("data-t"); step = 0;
+      Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      apply(); schedule();
+    });
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; schedule(); }).observe(root);
+  }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { step = 1; playing = false; playBtn.textContent = "Play"; }
+  apply(); schedule();
+})();
+</script>

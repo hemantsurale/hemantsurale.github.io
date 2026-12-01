@@ -1,0 +1,184 @@
+<div class="pp-demo" id="sfl">
+<style>
+#sfl .s-dev { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2; }
+#sfl .s-dev.is-on { stroke: var(--global-theme-color); stroke-width: 3; }
+#sfl .s-stand { stroke: var(--global-text-color); stroke-width: 2; stroke-linecap: round; fill: none; }
+#sfl .s-lab { font-size: 13px; font-weight: 600; text-anchor: middle; }
+#sfl .s-sub { font-size: 12px; fill: var(--pp-muted); text-anchor: middle; }
+#sfl .s-logk { font-size: 13px; font-weight: 600; fill: var(--global-theme-color); }
+#sfl .s-ent { fill: var(--global-bg-color); stroke: var(--global-theme-color); stroke-width: 1.5; }
+#sfl .s-ent.is-new { fill: color-mix(in srgb, var(--global-theme-color) 22%, var(--global-bg-color)); }
+#sfl .s-ent.is-replay { stroke: var(--pp-good); stroke-width: 3; }
+#sfl .s-entt { font-size: 12px; text-anchor: middle; }
+#sfl .s-rail { stroke: var(--global-divider-color); stroke-width: 1.5; stroke-dasharray: 4 4; }
+#sfl .s-pf { fill: var(--global-theme-color); }
+#sfl .s-pfh { fill: none; stroke: var(--global-theme-color); stroke-width: 2; }
+#sfl .s-card, #sfl .s-page { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 1.3; }
+#sfl .s-line { stroke: var(--pp-muted); stroke-width: 1.5; }
+#sfl .s-mtn { fill: var(--pp-good); }
+#sfl .s-ph { fill: none; stroke: var(--global-theme-color); stroke-width: 1.5; stroke-dasharray: 3 2; }
+#sfl .s-q { font-size: 12px; font-weight: 700; fill: var(--global-theme-color); text-anchor: middle; }
+#sfl .s-flash { fill: none; stroke: var(--pp-good); stroke-width: 3; }
+#sfl .s-ptr { stroke: var(--global-bg-color); stroke-width: 1; }
+#sfl .s-ptr.p1 { fill: var(--pp-mode); }
+#sfl .s-ptr.p2 { fill: var(--global-theme-color); }
+#sfl .s-chips { display: flex; flex-wrap: wrap; gap: 0.25rem; justify-content: flex-end; margin-top: 0.35rem; }
+#sfl .s-chip { font-size: 0.72rem; padding: 0.05rem 0.45rem; border-radius: 999px; border: 1px solid var(--global-divider-color); color: var(--pp-muted); }
+#sfl .s-chip.is-on { background: var(--global-theme-color); border-color: var(--global-theme-color); color: #fff; }
+#sfl .pp-cost b { color: var(--global-theme-color); }
+#sfl .pp-demo-stage { max-height: 340px; }
+#sfl .s-logs { font-size: 12px; fill: var(--pp-muted); }
+#sfl .s-nav { display: flex; gap: 0.35rem; justify-content: flex-end; flex-wrap: wrap; }
+@media (max-width: 576px) { #sfl .s-chips, #sfl .s-nav { justify-content: flex-start; } }
+</style>
+<svg class="pp-demo-stage" viewBox="0 4 360 190" role="img" aria-label="Four devices in a row: Alice's tablet on the train, Alice's desktop in the office, John's tablet on site, and a large display in a meeting room. Below them, a cloud log gains one entry per change to shared state. Items such as a Portfolio, a Container of photos, an empty image placeholder and the photo that fills it travel from one device through the log to another.">
+<g id="sfl-devs"></g>
+<line class="s-rail" x1="10" y1="175" x2="350" y2="175"/>
+<text class="s-logk" x="10" y="155">cloud log</text><text class="s-logs" x="78" y="155">one entry per change to shared state</text>
+<g id="sfl-log"></g>
+<g id="sfl-items"></g>
+<g id="sfl-mover"></g>
+</svg>
+<div class="pp-demo-readout">
+<div><span class="pp-k" id="sfl-k">Step 1</span><p class="pp-how" id="sfl-how"></p></div>
+<div class="pp-cost"><span class="pp-k">Mechanism</span><b id="sfl-mech"></b><div class="s-chips" id="sfl-chips"><span class="s-chip">Device</span><span class="s-chip">Application</span><span class="s-chip">User</span><span class="s-chip">Time</span></div><div class="s-nav"><button type="button" class="pp-demo-play" id="sfl-back">Back</button><button type="button" class="pp-demo-play" id="sfl-play">Pause</button><button type="button" class="pp-demo-play" id="sfl-next">Next</button></div></div>
+</div>
+</div>
+<p class="pp-demo-note">A step-through of the usage scenario in the paper (S1 to S4, Figure 2). Devices, items and timing are illustrative; which of the four cornerstones each step crosses is our reading of the scenario.</p>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("sfl");
+  if (!root) return;
+  function el(tag, cls, par, a) {
+    var e = document.createElementNS(NS, tag), n;
+    if (cls) e.setAttribute("class", cls);
+    for (n in a) if (a.hasOwnProperty(n)) e.setAttribute(n, a[n]);
+    if (par) par.appendChild(e);
+    return e;
+  }
+  var DEV = [
+    { r: [8, 34, 76, 50, 7], c: 46, l: "Tablet", s: "Alice, train" },
+    { r: [94, 20, 96, 62, 4], c: 142, l: "Desktop", s: "Alice, office", stand: [142, 82, 92] },
+    { r: [204, 24, 42, 62, 6], c: 225, l: "Tablet", s: "John, on site" },
+    { r: [258, 12, 94, 70, 3], c: 305, l: "Large display", s: "meeting room", stand: [305, 82, 92] }
+  ];
+  var devs = document.getElementById("sfl-devs"), devR = [];
+  DEV.forEach(function (d) {
+    devR.push(el("rect", "s-dev", devs, { x: d.r[0], y: d.r[1], width: d.r[2], height: d.r[3], rx: d.r[4] }));
+    if (d.stand) el("path", "s-stand", devs, { d: "M" + d.stand[0] + "," + d.stand[1] + " V" + d.stand[2] + " M" + (d.stand[0] - 16) + "," + d.stand[2] + " H" + (d.stand[0] + 16) });
+    el("text", "s-lab", devs, { x: d.c, y: 110 }).textContent = d.l;
+    el("text", "s-sub", devs, { x: d.c, y: 125 }).textContent = d.s;
+  });
+  function shape(kind, par) {
+    var g = el("g", null, par, {});
+    if (kind === "pf") { el("path", "s-pfh", g, { d: "M-4,-7 V-10 H4 V-7" }); el("rect", "s-pf", g, { x: -11, y: -7, width: 22, height: 15, rx: 3 }); }
+    else if (kind === "cont") { [-16, 0, 16].forEach(function (a) { el("rect", "s-card", g, { x: -6, y: -9, width: 12, height: 16, rx: 1.5, transform: "rotate(" + a + " 0 8)" }); }); }
+    else if (kind === "photo") { el("rect", "s-card", g, { x: -11, y: -8, width: 22, height: 16, rx: 1.5 }); el("path", "s-mtn", g, { d: "M-9,6 L-3,-2 L1,3 L4,0 L9,6 Z" }); }
+    else if (kind === "ph") { el("rect", "s-ph", g, { x: -11, y: -8, width: 22, height: 16, rx: 1.5 }); el("text", "s-q", g, { x: 0, y: 4 }).textContent = "?"; }
+    else if (kind === "snap") { el("rect", "s-page", g, { x: -4, y: -12, width: 15, height: 19 }); el("rect", "s-page", g, { x: -10, y: -8, width: 15, height: 19 }); el("path", "s-line", g, { d: "M-7,-3 H2 M-7,1 H2 M-7,5 H0" }); }
+    else if (kind === "page") { el("rect", "s-page", g, { x: -17, y: -21, width: 34, height: 42 }); el("path", "s-line", g, { d: "M-12,-15 H12 M-12,10 H12 M-12,15 H6" }); }
+    else if (kind === "ptr") { el("path", "s-ptr p1", g, { d: "M-14,-10 L-14,4 L-10,0 L-7,6 L-5,5 L-8,-1 L-3,-1 Z" }); el("path", "s-ptr p2", g, { d: "M8,-2 L8,12 L12,8 L15,14 L17,13 L14,7 L19,7 Z" }); }
+    else if (kind === "flash") { el("circle", "s-flash", g, { r: 20 }); }
+    return g;
+  }
+  var items = document.getElementById("sfl-items"), I = {};
+  function item(name, kind, x, y) { var g = shape(kind, items); g.setAttribute("transform", "translate(" + x + "," + y + ")"); I[name] = g; }
+  var PF = [[68, 50], [177, 38], [229, 43], [334, 30]], CT = [[28, 62], [110, 54]], WP = [148, 46], JP = [222, 62];
+  item("pf0", "pf", PF[0][0], PF[0][1]); item("pf1", "pf", PF[1][0], PF[1][1]); item("pf2", "pf", PF[2][0], PF[2][1]); item("pf3", "pf", PF[3][0], PF[3][1]);
+  item("cont0", "cont", 28, 62); item("cont1", "cont", 110, 54);
+  item("page", "page", 148, 52); item("wph", "ph", 148, 46); item("wphoto", "photo", 148, 46);
+  item("jph", "ph", 222, 62); item("jphoto", "photo", 222, 62); item("flash", "flash", 225, 58);
+  item("dpage", "page", 290, 47); item("ptr", "ptr", 290, 47); item("dsnap", "snap", 334, 62);
+  var ENT = ["Portfolio", "Container", "Promise P", "P = photo", "Snapshots"], logG = document.getElementById("sfl-log"), ents = [];
+  ENT.forEach(function (t, i) {
+    var g = el("g", null, logG, {});
+    ents.push({ g: g, r: el("rect", "s-ent", g, { x: 10 + i * 68, y: 164, width: 62, height: 22, rx: 4 }) });
+    el("text", "s-entt", g, { x: 41 + i * 68, y: 179 }).textContent = t;
+  });
+  function ent(i) { return [41 + i * 68, 175]; }
+  var mover = document.getElementById("sfl-mover"), MK = {};
+  ["pf", "cont", "ph", "photo", "snap"].forEach(function (k) { MK[k] = shape(k, mover); });
+  var STEPS = [
+    { k: "S1 · create a Portfolio", mech: "Portfolio", cs: [0], on: [1, 0], n: 1, add: "mid", mv: ["pf", PF[1], ent(0), PF[0]],
+      t: "Alice opens the SurfaceFleet taskbar and creates a Portfolio, an Applet that passes content across devices. It floats above every window, and her other devices can open it." },
+    { k: "S2 · on the train", mech: "Container", cs: [0], on: [0], n: 2, add: "end", mv: ["cont", CT[0], PF[0], ent(1)],
+      t: "On the train, Alice creates a Container on her tablet, drags the site photos she wants into it, and drags the Container into her Portfolio. The change goes to the cloud log." },
+    { k: "S2 · later, in the office", mech: "Container via Portfolio", cs: [0, 3], on: [1], n: 2, replay: [0, 1], mv: ["cont", ent(1), CT[1]],
+      t: "Later, Alice opens the Portfolio on her office desktop. The desktop replays the log, and the Container with the photos from her tablet is there." },
+    { k: "S3 · create a Promise", mech: "Interaction Promise", cs: [1, 2, 3], on: [1, 2], n: 3, add: "mid", mv: ["ph", WP, ent(2), JP],
+      t: "Alice has no photo of the new entrance. She drags an empty image placeholder into her Word document and shares it with John, on site, through a Portfolio." },
+    { k: "S3 · that afternoon", mech: "Interaction Promise", cs: [0, 2, 3], on: [2], n: 4, add: "end", mv: ["photo", JP, ent(3)],
+      t: "That afternoon, John takes a photo of the new entrance with his tablet's camera to fill the placeholder, and it goes back through the Portfolio." },
+    { k: "S3 · the Promise is fulfilled", mech: "Interaction Promise", cs: [1, 3], on: [1], n: 4, replay: [2, 3], mv: ["photo", ent(3), WP],
+      t: "When Alice retrieves the image from the Portfolio, her document updates: SurfaceFleet finds the placeholder's ID in the Word document and replaces it." },
+    { k: "S4 · meeting room", mech: "Tools", cs: [0, 1], on: [3], n: 5, add: "end", mv: ["snap", [334, 62], ent(4)],
+      t: "Two colleagues pass their mouse pointers to the large display through a Portfolio and tele-point at the report. Alice extracts the page, annotates it, extracts it again and drags both snapshots into a shared Portfolio." }
+  ];
+  var DUR = 7000, M0 = 400, M1 = 2600, k = 0;
+  function at(pts, u) {
+    var n = pts.length - 1, f = Math.min(n - 1e-6, u * n), i = Math.floor(f), r = f - i;
+    return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * r, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * r];
+  }
+  function show(name, on) { I[name].style.display = on ? "" : "none"; }
+  function draw(p) {
+    var st = STEPS[k], m = st.mv, e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, done = p >= 1;
+    devR.forEach(function (r, i) { r.setAttribute("class", "s-dev" + (st.on.indexOf(i) >= 0 ? " is-on" : "")); });
+    ents.forEach(function (o, i) {
+      var isNew = i === st.n - 1 && st.add, vis = i < st.n - 1 || (i === st.n - 1 && (!st.add || (st.add === "mid" ? e >= 0.5 : done)));
+      o.g.style.display = vis ? "" : "none";
+      var rp = st.replay && i >= st.replay[0] && i <= st.replay[1] && p > 0;
+      o.r.setAttribute("class", "s-ent" + (rp ? " is-replay" : isNew ? " is-new" : ""));
+    });
+    show("pf0", k > 0 || done); show("pf1", true); show("pf2", k > 3 || (k === 3 && done)); show("pf3", k === 6);
+    show("cont0", k === 1 && p < 0.04); show("cont1", k > 2 || (k === 2 && done));
+    show("page", k >= 2); show("wph", (k === 3 && p > 0) || k === 4 || (k === 5 && !done)); show("wphoto", (k === 5 && done) || k === 6);
+    show("jph", (k === 3 && done) || (k === 4 && p === 0)); show("jphoto", (k === 4 && p > 0) || k === 5 || k === 6);
+    show("flash", k === 4 && p > 0 && p < 0.25); show("dpage", k === 6); show("ptr", k === 6); show("dsnap", k === 6 && p < 0.04);
+    I.ptr.setAttribute("transform", "translate(" + (290 + 10 * Math.sin(p * 6.3)).toFixed(1) + "," + (47 + 8 * Math.cos(p * 4.2)).toFixed(1) + ")");
+    for (var key in MK) if (MK.hasOwnProperty(key)) MK[key].style.display = "none";
+    if (p > 0.04 && !done) {
+      var pts = m.slice(1), xy = at(pts, e);
+      MK[m[0]].style.display = "";
+      MK[m[0]].setAttribute("transform", "translate(" + xy[0].toFixed(1) + "," + xy[1].toFixed(1) + ")");
+    }
+  }
+  function setText() {
+    var st = STEPS[k];
+    document.getElementById("sfl-k").textContent = "Step " + (k + 1) + " of " + STEPS.length + " · " + st.k;
+    document.getElementById("sfl-how").textContent = st.t;
+    document.getElementById("sfl-mech").textContent = st.mech;
+    Array.prototype.forEach.call(root.querySelectorAll(".s-chip"), function (c, i) {
+      c.className = "s-chip" + (st.cs.indexOf(i) >= 0 ? " is-on" : "");
+    });
+  }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playing = !reduce, visible = true, tStep = 0, last = null, raf = null;
+  var playBtn = document.getElementById("sfl-play");
+  function prog() { return Math.max(0, Math.min(1, (tStep - M0) / (M1 - M0))); }
+  function loop(now) {
+    tStep += last === null ? 0 : now - last; last = now;
+    if (playing && tStep >= DUR) go(k + 1, false);
+    draw(prog());
+    if (playing || tStep < M1) raf = requestAnimationFrame(loop); else { raf = null; last = null; }
+  }
+  function kick() { if (raf === null && visible) { last = null; raf = requestAnimationFrame(loop); } }
+  function halt() { if (raf !== null) { cancelAnimationFrame(raf); raf = null; last = null; } }
+  function go(n, user) {
+    k = (n + STEPS.length) % STEPS.length; tStep = reduce ? M1 : 0;
+    if (user) { playing = false; playBtn.textContent = "Play"; }
+    setText(); draw(prog()); kick();
+  }
+  document.getElementById("sfl-back").addEventListener("click", function () { go(k - 1, true); });
+  document.getElementById("sfl-next").addEventListener("click", function () { go(k + 1, true); });
+  playBtn.addEventListener("click", function () {
+    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
+    if (playing) kick();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) kick(); else halt(); }).observe(root);
+  }
+  if (reduce) playBtn.textContent = "Play";
+  go(0, false);
+})();
+</script>

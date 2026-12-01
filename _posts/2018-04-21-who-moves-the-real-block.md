@@ -7,6 +7,46 @@ tags: xr collaboration ar vr
 categories: papers
 thumbnail: /assets/img/publication_preview/CHI18.png
 related_posts: false
+paper_post: true
+paper:
+  kind: Workshop paper
+  venue: CHI '18 workshop
+  authors: Jeremy Hartmann, Hemant Bhaskar Surale, Aakar Gupta, Daniel Vogel
+  affiliation: University of Waterloo (the first two authors contributed equally)
+  venue_full: Workshop paper at CHI 2018, Montreal, QC, Canada. arXiv:2004.05235
+  links:
+    - { label: PDF, url: /assets/pdf/Conformity.pdf, local: true }
+    - { label: arXiv, url: "https://arxiv.org/abs/2004.05235" }
+    - { label: All publications, url: "/publications/#hartmann2020using", local: true }
+tldr: We add a second axis to XR, conformity, for how closely virtual content adheres to the physical world around the user. Through it, remote collaboration breaks in a predictable place, when one person moves a block that is real for the other.
+glance:
+  - { value: "4", label: "usage contexts, from a tablet to fully virtual VR" }
+  - { value: "4", label: "block states: owned, shared, unowned, orphaned" }
+  - { value: "6", label: "pairings of contexts analysed" }
+  - { value: "2", label: "lenses: awareness and synchronization" }
+abstract: >-
+  The concept of a conformity spectrum is introduced to describe the degree to which virtualization adheres to real world physical characteristics surrounding the user. This is then used to examine interaction challenges when collaborating across different levels of virtuality and conformity.
+jump:
+  - { id: the-idea, label: The idea }
+  - { id: four-block-states, label: Block states }
+  - { id: what-we-propose, label: What we propose }
+  - { id: open-questions, label: Open questions }
+  - { id: limitations, label: Limitations }
+  - { id: cite-this-paper, label: Cite }
+cite:
+  text: >-
+    Jeremy Hartmann*, Hemant Bhaskar Surale*, Aakar Gupta, and Daniel Vogel. 2020. Using Conformity to Probe Interaction Challenges in XR Collaboration. Workshop paper, CHI 2018, April 21 to 26, 2018, Montreal, QC, Canada. arXiv:2004.05235. <a href="https://arxiv.org/abs/2004.05235">https://arxiv.org/abs/2004.05235</a> (*equal contribution)
+  bibtex: |
+    @misc{hartmann2020using,
+      title         = {Using Conformity to Probe Interaction Challenges in XR Collaboration},
+      author        = {Hartmann, Jeremy and Surale, Hemant Bhaskar and Gupta, Aakar and Vogel, Daniel},
+      year          = {2020},
+      eprint        = {2004.05235},
+      archivePrefix = {arXiv},
+      primaryClass  = {cs.HC},
+      url           = {https://arxiv.org/abs/2004.05235},
+      note          = {Workshop paper, CHI 2018, Montreal, QC, Canada. The first two authors contributed equally}
+    }
 _styles: |
   .qp-fig { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin: 1.5rem 0 0; }
   .qp-fig svg { flex: 1 1 380px; min-width: 0; max-width: 540px; height: auto; }
@@ -24,44 +64,28 @@ _styles: |
   .qp-fig .qp-resync { stroke: #2e9e6a; stroke-width: 2; }
   .qp-fig .t-desync { fill: #e07b39; }
   .qp-fig .t-resync { fill: #2e9e6a; }
-  .qp-header { text-align: center; margin-bottom: 1.5rem; }
-  pre.highlight { white-space: pre-wrap; word-break: break-word; }
-  .qp-links { margin-top: 0.75rem; }
-  .qp-links a.btn { color: var(--global-text-color); border: 1px solid var(--global-text-color); padding: 0.25rem 1rem; margin: 0.2rem; }
-  .qp-links a.btn:hover { color: var(--global-theme-color); border-color: var(--global-theme-color); }
 ---
 
-<div class="qp-header">
-Jeremy Hartmann<sup>*</sup>, Hemant Bhaskar Surale<sup>*</sup>, Aakar Gupta, Daniel Vogel<br>
-University of Waterloo<br>
-<sup>*</sup>Authors have contributed equally to this work.<br>
-<em>Workshop paper · CHI 2018, Montreal, QC, Canada</em>
-<div class="qp-links">
-<a href="{{ '/assets/pdf/Conformity.pdf' | relative_url }}" class="btn btn-sm z-depth-0" role="button">PDF</a>
-<a href="https://arxiv.org/abs/2004.05235" class="btn btn-sm z-depth-0" role="button">arXiv</a>
-<a href="{{ '/publications/' | relative_url }}#hartmann2020using" class="btn btn-sm z-depth-0" role="button">Publication</a>
-<a href="#bibtex" class="btn btn-sm z-depth-0" role="button">BibTeX</a>
+{% include pp/hero.html %}
+{% include pp/jump.html %}
+
+## The idea
+
+<p class="pp-lede">When two people work on the same physical task across XR, a block can be a real object for one of them and a virtual one for the other. Moving it is then not symmetric: only the person who has the real block can actually move it.</p>
+
+{% include demos/who-moves-the-real-block.html %}
+
+Each collaborator is in one of four usage contexts with four blocks on a table: A uses a tablet with real blocks nearby, B is in see-through AR, C is in VR that conforms to the real table and two real blocks, and D is in VR where everything is virtual. This four-page workshop paper reasons through the six pairings; it reports no study.
+
+<details class="pp-more"><summary>See the conformity spectrum and the four contexts (Figures 1 to 3)</summary><div class="pp-more-body">
+<div class="pp-figrow" style="grid-template-columns: minmax(0, 1fr)">
+<figure><img src="{{ '/assets/img/blog/who-moves-the-real-block/fig1-3-spectrum-and-contexts.png' | relative_url }}" alt="A chart with reality-virtuality on the horizontal axis and conformity from none to full on the vertical axis, with four areas A, B, C, D. Beside it, four sketches of a person at a table with four blocks: B in AR and C in VR with two real and two virtual blocks, A using a tablet with real blocks on the table, and D in VR where the table and blocks are all virtual." loading="lazy"><figcaption>The conformity spectrum and the four usage contexts plotted on it: A (tablet, no conformity), B (AR, high conformity), C (VR aligned with the real table and blocks, high conformity), D (VR, no conformity). The sketches sit in the same positions as on the chart.</figcaption></figure>
 </div>
-</div>
+</div></details>
 
-{% include figure.html path="assets/img/blog/who-moves-the-real-block/fig1-3-spectrum-and-contexts.png" class="img-fluid rounded z-depth-1" alt="A chart with reality-virtuality on the horizontal axis and conformity from none to full on the vertical axis, with four areas A, B, C, D. Beside it, four sketches of a person at a table with four blocks: B in AR and C in VR with two real and two virtual blocks, A using a tablet with real blocks on the table, and D in VR where the table and blocks are all virtual." %}
-<div class="caption">The conformity spectrum and the four usage contexts plotted on it. A uses a tablet next to real blocks (no conformity), B is in AR with two virtual and two real blocks (high conformity), C is in VR where two virtual blocks and the table are aligned with real ones (high conformity), and D is in VR with everything virtual (no conformity). The sketches are arranged in the same positions as on the chart. Figures 1 to 3 from the paper.</div>
+## Four block states
 
-## Quick facts
-
-Jeremy Hartmann and Hemant Bhaskar Surale (University of Waterloo) contributed equally to this four-page workshop paper. It proposes a vocabulary rather than reporting a study: a second axis for describing XR environments, and a way to reason about what breaks when people in different environments work on the same physical objects. Overall, our work contributes:
-
-1. **The conformity spectrum:** an axis orthogonal to Milgram et al.'s reality-virtuality continuum that describes how closely the virtual content adheres to the real-world physical characteristics surrounding the user.
-2. **Four block states** (owned, shared, unowned, orphaned) that describe, from one collaborator's view, whether an object is physical or virtual for each person.
-3. **An analysis of six collaboration scenarios** between four usage contexts, using awareness and synchronization to find where collaboration breaks down and what could mitigate it.
-
-## Abstract
-
-The concept of a conformity spectrum is introduced to describe the degree to which virtualization adheres to real world physical characteristics surrounding the user. This is then used to examine interaction challenges when collaborating across different levels of virtuality and conformity.
-
-## The idea: track where each block is real
-
-When two people collaborate across XR, the same block can be a physical object for one of them and a virtual one for the other. Moving a block is then not symmetric: if the block is physical for someone else, only that person can actually move it in the real world.
+From one collaborator's view, each block is in one of four states, depending on who has a real block in its place. Only the person with the real block can make the move real.
 
 <div class="qp-fig">
 <svg viewBox="0 0 440 290" role="img" aria-label="A two by two grid of block states from one collaborator's view. Shared: the block is physical for me and for them. Owned: physical for me, virtual for them. Unowned: virtual for me, physical for them. Orphaned: virtual for both. Solid squares are physical blocks and dashed squares are virtual blocks.">
@@ -122,69 +146,71 @@ When two people collaborate across XR, the same block can be a physical object f
   <text class="qp-small t-resync" x="134" y="286" text-anchor="middle">in sync again</text>
 </svg>
 </div>
-<div class="caption">Each block's state depends on who has its physical counterpart. In Scenario 1, A (on a tablet) moves a block that is physical for B (in AR). The shared virtual block moves, but B's real block stays put, so B is out of sync until B moves the real block by hand.</div>
+<div class="caption">Left: the four states. Right: in Scenario 1, A (on a tablet) moves a block that is real for B (in AR). The shared virtual block moves, but B's real block stays put until B moves it by hand.</div>
 
 ## What we propose
 
-**A second axis for XR.** Milgram et al.'s reality-virtuality continuum classifies XR technologies (AR, VR, MR) by how virtual they are. We add an orthogonal axis, conformity, for how closely interaction entities in the user's locus of attention adhere to the physical characteristics of their surroundings. We focus on conformity to time, space, and geometry, but material texture, tactile texture, mass, sound, and smell could be included as well. The motivation is a missing name for environments where the geometry of virtual objects is mapped directly onto real objects occupying the same space, which we call a virtual-conforming reality.
+<div class="pp-findings">
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">1</span><h3 id="finding-axis">Conformity is a second axis for XR</h3></div>
+<p>Milgram et al.'s reality-virtuality continuum says how virtual an environment is. Conformity, orthogonal to it, says how closely what the user interacts with adheres to their physical surroundings, here in time, space and geometry. A virtual world mapped onto the real objects in the same space is a virtual-conforming reality. The corners of the space:</p>
+<div class="pp-pair">
+<div class="pp-stat"><span class="pp-v">Computers</span><span class="pp-l">real, no conformity: no link to the physical surroundings</span></div>
+<div class="pp-stat"><span class="pp-v">Perfect SAR</span><span class="pp-l">real, full conformity: every digital interaction maps to physical geometry</span></div>
+<div class="pp-stat"><span class="pp-v">Conforming VR</span><span class="pp-l">fully virtual, perfectly matching the real room</span></div>
+<div class="pp-stat"><span class="pp-v">Current VR</span><span class="pp-l">fully virtual, no conformity at all</span></div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">2</span><h3 id="finding-task">One shared task, judged by awareness and synchronization</h3></div>
+<p>Two remote users coordinate four blocks into a final configuration, and either can move any block. The task stands in for collaborations around a physical artifact, such as assembling a bed, repairing a kitchen sink or getting a 3D printer working. We hypothesize that the collaborative experience is a function of the relative conformity of the two contexts and the objects in them.</p>
+<div class="pp-pair">
+<div class="pp-stat"><span class="pp-v">Awareness</span><span class="pp-l">of each other's actions, to communicate moves and avoid grabbing the same block</span></div>
+<div class="pp-stat"><span class="pp-v">Synchronization</span><span class="pp-l">of the shared task state across both collaborators</span></div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">3</span><h3 id="finding-states">Trouble comes only from owned and shared blocks</h3></div>
+<p>Our Table 1 rates both lenses for each context and block state. Orphaned and unowned blocks are fine everywhere. Owned and shared blocks exist only in the high-conformity contexts, and there synchronization is poor.</p>
+<div class="pp-pair">
+<div class="pp-stat is-good"><span class="pp-v">Good</span><span class="pp-l">awareness and sync for orphaned and unowned blocks, in all four contexts</span></div>
+<div class="pp-stat is-bad"><span class="pp-v">Partial, poor</span><span class="pp-l">B (AR), owned and shared blocks: awareness, then sync</span></div>
+<div class="pp-stat is-bad"><span class="pp-v">Good, poor</span><span class="pp-l">C (conforming VR), owned and shared blocks: awareness, then sync</span></div>
+<div class="pp-stat"><span class="pp-v">Not applicable</span><span class="pp-l">A and D have no owned or shared blocks</span></div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">4</span><h3 id="finding-agency">Agency over real blocks stays with whoever has them</h3></div>
+<p>When a low-conformity partner moves a block that is real for the other person, the move is closer to a suggestion: the person with the real block decides whether to apply it. Low conformity on both sides makes the virtual collaboration trivial, but only postpones the real work: each person arranges their real blocks afterwards.</p>
+</div>
+</div>
 
-**The corners of the space.** Bottom-left: digital interactions with no connection to the immediate physical environment, such as conventional computers. Upper-left: perfect Spatial Augmented Reality, where every digital interaction maps one-to-one to physical geometry. Upper-right: a fully virtual environment that perfectly conforms to the immediate real environment. Bottom-right: what most people consider current VR, which does not conform to the real environment at all.
-
-**A shared task.** Two remote users coordinate moving four blocks into a final configuration, and either can move any block. The task stands in for real-world collaborations around a physical artifact, such as assembling furniture, repairing a kitchen sink, or getting a 3D printer working. We examine each pairing with two aspects of remote collaboration:
-
-- **Awareness** of each other's actions, to communicate movements and to prevent simultaneous access to the same block.
-- **Synchronization** of the shared task state across both collaborators.
-
-Our hypothesis is that the collaborative experience is a function of the relative conformity between the usage contexts and the objects in them. The paper's Table 1 rates awareness and synchronization for each context and block state. For orphaned and unowned blocks, both are good in every context. The problems are with owned and shared blocks:
-
-| Context | Owned and shared blocks |
-|:--|:--|
-| A (tablet) | not applicable |
-| B (AR) | partial awareness, poor sync |
-| C (VR, conforming) | good awareness, poor sync |
-| D (VR) | not applicable |
-
-<div class="caption">Awareness and synchronization when manipulating owned or shared blocks, summarized from Table 1 of the paper.</div>
-
-**What the scenarios show.**
-
-- **A and B (tablet and AR).** If A moves a block that is real for B, B's real block and its moved virtual version diverge. B needs the displacement shown clearly (for example with a colour change or ghosting) and a prompt to move the real block. A has to re-sync all of A's own real blocks at the end: low conformity means synchronization is postponed until after collaboration.
-- **A and C (tablet and conforming VR).** C stays aware, since the moved block is now visibly virtual, but synchronization is harder: C may not know a block no longer conforms until C tries to manipulate it. Visual cues need to show that a block has moved.
-- **C and D, B and D (high conformity with fully virtual VR).** When D moves a block, the shared virtual space updates, but the high-conformity partner's physical blocks fall out of sync. D's action is closer to a suggestion: agency over the physical blocks stays with the partner, who decides whether to apply it.
-- **B and C (AR and conforming VR).** Moving an owned block keeps the shared state in sync, but moving a shared or unowned block desynchronizes the other person. One option is to let each collaborator move only owned blocks; otherwise some mechanism is needed to maintain the shared state.
-- **A and D (no conformity on either side).** Awareness and synchronization in the shared virtual space are trivial, but once both agree on the result, each has to leave the interaction and arrange the physical blocks separately.
+<details class="pp-more"><summary>All six scenarios, one line each</summary><div class="pp-more-body">
+<ul>
+<li><b>A and B (tablet and AR).</b> If A moves a block that is real for B, B's real block and its moved virtual version diverge. B needs the displacement shown clearly (for example by colour change or ghosting) and a prompt to move the real block. A re-syncs A's own real blocks at the end.</li>
+<li><b>A and C (tablet and conforming VR).</b> C stays aware, since the moved block is now visibly virtual, but may not know it no longer conforms until trying to manipulate it. Visual cues need to show that a block has moved.</li>
+<li><b>C and D, B and D (high conformity with fully virtual VR).</b> When D moves a block, the shared virtual space updates, but the partner's real blocks fall out of sync. Agency over the real blocks stays with the partner.</li>
+<li><b>B and C (AR and conforming VR).</b> Moving an owned block keeps the shared state in sync; moving a shared or unowned block desynchronizes the other person. One option is to let each collaborator move only owned blocks.</li>
+<li><b>A and D (no conformity on either side).</b> Awareness and synchronization in the shared virtual space are trivial, but once both agree on the result, each leaves the interaction and arranges their real blocks separately.</li>
+</ul>
+</div></details>
 
 ## Open questions
 
-1. **Other tasks.** The scenarios cover a single block-arrangement task. Many other interactions with different constraints could be analyzed the same way.
-2. **Evaluation.** Future work will evaluate tasks defined on this space, with usability experiments on remote and co-located collaboration under different levels of conformity.
-3. **Re-establishing conformity.** How should a system show that a block no longer conforms, prompt someone to move it, or limit who can move which blocks?
-4. **More dimensions.** The paper considers time, space, and geometry. How conformity to texture, mass, sound, or smell would change the analysis is open, and depends on whether virtualizing technologies can synthesize them.
+<div class="pp-use">
+<div class="pp-use-card is-yes"><p class="pp-use-k">Mitigations we suggest</p><ul><li>Show a displaced block clearly, for example by colour change or ghosting.</li><li>Prompt the person with the real block to move it to the new position.</li><li>Or let each collaborator move only their owned blocks.</li></ul></div>
+<div class="pp-use-card is-next"><p class="pp-use-k">Next steps</p><ul><li>Analyse other tasks, with different constraints, in the same way.</li><li>Usability experiments on remote and co-located collaboration at different levels of conformity.</li></ul></div>
+<div class="pp-use-card is-no"><p class="pp-use-k">Still open</p><ul><li>How conformity to texture, mass, sound or smell would change the analysis.</li><li>How best to show that a block no longer conforms, and who may move which blocks.</li></ul></div>
+</div>
 
-## Publication
+## Limitations
 
-Jeremy Hartmann\*, Hemant Bhaskar Surale\*, Aakar Gupta, and Daniel Vogel. 2020. Using Conformity to Probe Interaction Challenges in XR Collaboration. Workshop paper, CHI 2018, April 21 to 26, 2018, Montreal, QC, Canada. arXiv:2004.05235. [https://arxiv.org/abs/2004.05235](https://arxiv.org/abs/2004.05235) (\*equal contribution)
+<div class="pp-note"><p>This is a four-page workshop paper. It proposes a vocabulary and reasons through one abstract task with two collaborators and four blocks; there is no implementation or user study yet. It covers conformity to time, space and geometry only, and the awareness and synchronization ratings in Table 1 come from our analysis, not from measurements.</p></div>
 
-### BibTeX
+## Cite this paper
 
-```bibtex
-@misc{hartmann2020using,
-  title         = {Using Conformity to Probe Interaction Challenges in XR Collaboration},
-  author        = {Hartmann, Jeremy and Surale, Hemant Bhaskar and Gupta, Aakar and Vogel, Daniel},
-  year          = {2020},
-  eprint        = {2004.05235},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.HC},
-  url           = {https://arxiv.org/abs/2004.05235},
-  note          = {Workshop paper, CHI 2018, Montreal, QC, Canada. The first two authors contributed equally}
-}
-```
+{% include pp/cite.html %}
 
-## Contact
-
-Questions? Feel free to contact:
-
-- **Jeremy Hartmann**, University of Waterloo: j3hartma [at] uwaterloo.ca
-- **Hemant Bhaskar Surale**, University of Waterloo: hemant.surale [at] gmail.com
+<p class="pp-contact">Questions? Email Jeremy Hartmann at j3hartma [at] uwaterloo.ca or Hemant Bhaskar Surale at hemant.surale [at] gmail.com.</p>
 
 <p class="caption">Figures from the paper are reproduced under its CC BY 4.0 license.</p>

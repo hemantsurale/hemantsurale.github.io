@@ -1,0 +1,180 @@
+<div class="pp-demo" id="g2t">
+<style>
+#g2t .k-key { fill: color-mix(in srgb, var(--global-text-color) 5%, var(--global-bg-color)); stroke: var(--global-divider-color); stroke-width: 1; }
+#g2t .k-lab { font-size: 14px; fill: var(--pp-muted); text-anchor: middle; }
+#g2t .k-reg { fill: var(--global-theme-color); fill-opacity: 0.1; stroke: var(--global-theme-color); stroke-opacity: 0.4; stroke-width: 1; }
+#g2t .k-path { fill: none; stroke: var(--global-text-color); stroke-opacity: 0.75; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#g2t .k-dot { fill: var(--global-theme-color); stroke: var(--global-bg-color); stroke-width: 1.5; }
+#g2t .k-cur { fill: var(--pp-mode); }
+#g2t .k-cell { fill: var(--global-bg-color); stroke: var(--global-divider-color); }
+#g2t .k-cell.is-on { fill: color-mix(in srgb, var(--global-theme-color) 18%, var(--global-bg-color)); stroke: var(--global-theme-color); }
+#g2t .k-ch { font-size: 14px; font-weight: 600; text-anchor: middle; }
+#g2t .k-dec { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 1.5; }
+#g2t .k-dec.is-on { stroke: var(--global-theme-color); stroke-width: 2.5; }
+#g2t .k-word { font-size: 20px; font-weight: 700; fill: var(--global-theme-color); }
+#g2t .k-small { font-size: 13px; fill: var(--pp-muted); }
+#g2t .k-arrow { fill: none; stroke: var(--pp-muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#g2t .pp-cost b { color: var(--pp-good); }
+#g2t .g2t-wrap { background: var(--pp-faint); }
+#g2t .pp-demo-stage { max-width: 500px; margin: 0 auto; background: transparent; }
+#g2t .g2t-sub { display: block; font-size: 0.78rem; color: var(--pp-muted); }
+</style>
+<div class="pp-demo-tabs" role="group" aria-label="Choose a keyboard">
+<button type="button" data-t="ar" aria-pressed="true">AR poke</button>
+<button type="button" data-t="vrpoke" aria-pressed="false">VR poke</button>
+<button type="button" data-t="vrpinch" aria-pressed="false">VR pinch</button>
+<button type="button" data-t="surface" aria-pressed="false">On-surface</button>
+<button type="button" data-t="phone" aria-pressed="false">Phone (training data)</button>
+</div>
+<div class="g2t-wrap"><svg class="pp-demo-stage" viewBox="-6 0 412 228" role="img" aria-label="A swipe for the word quickly is drawn across a QWERTY keyboard. Sample points along it snap to coarse square regions around the nearest keys and fill a row of key cells; a BiLSTM and CTC decoder turns that row into the word.">
+<g id="g2t-keys"></g>
+<g id="g2t-regs"></g>
+<g id="g2t-labs"></g>
+<path id="g2t-path" class="k-path"/>
+<g id="g2t-dots"></g>
+<circle id="g2t-cur" class="k-cur" r="6"/>
+<text class="k-small" x="18" y="146">snapped to key regions, one cell per sample</text>
+<g id="g2t-cells"></g>
+<g id="g2t-chs"></g>
+<path class="k-arrow" d="M128,180 L128,188 M124,184 L128,188 L132,184"/>
+<rect id="g2t-dec" class="k-dec" x="18" y="192" width="220" height="30" rx="6"/>
+<text x="128" y="212" text-anchor="middle">BiLSTM + CTC decoder</text>
+<path class="k-arrow" d="M246,207 L262,207 M258,203 L262,207 L258,211"/>
+<text id="g2t-word" class="k-word" x="272" y="214">quickly</text>
+</svg></div>
+<div class="pp-demo-readout">
+<div><span class="pp-k">The keyboard</span><p class="pp-how" id="g2t-how"></p></div>
+<div class="pp-cost"><span class="pp-k" id="g2t-k"></span><b id="g2t-big"></b><span class="g2t-sub" id="g2t-s1"></span><span class="g2t-sub" id="g2t-s2"></span><button type="button" class="pp-demo-play" id="g2t-play">Pause</button></div>
+</div>
+</div>
+<p class="pp-demo-note">Accuracies are measured (Table 2; Top-4 means the intended word is among the first four suggestions). Each swipe lasts one word at the dataset's mean entry rate and wobbles in proportion to its measured average distance from key centres (Table 1). The swipe shapes, the 14 samples and the decoded word are illustrative.</p>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("g2t");
+  if (!root) return;
+  var D = {
+    ar: { wpm: 21.39, off: 0.042, bow: 0.1, k: "Top-4 word accuracy", big: "89.8%", s1: "Top-1 82.5%", s2: "SHARK² 51.3%, conventional 81.0%", how: "Poking a mid-air keyboard with the real hand on HoloLens 2. Less accurate tracking and no hand occlusion put touch points farther from key centres than in VR. 25,513 swipes at 21.39 WPM." },
+    vrpoke: { wpm: 26.9, off: 0.03, bow: 0.03, k: "Top-4 word accuracy", big: "91.9%", s1: "Top-1 85.1%", s2: "SHARK² 55.9%, conventional 86.3%", how: "Poking a mid-air keyboard with a tracked virtual hand on Quest 2, so people see exactly where their finger is. 51,413 swipes from 200 people typing at home, 26.9 WPM." },
+    vrpinch: { wpm: 27.4, off: 0.028, bow: 0.03, k: "Top-4 word accuracy", big: "90.2%", s1: "Top-1 82.7%", s2: "SHARK² 54.7%, conventional 84.8%", how: "Pinching to drag a cursor across a distant keyboard on Quest 2. VR swipes were straighter than the others. 51,433 swipes from the same 200 people, 27.4 WPM." },
+    surface: { wpm: 24.7, off: 0.12, bow: 0.2, k: "Top-4 word accuracy", big: "89.5%", s1: "Top-1 83.0%", s2: "SHARK² 49.2%, conventional 81.6%", how: "Swiping on a touchpad with the keyboard on a monitor, standing in for any surface in AR. The most curved swipes, with a fat-finger spread like a phone's. 33,594 swipes from 100 people, 24.7 WPM." },
+    phone: { wpm: 31.11, off: 0.15, bow: 0.1, k: "Pre-training swipes", big: "95,649", s1: "plus 100,000 synthetic", s2: "not used for testing", how: "Swiping on a phone screen, from the public How We Swipe dataset (1,338 users). We pre-trained on these and synthetic swipes only, never on XR data. 31.11 WPM." }
+  };
+  var ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"], KX = [27, 46, 84], KY = [35, 73, 111], KEY = {}, LIST = [];
+  function el(tag, cls, parent) { var e = document.createElementNS(NS, tag); if (cls) e.setAttribute("class", cls); parent.appendChild(e); return e; }
+  function at(e, o) { var k; for (k in o) e.setAttribute(k, o[k]); return e; }
+  var gK = document.getElementById("g2t-keys"), gR = document.getElementById("g2t-regs"), gL = document.getElementById("g2t-labs"),
+      gD = document.getElementById("g2t-dots"), gC = document.getElementById("g2t-cells"), gH = document.getElementById("g2t-chs"),
+      path = document.getElementById("g2t-path"), cur = document.getElementById("g2t-cur"), dec = document.getElementById("g2t-dec"),
+      word = document.getElementById("g2t-word");
+  ROWS.forEach(function (row, r) {
+    var i, cx, ch;
+    for (i = 0; i < row.length; i++) {
+      cx = KX[r] + 38 * i; ch = row.charAt(i);
+      KEY[ch] = [cx, KY[r]]; LIST.push(ch);
+      at(el("rect", "k-key", gK), { x: cx - 17, y: KY[r] - 17, width: 34, height: 34, rx: 4 });
+      at(el("text", "k-lab", gL), { x: cx, y: KY[r] + 5 }).textContent = ch;
+    }
+  });
+  var N = 14, regs = [], dots = [], cells = [], chs = [], n;
+  for (n = 0; n < N; n++) {
+    regs.push(at(el("rect", "k-reg", gR), { width: 60, height: 60, rx: 6 }));
+    dots.push(at(el("circle", "k-dot", gD), { r: 4 }));
+    cells.push(at(el("rect", "k-cell", gC), { x: 18 + 26 * n, y: 152, width: 26, height: 26 }));
+    chs.push(at(el("text", "k-ch", gH), { x: 31 + 26 * n, y: 170 }));
+  }
+  var WORD = "quickly", pts = [], samp = [], tab = "ar", TD = 2000, total = 5600;
+  function nearest(p) {
+    var best = LIST[0], bd = 1e9;
+    LIST.forEach(function (c) { var dx = KEY[c][0] - p[0], dy = KEY[c][1] - p[1]; if (dx * dx + dy * dy < bd) { bd = dx * dx + dy * dy; best = c; } });
+    return best;
+  }
+  function build() {
+    var d = D[tab], i, j, a, b, L, m, t, nx, ny, s, A = d.off * 160, c;
+    pts = [];
+    for (i = 0; i < WORD.length - 1; i++) {
+      a = KEY[WORD.charAt(i)]; b = KEY[WORD.charAt(i + 1)];
+      L = Math.sqrt((b[0] - a[0]) * (b[0] - a[0]) + (b[1] - a[1]) * (b[1] - a[1]));
+      m = Math.max(4, Math.round(L / 5)); nx = (a[1] - b[1]) / L; ny = (b[0] - a[0]) / L;
+      s = (i % 2 ? -1 : 1) * Math.min(d.bow * L, 16);
+      for (j = 0; j < m; j++) {
+        t = j / m;
+        pts.push([a[0] + (b[0] - a[0]) * t + nx * s * Math.sin(Math.PI * t), a[1] + (b[1] - a[1]) * t + ny * s * Math.sin(Math.PI * t)]);
+      }
+    }
+    pts.push(KEY[WORD.charAt(WORD.length - 1)].slice());
+    for (i = 0; i < pts.length; i++) {
+      t = i / (pts.length - 1);
+      pts[i][0] += A * Math.sin(t * 11 + 0.6); pts[i][1] += A * 0.8 * Math.sin(t * 7 + 2.1);
+    }
+    samp = [];
+    for (i = 0; i < N; i++) {
+      j = Math.round(i * (pts.length - 1) / (N - 1)); c = nearest(pts[j]);
+      samp.push(j);
+      at(regs[i], { x: KEY[c][0] - 30, y: KEY[c][1] - 30 });
+      at(dots[i], { cx: pts[j][0].toFixed(1), cy: pts[j][1].toFixed(1) });
+      chs[i].textContent = c;
+    }
+    TD = Math.round(60000 / d.wpm); total = TD + 3600;
+    document.getElementById("g2t-how").textContent = d.how;
+    document.getElementById("g2t-k").textContent = d.k;
+    document.getElementById("g2t-big").textContent = d.big;
+    document.getElementById("g2t-s1").textContent = d.s1;
+    document.getElementById("g2t-s2").textContent = d.s2;
+  }
+  function render(t) {
+    var p = Math.min(1, t / TD), m = p * (pts.length - 1), k = Math.floor(m), f = m - k, i, s = "", cx = pts[k][0], cy = pts[k][1], on;
+    for (i = 0; i <= k; i++) s += (i ? "L" : "M") + pts[i][0].toFixed(1) + "," + pts[i][1].toFixed(1);
+    if (k < pts.length - 1) {
+      cx += (pts[k + 1][0] - cx) * f; cy += (pts[k + 1][1] - cy) * f;
+      s += "L" + cx.toFixed(1) + "," + cy.toFixed(1);
+    }
+    path.setAttribute("d", s);
+    at(cur, { cx: cx.toFixed(1), cy: cy.toFixed(1) }); cur.style.opacity = p < 1 ? 1 : 0;
+    for (i = 0; i < N; i++) {
+      on = samp[i] <= m + 0.001;
+      regs[i].style.opacity = on ? 1 : 0; dots[i].style.opacity = on ? 1 : 0; chs[i].style.opacity = on ? 1 : 0;
+      cells[i].setAttribute("class", "k-cell" + (on ? " is-on" : ""));
+    }
+    dec.setAttribute("class", "k-dec" + (t > TD + 300 ? " is-on" : ""));
+    var fade = t > total - 400 ? Math.max(0, (total - t) / 400) : 1;
+    word.style.opacity = t > TD + 900 ? fade : 0;
+    gR.style.opacity = fade; gD.style.opacity = fade; gH.style.opacity = fade; path.style.opacity = fade;
+  }
+  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("g2t-play");
+  function frame(now) {
+    if (t0 === null) t0 = now - tPaused;
+    render((now - t0) % total);
+    raf = requestAnimationFrame(frame);
+  }
+  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
+  function stop() {
+    if (raf === null) return;
+    cancelAnimationFrame(raf); raf = null;
+    if (t0 !== null) tPaused = (performance.now() - t0) % total;
+  }
+  function still() { tPaused = TD + 1200; render(tPaused); }
+  function select(name) {
+    tab = name; build();
+    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-t") === name ? "true" : "false");
+    });
+    stop(); tPaused = 0;
+    if (playing) start(); else still();
+  }
+  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+    b.addEventListener("click", function () { select(b.getAttribute("data-t")); });
+  });
+  playBtn.addEventListener("click", function () {
+    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
+    if (playing) start(); else stop();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
+  }
+  build();
+  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { start(); render(0); }
+})();
+</script>

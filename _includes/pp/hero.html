@@ -1,0 +1,22 @@
+{%- assign p = page.paper -%}
+<section class="pp-hero">
+<p class="pp-eyebrow"><span class="pp-chip">{{ p.kind }}</span><span>{{ p.venue }}</span></p>
+<p class="pp-tldr">{{ page.tldr }}</p>
+<p class="pp-byline"><b>{{ p.authors }}</b><br>{{ p.affiliation }}{% if p.venue_full %}<br>{{ p.venue_full }}{% endif %}</p>
+<div class="pp-actions">
+{%- for l in p.links -%}
+<a class="pp-btn{% if forloop.first %} is-primary{% endif %}" href="{% if l.local %}{{ l.url | relative_url }}{% else %}{{ l.url }}{% endif %}">{{ l.label }}</a>
+{%- endfor -%}
+<a class="pp-btn" href="#cite-this-paper">Cite</a>
+</div>
+{%- if page.glance %}
+<div class="pp-glance">
+{%- for g in page.glance -%}
+<div><span class="pp-v">{{ g.value }}</span><span class="pp-l">{{ g.label }}</span></div>
+{%- endfor -%}
+</div>
+{%- endif %}
+{%- if page.abstract %}
+<details class="pp-abstract"><summary>Read the paper's abstract</summary><p>{{ page.abstract }}</p></details>
+{%- endif %}
+</section>

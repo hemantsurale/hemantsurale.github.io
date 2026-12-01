@@ -1,0 +1,176 @@
+<div class="pp-demo" id="vgo">
+<style>
+#vgo .pp-demo-stage { max-height: 400px; }
+#vgo .pp-demo-stage text { font-size: 13px; }
+#vgo .pp-demo-stage text.d-m { fill: var(--pp-muted); }
+#vgo .pp-demo-stage text.d-sm { font-size: 12px; }
+#vgo .pp-demo-stage text.d-say { font-size: 14px; }
+#vgo .pp-demo-stage text.d-chime { fill: var(--global-theme-color); font-weight: 600; font-size: 14px; }
+#vgo .d-seg { fill: var(--pp-faint); stroke: var(--global-divider-color); }
+#vgo .d-seg.is-on { fill: color-mix(in srgb, var(--global-text-color) 16%, transparent); stroke: var(--global-text-color); }
+#vgo .d-seg.is-on.m1 { fill: color-mix(in srgb, var(--pp-mode) 25%, transparent); stroke: var(--pp-mode); }
+#vgo .d-seg.is-on.m2 { fill: color-mix(in srgb, var(--pp-good) 25%, transparent); stroke: var(--pp-good); }
+#vgo .d-seg.is-on.m3 { fill: color-mix(in srgb, var(--global-theme-color) 25%, transparent); stroke: var(--global-theme-color); }
+#vgo .d-ring { fill: var(--global-bg-color); stroke: var(--pp-muted); stroke-width: 1.5; }
+#vgo .d-ring.is-on { fill: var(--global-theme-color); stroke: var(--global-theme-color); }
+#vgo .d-phone { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2; }
+#vgo .d-ui { fill: color-mix(in srgb, var(--global-text-color) 30%, transparent); }
+#vgo .d-pic { fill: color-mix(in srgb, var(--global-text-color) 14%, transparent); }
+#vgo .d-btn { fill: none; stroke: var(--pp-muted); stroke-width: 1.2; }
+#vgo .d-out { fill: none; stroke-width: 2.5; display: none; }
+#vgo .d-out.is-v2a { stroke: var(--pp-mode); display: inline; }
+#vgo .d-out.is-a2v { stroke: var(--global-theme-color); display: inline; }
+#vgo .d-out.is-foc { stroke: var(--pp-good); display: inline; }
+#vgo .d-out.is-held { stroke-dasharray: 5 3; }
+#vgo .d-fab { stroke: none; }
+#vgo .d-fab.is-v2a { fill: var(--pp-mode); }
+#vgo .d-fab.is-a2v { fill: var(--global-theme-color); }
+#vgo .d-pop { fill: var(--global-bg-color); stroke: var(--global-theme-color); stroke-width: 2; }
+#vgo .d-pill { fill: var(--global-theme-color); }
+#vgo .pp-demo-stage text.d-pilltxt { fill: #fff; font-size: 12px; }
+#vgo .d-bub { fill: color-mix(in srgb, var(--pp-good) 14%, var(--global-bg-color)); stroke: var(--pp-good); stroke-width: 1.5; }
+#vgo .d-touch { fill: none; stroke: var(--global-text-color); stroke-width: 2.5; }
+#vgo .pp-cost button { margin-left: 0.3rem; }
+</style>
+<div class="pp-demo-tabs" role="group" aria-label="Choose a transition">
+<button type="button" data-t="0" aria-pressed="true">V2A: screen to audio</button>
+<button type="button" data-t="1" aria-pressed="false">Audio mode</button>
+<button type="button" data-t="2" aria-pressed="false">A2V: audio to screen</button>
+</div>
+<svg class="pp-demo-stage" viewBox="0 2 380 264" role="img" aria-label="Step-through of Viago on a phone showing a social media post by Judy Moore. Visual mode, then V2A mode with orange outlines and a spoken headline, then audio mode with the phone at the side, gestures and spoken text, then A2V mode with blue outlines and a pop-up to finish a held share, then visual mode again.">
+<g id="vgo-strip"></g>
+<text class="d-m" x="4" y="50" id="vgo-st1"></text>
+<text class="d-m" x="4" y="66" id="vgo-st2"></text>
+<text class="d-chime" x="376" y="50" text-anchor="end" id="vgo-chime">&#9834; chime</text>
+<rect class="d-phone" x="132" y="36" width="116" height="226" rx="14"/>
+<g id="vgo-e-name"><circle class="d-ui" cx="150" cy="66" r="7"/><text class="d-sm" x="161" y="64" font-weight="600">Judy Moore</text><text class="d-sm d-m" x="161" y="79">7 hours ago</text></g>
+<g id="vgo-e-text"><rect class="d-ui" x="144" y="91" width="92" height="4" rx="2"/><rect class="d-ui" x="144" y="99" width="74" height="4" rx="2"/></g>
+<g id="vgo-e-img"><rect class="d-pic" x="144" y="112" width="92" height="54" rx="3"/><path class="d-ui" d="M152,160 L170,138 L184,152 L196,142 L228,160 Z"/></g>
+<g id="vgo-e-like"><rect class="d-btn" x="144" y="175" width="42" height="18" rx="4"/><text class="d-sm" x="165" y="188" text-anchor="middle">Like</text></g>
+<g id="vgo-e-share"><rect class="d-btn" x="192" y="175" width="44" height="18" rx="4"/><text class="d-sm" x="214" y="188" text-anchor="middle">Share</text></g>
+<g id="vgo-e-next"><circle class="d-ui" cx="150" cy="216" r="7"/><rect class="d-ui" x="161" y="212" width="50" height="4" rx="2"/><rect class="d-ui" x="161" y="220" width="36" height="4" rx="2"/><rect class="d-ui" x="144" y="232" width="92" height="4" rx="2"/></g>
+<rect class="d-out" id="vgo-o-post" x="139" y="52" width="102" height="148" rx="5"/>
+<rect class="d-out" id="vgo-o-name" x="142" y="55" width="96" height="29" rx="4"/>
+<rect class="d-out" id="vgo-o-text" x="141" y="87" width="98" height="20" rx="4"/>
+<rect class="d-out" id="vgo-o-img" x="141" y="109" width="98" height="60" rx="4"/>
+<rect class="d-out" id="vgo-o-like" x="141" y="172" width="48" height="24" rx="5"/>
+<rect class="d-out" id="vgo-o-share" x="189" y="172" width="50" height="24" rx="5"/>
+<circle class="d-fab" id="vgo-fab" cx="228" cy="240" r="9"/>
+<g id="vgo-pop"><rect class="d-pop" x="146" y="116" width="88" height="48" rx="6"/><text class="d-sm" x="190" y="134" text-anchor="middle">Finish share?</text><rect class="d-pill" x="161" y="141" width="58" height="17" rx="8"/><text class="d-pilltxt" x="190" y="154" text-anchor="middle">Confirm</text></g>
+<circle class="d-touch" id="vgo-tap"/>
+<circle class="d-touch" id="vgo-tap2"/>
+<path class="d-touch" id="vgo-swipe" d="M-16,0 L16,0 M8,-7 L16,0 L8,7"/>
+<g id="vgo-bub"><rect class="d-bub" id="vgo-bubr" y="92" width="122" rx="8"/><text class="d-say" id="vgo-l0" y="113"></text><text class="d-say" id="vgo-l1" y="131"></text><text class="d-say" id="vgo-l2" y="149"></text><text class="d-sm d-m" id="vgo-tag"></text></g>
+</svg>
+<div class="pp-demo-readout">
+<div><span class="pp-k" id="vgo-k"></span><p class="pp-how" id="vgo-how"></p></div>
+<div class="pp-cost"><span class="pp-k" id="vgo-rk"></span><b id="vgo-rv"></b><button type="button" class="pp-demo-play" id="vgo-back">Back</button><button type="button" class="pp-demo-play" id="vgo-next">Next</button><button type="button" class="pp-demo-play" id="vgo-play">Pause</button></div>
+</div>
+</div>
+<p class="pp-demo-note">The steps, spoken lines and gestures follow the paper's description of Viago and its Study 2 task; the timing is illustrative. The rating under each transition is the Study 2 mean on a 7-point scale. Colors follow this site's theme; in the app, V2A cues are orange and A2V cues are blue.</p>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("vgo");
+  if (!root) return;
+  function $(id) { return document.getElementById("vgo-" + id); }
+  var MODES = ["Visual", "V2A", "Audio", "A2V", "Visual"];
+  var R = [["V2A preview rated clear", "5.85 / 7"], ["Understanding audio on the go", "6.38 / 7"], ["A2V review rated clear", "5.69 / 7"]];
+  var UP = ["Phone raised,", "face in view"], DOWN = ["Phone at your side,", "no face in view"];
+  var S = [
+    { st: 0, m: 0, up: 1, how: "Visual mode. While waiting for an order, you scroll the feed as usual." },
+    { st: 0, m: 1, up: 1, fab: "v2a", out: "post", say: ["Judy Moore,", "7 hours ago"], tag: "headline (left)", how: "Tap the orange button to start V2A mode. The current post is outlined, because audio will start there, and its headline is read aloud." },
+    { st: 0, m: 1, up: 1, fab: "v2a", out: "name text img like share", g: "tap", gx: 214, gy: 184, how: "Outlines preview what you can reach by ear: name, time, text, image and your buttons. Like joined on its own (clicked 3 times within 1 minute); a single tap on Share adds it." },
+    { st: 1, m: 2, up: 0, chime: 0, foc: "name", say: ["Judy Moore,", "7 hours ago"], tag: "same headline", how: "A chime: time to walk. You lower the phone, no face is in view, and audio mode starts on the same headline. The screen dims all but the focused element, for quick glances." },
+    { st: 1, m: 2, up: 0, foc: "text", g: "tap", gx: 190, gy: 140, say: ["Starting your", "garden", "journey?…"], tag: "female voice", how: "A single tap anywhere enters the post, and its text is read in a female voice." },
+    { st: 1, m: 2, up: 0, foc: "img", g: "swipe", gx: 190, gy: 140, say: ["(image", "description)"], tag: "male voice", how: "Swipe right to the next element. Image descriptions use a male voice, so they are easy to tell from text." },
+    { st: 1, m: 2, up: 0, foc: "share", held: 1, g: "double", gx: 190, gy: 140, say: ["Please revisit", "and confirm to", "share later."], tag: "from the right", right: 1, how: "Swipe right to Share and double tap. Sharing is visible to others, so Viago holds it until you can look." },
+    { st: 2, m: 3, up: 1, chime: 1, fab: "a2v", out2: "post share", say: ["Judy Moore,", "7 hours ago"], tag: "same headline", how: "Another chime: back at your seat, you raise the phone. The blue button jumps to the first post you heard, and what you used in audio mode is outlined." },
+    { st: 2, m: 3, up: 1, fab: "a2v", out2: "share", pop: 1, how: "The held share pops up, so you can confirm and finish it visually." },
+    { st: 2, m: 4, up: 1, how: "Back in visual mode, right where you left off." }
+  ];
+  var seg = [], ring = [], i;
+  for (i = 0; i < 5; i++) {
+    var r = document.createElementNS(NS, "rect"), t = document.createElementNS(NS, "text");
+    r.setAttribute("x", 2 + i * 75.6); r.setAttribute("y", 6); r.setAttribute("width", 72); r.setAttribute("height", 20); r.setAttribute("rx", 4);
+    t.setAttribute("x", 38 + i * 75.6); t.setAttribute("y", 20.5); t.setAttribute("text-anchor", "middle"); t.textContent = MODES[i];
+    $("strip").appendChild(r); $("strip").appendChild(t); seg.push(r);
+  }
+  for (i = 0; i < 2; i++) {
+    var c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", 151 + i * 75.6); c.setAttribute("cy", 16); c.setAttribute("r", 5);
+    $("strip").appendChild(c); ring.push(c);
+  }
+  var KEYS = ["post", "name", "text", "img", "like", "share"], EL = ["name", "text", "img", "like", "share", "next"];
+  var step = 1, DUR = 3600;
+  function has(list, k) { return list ? (" " + list + " ").indexOf(" " + k + " ") >= 0 : false; }
+  function clamp(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+  function render(p) {
+    var s = S[step], k, j, cls, x0;
+    for (j = 0; j < 5; j++) seg[j].setAttribute("class", "d-seg" + (j === s.m ? " is-on m" + j : ""));
+    for (j = 0; j < 2; j++) ring[j].setAttribute("class", "d-ring" + (s.chime === j ? " is-on" : ""));
+    $("chime").style.opacity = s.chime === undefined ? 0 : clamp(1.4 - p * 1.6);
+    $("st1").textContent = (s.up ? UP : DOWN)[0]; $("st2").textContent = (s.up ? UP : DOWN)[1];
+    for (j = 0; j < EL.length; j++) $("e-" + EL[j]).style.opacity = s.m === 2 && s.foc !== EL[j] ? 0.15 : 1;
+    for (j = 0; j < KEYS.length; j++) {
+      k = KEYS[j]; cls = "d-out";
+      if (has(s.out, k)) cls += " is-v2a"; else if (has(s.out2, k)) cls += " is-a2v"; else if (s.foc === k) cls += " is-foc";
+      if (s.held && k === "share") cls += " is-held";
+      $("o-" + k).setAttribute("class", cls);
+    }
+    $("fab").setAttribute("class", "d-fab" + (s.fab ? " is-" + s.fab : ""));
+    $("fab").style.display = s.fab ? "" : "none";
+    $("pop").style.display = s.pop ? "" : "none";
+    $("pop").style.opacity = clamp(p * 4);
+    var tap = $("tap"), tap2 = $("tap2"), sw = $("swipe"), q = clamp(p * 2);
+    tap.style.display = s.g === "tap" || s.g === "double" ? "" : "none";
+    tap2.style.display = s.g === "double" ? "" : "none";
+    sw.style.display = s.g === "swipe" ? "" : "none";
+    if (s.g) {
+      tap.setAttribute("cx", s.gx); tap.setAttribute("cy", s.gy); tap.setAttribute("r", (4 + 14 * q).toFixed(1)); tap.style.opacity = 1 - q;
+      var q2 = clamp(p * 2 - 0.35);
+      tap2.setAttribute("cx", s.gx); tap2.setAttribute("cy", s.gy); tap2.setAttribute("r", (4 + 14 * q2).toFixed(1)); tap2.style.opacity = q2 > 0 ? 1 - q2 : 0;
+      sw.setAttribute("transform", "translate(" + (s.gx - 20 + 40 * q).toFixed(1) + "," + s.gy + ")"); sw.style.opacity = 1 - q * 0.8;
+    }
+    $("bub").style.display = s.say ? "" : "none";
+    if (s.say) {
+      x0 = s.right ? 254 : 4;
+      $("bub").style.opacity = clamp((p - 0.08) * 6);
+      $("bubr").setAttribute("x", x0); $("bubr").setAttribute("height", 34 + s.say.length * 18);
+      for (j = 0; j < 3; j++) { $("l" + j).setAttribute("x", x0 + 10); $("l" + j).textContent = s.say[j] || ""; }
+      $("tag").setAttribute("x", x0 + 10); $("tag").setAttribute("y", 117 + s.say.length * 18); $("tag").textContent = s.tag;
+    }
+    $("k").textContent = "Step " + (step + 1) + " of " + S.length;
+    $("how").textContent = s.how;
+    $("rk").textContent = R[s.st][0]; $("rv").textContent = R[s.st][1];
+    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+      b.setAttribute("aria-pressed", Number(b.getAttribute("data-t")) === s.st ? "true" : "false");
+    });
+  }
+  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = $("play");
+  function frame(now) {
+    if (t0 === null) t0 = now - tPaused;
+    var e = now - t0;
+    if (e >= DUR) { step = (step + 1) % S.length; t0 = now; e = 0; }
+    tPaused = e; render(e / DUR);
+    raf = requestAnimationFrame(frame);
+  }
+  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
+  function stop() { if (raf === null) return; cancelAnimationFrame(raf); raf = null; }
+  function setPlaying(v) { playing = v; playBtn.textContent = v ? "Pause" : "Play"; if (v) start(); else stop(); }
+  function go(n) { step = (n + S.length) % S.length; tPaused = 0; stop(); if (playing) start(); else render(0.3); }
+  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+    b.addEventListener("click", function () { var st = Number(b.getAttribute("data-t")); go(st === 0 ? 1 : (st === 1 ? 3 : 7)); });
+  });
+  $("back").addEventListener("click", function () { setPlaying(false); go(step - 1); });
+  $("next").addEventListener("click", function () { setPlaying(false); go(step + 1); });
+  playBtn.addEventListener("click", function () { setPlaying(!playing); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
+  }
+  step = 1;
+  if (reduce) { setPlaying(false); render(0.3); } else { step = 0; render(0); start(); }
+})();
+</script>

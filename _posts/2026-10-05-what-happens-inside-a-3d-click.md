@@ -7,6 +7,59 @@ tags: vr pointing gaze
 categories: papers
 thumbnail: /assets/img/publication_preview/ICMI26_pointing.png
 related_posts: false
+paper_post: true
+paper:
+  kind: Conference paper
+  venue: ICMI '26
+  authors: Junhan Kong, Jacqui Fashimpaur, Michael J. Proulx, Hemant Bhaskar Surale, Jacob O. Wobbrock, Amy Karlson
+  affiliation: University of Washington; Reality Labs Research, Meta
+  venue_full: International Conference on Multimodal Interaction, Napoli, Italy
+  links:
+    - { label: PDF, url: /assets/pdf/Quantifying3DPointing.pdf, local: true }
+    - { label: ACM DL, url: "https://doi.org/10.1145/3776574.3831138" }
+    - { label: All publications, url: "/publications/#kong2026quantifying", local: true }
+tldr: A VR click lasts about 0.17 seconds, and the ray, eyes and hand keep moving during it. The steadiest technique had the lowest throughput, and scoring clicks where ray and gaze agreed most raised hits from 91.8% to 93.6%.
+glance:
+  - { value: "36", label: "participants, five pointing techniques" }
+  - { value: "0.17 s", label: "average click, about 12 sensor samples" }
+  - { value: "8", label: "measures kept from 31 we explored" }
+  - { value: "93.6%", label: "hits with the alignment-adjusted endpoint, up from 91.8%" }
+abstract: >-
+  Measures of target selection in virtual reality (VR) have focused mainly on overall performance, such as speed and accuracy. However, a selection is not atomic: numerous things happen during the short "click" when a target is selected. In this work, we formalize a set of measures that provide insight into what happens during this process. The measures characterize the pointer movement, user behaviors (gaze, head, hand and finger), and coordination between modalities. To validate the measures, we collected pointing data from 36 participants using five different 3D pointing techniques. Our results show that these measures effectively characterize pointing performance, task load, perceived exertion, ease of use/learning, comfort, and sense of agency. We found that tolerating less "stable" pointing and considering alignment between modalities both improve pointing performance. Our findings suggest that 3D pointing should prioritize speed, allow for more movements during selection, and consider coordination of different modalities.
+jump:
+  - { id: try-the-task, label: The task }
+  - { id: eight-measures-from-one-click, label: The measures }
+  - { id: what-we-found, label: Findings }
+  - { id: design-implications, label: Implications }
+  - { id: limitations, label: Limitations }
+  - { id: study-blueprint, label: Study blueprint }
+  - { id: cite-this-paper, label: Cite }
+charts:
+  tp:
+    title: Throughput by technique (bits/s)
+    max: 2.8
+    note: Means over 36 participants. Throughput combines speed and accuracy. With one value per participant and technique the paper ran no test on it, but the order follows pointer movement during the click.
+    bars:
+      - { label: Controller, value: 2.49, tone: best }
+      - { label: Gaze-Contr, value: 2.23 }
+      - { label: Gaze-Pinch, value: 1.94 }
+      - { label: Ring, value: 1.75 }
+      - { label: Handray, value: 1.34, tone: worst }
+cite:
+  text: >-
+    Junhan Kong, Jacqui Fashimpaur, Michael J. Proulx, Hemant Bhaskar Surale, Jacob O. Wobbrock, and Amy Karlson. 2026. Quantifying 3D Pointing: Characterizing What Happens During Pointing Selection in Virtual Reality. In <em>Proceedings of the 28th International Conference on Multimodal Interaction (ICMI '26)</em>, Napoli, Italy. ACM, 273–289. <a href="https://doi.org/10.1145/3776574.3831138">https://doi.org/10.1145/3776574.3831138</a>
+  bibtex: |
+    @inproceedings{kong2026quantifying,
+      title     = {Quantifying 3D Pointing: Characterizing What Happens During Pointing Selection in Virtual Reality},
+      author    = {Kong, Junhan and Fashimpaur, Jacqui and Proulx, Michael J. and Surale, Hemant Bhaskar and Wobbrock, Jacob O. and Karlson, Amy},
+      booktitle = {Proceedings of the 28th International Conference on Multimodal Interaction},
+      series    = {ICMI '26},
+      location  = {Napoli, Italy},
+      pages     = {273--289},
+      year      = {2026},
+      publisher = {ACM},
+      doi       = {10.1145/3776574.3831138}
+    }
 _styles: |
   .qp-fig { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin: 1.5rem 0 0; }
   .qp-fig svg { flex: 1 1 380px; min-width: 0; max-width: 540px; height: auto; }
@@ -31,43 +84,30 @@ _styles: |
   .qp-fig .qp-target { stroke: var(--global-text-color); stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; opacity: 0.5; }
   .qp-fig .qp-link { stroke: var(--global-text-color-light); stroke-width: 1; opacity: 0.8; }
   .qp-fig .qp-ring { stroke: var(--global-text-color); stroke-width: 1.5; fill: none; }
-  .qp-header { text-align: center; margin-bottom: 1.5rem; }
-  pre.highlight { white-space: pre-wrap; word-break: break-word; }
-  .qp-links { margin-top: 0.75rem; }
-  .qp-links a.btn { color: var(--global-text-color); border: 1px solid var(--global-text-color); padding: 0.25rem 1rem; margin: 0.2rem; }
-  .qp-links a.btn:hover { color: var(--global-theme-color); border-color: var(--global-theme-color); }
 ---
 
-<div class="qp-header">
-Junhan Kong<sup>1</sup>, Jacqui Fashimpaur<sup>2</sup>, Michael J. Proulx<sup>2</sup>, Hemant Bhaskar Surale<sup>2</sup>, Jacob O. Wobbrock<sup>1</sup>, Amy Karlson<sup>2</sup><br>
-<sup>1</sup>University of Washington &nbsp;&middot;&nbsp; <sup>2</sup>Reality Labs Research, Meta<br>
-<em>Conference paper · ICMI '26: International Conference on Multimodal Interaction, Napoli, Italy</em>
-<div class="qp-links">
-<a href="{{ '/assets/pdf/Quantifying3DPointing.pdf' | relative_url }}" class="btn btn-sm z-depth-0" role="button">PDF</a>
-<a href="https://doi.org/10.1145/3776574.3831138" class="btn btn-sm z-depth-0" role="button">ACM DL</a>
-<a href="{{ '/publications/' | relative_url }}#kong2026quantifying" class="btn btn-sm z-depth-0" role="button">Publication</a>
-<a href="#bibtex" class="btn btn-sm z-depth-0" role="button">BibTeX</a>
+{% include pp/hero.html %}
+{% include pp/jump.html %}
+
+## Try the task
+
+<p class="pp-lede">A VR selection is not a single instant: between press and release, the ray, the eyes, the head and the hand all keep moving. We recorded every sensor sample inside that window while 36 people selected targets with five pointing techniques.</p>
+
+{% include demos/what-happens-inside-a-3d-click.html %}
+
+Gray spheres, 5° or 10° wide, appeared one at a time at random positions within ±35° of the center of view, 2 m away, in a Meta Quest Pro. Each participant used all five techniques, with 5 practice and 40 test trials per technique and target size; 13,885 trials (98.4%) remained after removing outliers.
+
+<details class="pp-more"><summary>See the five techniques and the apparatus</summary><div class="pp-more-body">
+<p>The techniques cover different pointing modalities (controller, gaze, hand, finger) and selection triggers (button, pinch, thumb tap), from widely used controllers to a novel wearable. A Unity testbed recorded gaze, head and controller at 72 Hz and hand tracking at 60 Hz. The ring prototype (ElectroRing) combines a 9-axis IMU with electrodes that detect the thumb tap. After each block, participants rated task load (NASA-TLX), perceived exertion (Borg CR-10), ease of use, ease of learning, comfort and sense of agency.</p>
+<div class="pp-figrow">
+<figure><img src="{{ '/assets/img/blog/quantifying-3d-pointing/fig2-techniques.png' | relative_url }}" alt="Line drawings of the five pointing techniques: Controller, Gaze-Contr, Gaze-Pinch, Handray, and Ring, each with a dashed ray from the input to a spherical target." loading="lazy"><figcaption>Controller: point and press. Gaze-Contr: look, then press. Gaze-Pinch: look, then pinch. Handray: a ray from the palm, pinch to select. Ring: a ray from a ring, thumb tap to select.</figcaption></figure>
+<figure><img src="{{ '/assets/img/blog/quantifying-3d-pointing/fig3-teaser.png' | relative_url }}" alt="Photos of a participant using each of the five pointing techniques, above screenshots of a gray target before selection and a yellow highlighted target during selection." loading="lazy"><figcaption>Posture while pointing (top), the target before selection (middle), and during selection (bottom).</figcaption></figure>
 </div>
-</div>
+</div></details>
 
-{% include figure.html path="assets/img/blog/quantifying-3d-pointing/fig3-teaser.png" class="img-fluid rounded z-depth-1" alt="Photos of a participant using each of the five pointing techniques, above screenshots of a gray target before selection and a yellow highlighted target during selection." %}
-<div class="caption">The five techniques we tested: a participant's posture while pointing (top), the target before selection (middle), and the target during selection (bottom). Figure from the paper.</div>
+## Eight measures from one click
 
-## Quick facts
-
-A VR selection is not a single instant. Between press and release, which took about 0.17 seconds on average in our study, the ray, eyes, head, and hand all keep moving. Overall, our work contributes:
-
-1. **Eight measures** that characterize pointer movement, gaze, head, and hand movement, and the alignment between gaze and pointer during a selection.
-2. **A validation study** with 36 participants, five 3D pointing techniques, and 13,885 trials, showing that the measures track accuracy, throughput, task load, exertion, and user experience.
-3. **Design implications** for 3D pointing: tolerate less stable pointing, prioritize speed and low latency, and design for coordination across modalities.
-
-## Abstract
-
-Measures of target selection in virtual reality (VR) have focused mainly on overall performance, such as speed and accuracy. However, a selection is not atomic: numerous things happen during the short "click" when a target is selected. In this work, we formalize a set of measures that provide insight into what happens during this process. The measures characterize the pointer movement, user behaviors (gaze, head, hand and finger), and coordination between modalities. To validate the measures, we collected pointing data from 36 participants using five different 3D pointing techniques. Our results show that these measures effectively characterize pointing performance, task load, perceived exertion, ease of use/learning, comfort, and sense of agency. We found that tolerating less "stable" pointing and considering alignment between modalities both improve pointing performance. Our findings suggest that 3D pointing should prioritize speed, allow for more movements during selection, and consider coordination of different modalities.
-
-## The idea: look inside the click
-
-When we compare pointing techniques in VR, we usually report speed and accuracy, which treat a selection as a single instant. Instead, we recorded every sensor sample between selection start and selection end (about 12 samples per click) and computed measures over that window.
+Speed and accuracy treat a selection as a single instant. Instead, we computed measures over the samples between selection start and selection end.
 
 <div class="qp-fig">
 <svg viewBox="0 0 440 335" role="img" aria-label="Timeline of one selection, from press to release. The pointer ray jitters, gaze holds with small jumps, the head stays nearly still, and the hand drifts. Each lane is labeled with the measure computed from it.">
@@ -115,63 +155,70 @@ When we compare pointing techniques in VR, we usually report speed and accuracy,
   <text class="qp-small" x="64" y="332">alignment distance (mean)</text>
 </svg>
 </div>
-<div class="caption">The timeline shows what each modality does during one selection, with the measure we compute from it. The task-plane view shows the alignment measures, which compare where the pointer and the eyes land.</div>
+<div class="caption">Left: what each modality does during one selection, with the measure computed from it. Right: the alignment measures compare where the pointer and the eyes land on the task plane.</div>
 
-We started from 31 candidate measures and kept the eight that correlated with performance and user ratings and were easiest to interpret. They fall into three groups:
+From 31 candidate measures we kept the eight that correlated with performance and user ratings and were easiest to interpret:
 
 - **Pointer:** how much the ray direction jitters (*pointer direction variability*) and how far the cursor wanders on the target plane (*hit point variability*).
 - **Single modality:** how far the eyes and head turn (*gaze* and *head direction range*), how far the palm moves (*palm position drift*), and how much the index fingertip moves (*index fingertip variability*).
-- **Alignment:** how far apart the pointer and gaze land on average (*mean alignment distance*), and where the pointer was at the moment it agreed most with gaze (*alignment-adjusted endpoint*).
+- **Alignment:** how far apart the pointer and gaze land on average (*mean alignment distance*), and where the pointer was when it agreed most with gaze (*alignment-adjusted endpoint*).
 
-The measures only need the sensor samples from inside the click, so they are cheap enough to compute at runtime.
+The measures need only the samples from inside the click, so they are cheap enough to compute at runtime.
 
-## Experiment
+## What we found
 
-**Techniques.** We chose five techniques that cover different pointing modalities (controller, gaze, hand, finger) and selection triggers (button, pinch, thumb tap), from widely used controllers to a novel wearable.
+<div class="pp-findings">
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">1</span><h3 id="finding-steady">Steadier clicks hit more often</h3></div>
+<p>Across trials, the less the ray direction changed during the click, the more likely the click was a hit (χ²(1) = 538.1, p &lt; .01). Controller was the most accurate technique, followed by Handray.</p>
+<div class="pp-pair">
+<div class="pp-stat is-good"><span class="pp-v">89.5%</span><span class="pp-l">of 13,885 valid trials hit the target</span></div>
+<div class="pp-stat is-bad"><span class="pp-v">1,458</span><span class="pp-l">trials missed (10.5%)</span></div>
+<div class="pp-stat"><span class="pp-v">0.17 s</span><span class="pp-l">average click, SD 0.08 s</span></div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">2</span><h3 id="finding-throughput">Yet the steadiest technique had the lowest throughput</h3></div>
+<p>Handray moved least during the click but had the lowest throughput and the highest physical demand. Controller moved most, with the highest throughput and the lowest physical demand. Holding a ray still in mid-air takes effort, so speed mattered more than accuracy for overall performance.</p>
+{% include pp/bars.html chart=page.charts.tp %}
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">3</span><h3 id="finding-ratings">Less movement went with worse ratings</h3></div>
+<p>The pattern held beyond accuracy: clicks with less movement went with higher task load and exertion, and with lower ease of use, comfort and sense of agency.</p>
+<div class="pp-pair">
+<div class="pp-stat"><span class="pp-v">5 of 6</span><span class="pp-l">NASA-TLX scales linked to pointer movement (all but temporal demand)</span></div>
+<div class="pp-stat"><span class="pp-v">3 of 4</span><span class="pp-l">other ratings linked to it: ease of use, comfort, agency</span></div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">4</span><h3 id="finding-alignment">Eyes and hands work as a team</h3></div>
+<p>For the three techniques that do not point with gaze (Controller, Handray, Ring), we rescored each click at the alignment-adjusted endpoint instead of the usual rule, which needs the ray on the target at both press and release. Modalities were also linked across the body: gaze range went with hand and finger exertion, and mean alignment distance with task load.</p>
+<div class="pp-pair">
+<div class="pp-stat is-good"><span class="pp-v">91.8% → 93.6%</span><span class="pp-l">hit rate over 8,170 trials</span></div>
+<div class="pp-stat is-good"><span class="pp-v">196</span><span class="pp-l">misses became hits</span></div>
+<div class="pp-stat is-bad"><span class="pp-v">52</span><span class="pp-l">hits became misses</span></div>
+</div>
+</div>
+</div>
 
-{% include figure.html path="assets/img/blog/quantifying-3d-pointing/fig2-techniques.png" class="img-fluid rounded z-depth-1" alt="Line drawings of the five pointing techniques: Controller, Gaze-Contr, Gaze-Pinch, Handray, and Ring, each with a dashed ray from the input to a spherical target." %}
-<div class="caption">The five techniques. Controller: point and click with the controller. Gaze-Contr: look, then press the controller button. Gaze-Pinch: look, then pinch. Handray: a ray from the palm, select by pinching. Ring: a ray from a ring on the index finger (ElectroRing), select with a thumb tap. Figure from the paper.</div>
-
-**Apparatus.** A Unity testbed on a Meta Quest Pro. Gaze, head, and controller were recorded at 72 Hz and hand tracking at 60 Hz. The ring prototype (ElectroRing) combines a 9-axis IMU with electrodes that detect the thumb tap.
-
-**Task.** Gray spherical targets appeared one at a time at random positions within ±35° of the center of view, 2 m away, in two sizes (5° and 10°). Each technique and size combination had 5 practice and 40 test trials.
-
-**Participants.** 36 people (14 women, 22 men, mean age 36.1), 35 of them right-handed. After removing outliers, we kept 13,885 valid trials (98.4%).
-
-**Measures.** Hit or miss for every trial, plus ratings after each block: NASA-TLX task load, Borg CR-10 perceived exertion, and ease of use, ease of learning, comfort, and sense of agency.
-
-## What do we learn?
-
-### 1. Steadier clicks are more accurate
-
-Across individual trials, the less the ray moved during the click, the more often it hit the target.
-
-{% include figure.html path="assets/img/blog/quantifying-3d-pointing/fig6-accuracy.png" class="img-fluid rounded z-depth-1" alt="Left: average accuracy per technique and target size, highest for Controller. Right: scatter plot of pointer direction variability against accuracy, with a downward trend line." %}
-<div class="caption">(a) Accuracy by technique and target size. (b) Blocks with more pointer movement during the click had lower accuracy. Figure from the paper.</div>
-
-### 2. But techniques that let you hold still were slower and more tiring
-
-Ranked by throughput, which combines speed and accuracy, the order was Controller (2.49 bits/s), Gaze-Contr (2.23), Gaze-Pinch (1.94), Ring (1.75), and Handray (1.34). Handray had the least pointer movement during the click and the highest physical demand. Controller had the most movement and the lowest physical demand.
-
-{% include figure.html path="assets/img/blog/quantifying-3d-pointing/fig7-physical-demand.png" class="img-fluid rounded z-depth-1" alt="Two interaction plots by technique: pointer direction variability is lowest for Handray, while physical demand is highest for Handray." %}
-<div class="caption">Pointer direction variability (left) and physical demand (right) move in opposite directions across techniques. Figure from the paper.</div>
-
-The same pattern held for task load, perceived exertion, ease of use, comfort, and sense of agency: less movement during the click went with worse ratings. Holding a ray perfectly still in mid-air takes effort in a way that resting a finger on a touchscreen does not, so speed mattered more than accuracy for overall performance.
-
-### 3. Eyes and hands work as a team
-
-For the three techniques that don't point with gaze (Controller, Handray, Ring), we rescored each click using the alignment-adjusted endpoint. (Normally a click counts as a hit when the ray is on the target both when the selection starts and when it ends.) The hit rate went from 91.8% to 93.6%: 196 misses became hits and 52 hits became misses. We also found correlations across modalities. For example, gaze range was linked to hand and finger exertion, and mean alignment distance was linked to task load.
+<details class="pp-more"><summary>See the paper's accuracy and physical demand charts</summary><div class="pp-more-body">
+<div class="pp-figrow">
+<figure><img src="{{ '/assets/img/blog/quantifying-3d-pointing/fig6-accuracy.png' | relative_url }}" alt="Left: average accuracy per technique and target size, highest for Controller. Right: scatter plot of pointer direction variability against accuracy, with a downward trend line." loading="lazy"><figcaption>(a) Accuracy by technique and target size. (b) Blocks with more pointer movement during the click had lower accuracy.</figcaption></figure>
+<figure><img src="{{ '/assets/img/blog/quantifying-3d-pointing/fig7-physical-demand.png' | relative_url }}" alt="Two interaction plots by technique: pointer direction variability is lowest for Handray, while physical demand is highest for Handray." loading="lazy"><figcaption>Pointer direction variability (left) and physical demand (right) move in opposite directions across techniques.</figcaption></figure>
+</div>
+</div></details>
 
 ## Design implications
 
-1. **Tolerate less stable pointing.** Don't make users hold a ray perfectly still to select.
-2. **Prioritize movement speed over pointing accuracy.**
-3. **Prioritize low latency over sensing accuracy.** Participants called Handray "laggy" and felt more in control when the pointer "actually followed the movement".
-4. **Design for coordination.** Gaze, head, and hands move together during a click, and using that alignment can rescue near misses.
+<div class="pp-use">
+<div class="pp-use-card is-yes"><p class="pp-use-k">Do</p><ul><li><b>Tolerate less stable pointing.</b> Don't make people hold a ray still to select.</li><li><b>Favor movement speed</b> over pointing accuracy.</li></ul></div>
+<div class="pp-use-card is-next"><p class="pp-use-k">Consider</p><ul><li><b>Design for coordination.</b> Gaze, head and hands move together during a click; their alignment can rescue near misses.</li><li><b>Measure at runtime.</b> The measures need only the samples inside the click.</li></ul></div>
+<div class="pp-use-card is-no"><p class="pp-use-k">Avoid</p><ul><li><b>Trading latency for sensing accuracy.</b> Participants called Handray "laggy" and felt more in control when the pointer "actually followed the movement".</li></ul></div>
+</div>
 
 ## Limitations
 
-We tested spherical targets at a fixed 2 m distance on a vertical plane, in fully virtual environments only, using the Quest Pro's default eye and hand tracking. Handray was sampled at 60 Hz versus 72 Hz for the others, which may account for some of its differences. Extending the measures to AR, other target layouts, and real-world tasks is future work.
+<div class="pp-note"><p>We tested spherical targets at a fixed 2 m distance on a vertical plane, in fully virtual environments only, using the Quest Pro's default eye and hand tracking. Handray was sampled at 60 Hz versus 72 Hz for the others, which may account for some of its differences. Extending the measures to AR, other target layouts, and real-world tasks is future work.</p></div>
 
 ## Study blueprint
 
@@ -179,31 +226,10 @@ How we designed, ran and analysed the study, in enough detail to follow or repli
 
 {% include blueprints/what-happens-inside-a-3d-click.html %}
 
-## Publication
+## Cite this paper
 
-Junhan Kong, Jacqui Fashimpaur, Michael J. Proulx, Hemant Bhaskar Surale, Jacob O. Wobbrock, and Amy Karlson. 2026. Quantifying 3D Pointing: Characterizing What Happens During Pointing Selection in Virtual Reality. In *Proceedings of the 28th International Conference on Multimodal Interaction (ICMI '26)*, Napoli, Italy. ACM, 273-289. [https://doi.org/10.1145/3776574.3831138](https://doi.org/10.1145/3776574.3831138)
+{% include pp/cite.html %}
 
-### BibTeX
-
-```bibtex
-@inproceedings{kong2026quantifying,
-  title     = {Quantifying 3D Pointing: Characterizing What Happens During Pointing Selection in Virtual Reality},
-  author    = {Kong, Junhan and Fashimpaur, Jacqui and Proulx, Michael J. and Surale, Hemant Bhaskar and Wobbrock, Jacob O. and Karlson, Amy},
-  booktitle = {Proceedings of the 28th International Conference on Multimodal Interaction},
-  series    = {ICMI '26},
-  location  = {Napoli, Italy},
-  pages     = {273--289},
-  year      = {2026},
-  publisher = {ACM},
-  doi       = {10.1145/3776574.3831138}
-}
-```
-
-## Contact
-
-Questions? Feel free to contact:
-
-- **Junhan Kong**, University of Washington: junhank [at] uw.edu
-- **Hemant Bhaskar Surale**, Reality Labs Research, Meta: hemant.surale [at] gmail.com
+<p class="pp-contact">Questions? Email Junhan Kong at junhank [at] uw.edu or Hemant Bhaskar Surale at hemant.surale [at] gmail.com.</p>
 
 <p class="caption">Figures from the paper are reproduced under its CC BY 4.0 license.</p>

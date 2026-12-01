@@ -7,6 +7,49 @@ tags: ar smartglasses communication
 categories: papers
 thumbnail: /assets/img/publication_preview/AH23.jpeg
 related_posts: false
+paper_post: true
+paper:
+  kind: Conference paper
+  venue: AHs '22
+  authors: Hemant Bhaskar Surale, Yu Jiang Tham, Brian A. Smith, Rajan Vaish
+  affiliation: University of Waterloo; Snap Inc.; Columbia University (Brian A. Smith and Rajan Vaish were co-principal investigators)
+  venue_full: Augmented Humans 2022, Kashiwa, Chiba, Japan
+  links:
+    - { label: PDF (preprint), url: /assets/pdf/Arcall.pdf, local: true }
+    - { label: ACM DL, url: "https://doi.org/10.1145/3519391.3519398" }
+    - { label: arXiv, url: "https://arxiv.org/abs/2203.04358" }
+    - { label: All publications, url: "/publications/#surale2022arcall", local: true }
+tldr: ARcall lets a friend on a phone drop in on a smartglasses wearer's view, send AR content into it, and talk. In a first-use study with 14 people, Friends sent a median of 11 AR items per drop-in, and Wearers extended drop-ins 48 times.
+glance:
+  - { value: "14", label: "participants, in 7 pairs of friends" }
+  - { value: "1.9 min", label: "median drop-in" }
+  - { value: "11", label: "median AR items sent per drop-in" }
+  - { value: "48", label: "times Wearers extended a drop-in" }
+abstract: >-
+  Augmented Reality (AR) smartglasses are increasingly regarded as the next generation personal computing platform. However, there is a lack of understanding about how to design communication systems using them. We present ARcall, a novel Augmented Reality-based real-time communication system that enables an immersive, delightful, and privacy-preserving experience between a smartphone user and a smartglasses wearer. ARcall allows a remote friend (Friend) to send and project AR content to a smartglasses wearer (Wearer). The ARcall system was designed with the practical limits of existing AR glasses in mind, including shorter battery life and a reduced field of view. We conduct a qualitative evaluation of the three main components of ARcall: Drop-In, ARaction, and Micro-Chat. Our results provide novel insights for building future AR-based communication methods, including, the importance of context priming, user control over AR content placement, and the feeling of co-presence while conversing.
+jump:
+  - { id: see-it-work, label: See it work }
+  - { id: drop-in-augment-talk, label: How it works }
+  - { id: what-we-found, label: Findings }
+  - { id: design-implications, label: Design implications }
+  - { id: limitations, label: Limitations }
+  - { id: study-blueprint, label: Study blueprint }
+  - { id: cite-this-paper, label: Cite }
+cite:
+  text: >-
+    Hemant Bhaskar Surale, Yu Jiang Tham, Brian A. Smith, and Rajan Vaish. 2022. ARcall: Real-Time AR Communication using Smartphones and Smartglasses. In <em>Augmented Humans 2022 (AHs '22)</em>, Kashiwa, Chiba, Japan. ACM, 46-57. <a href="https://doi.org/10.1145/3519391.3519398">https://doi.org/10.1145/3519391.3519398</a>
+  bibtex: |
+    @inproceedings{surale2022arcall,
+      title     = {ARcall: Real-Time AR Communication using Smartphones and Smartglasses},
+      author    = {Surale, Hemant Bhaskar and Tham, Yu Jiang and Smith, Brian A. and Vaish, Rajan},
+      booktitle = {Augmented Humans 2022},
+      series    = {AHs '22},
+      location  = {Kashiwa, Chiba, Japan},
+      pages     = {46--57},
+      year      = {2022},
+      publisher = {ACM},
+      doi       = {10.1145/3519391.3519398}
+    }
 _styles: |
   .qp-fig { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin: 1.5rem 0 0; }
   .qp-fig svg { flex: 1 1 380px; min-width: 0; max-width: 540px; height: auto; }
@@ -33,43 +76,29 @@ _styles: |
   .qp-fig .qp-dropin { fill: #2e9e6a; }
   .qp-fig .qp-extend { fill: #e07b39; }
   .qp-fig .t-extend { fill: #e07b39; }
-  .qp-header { text-align: center; margin-bottom: 1.5rem; }
-  pre.highlight { white-space: pre-wrap; word-break: break-word; }
-  .qp-links { margin-top: 0.75rem; }
-  .qp-links a.btn { color: var(--global-text-color); border: 1px solid var(--global-text-color); padding: 0.25rem 1rem; margin: 0.2rem; }
-  .qp-links a.btn:hover { color: var(--global-theme-color); border-color: var(--global-theme-color); }
 ---
 
-<div class="qp-header">
-Hemant Bhaskar Surale<sup>1,2</sup>, Yu Jiang Tham<sup>2</sup>, Brian A. Smith<sup>2,3,*</sup>, Rajan Vaish<sup>2,*</sup><br>
-<sup>1</sup>University of Waterloo, Canada &nbsp;&middot;&nbsp; <sup>2</sup>Snap Inc., USA &nbsp;&middot;&nbsp; <sup>3</sup>Columbia University, USA &nbsp;&middot;&nbsp; <sup>*</sup>Co-principal investigators<br>
-<em>Conference paper · AHs '22: Augmented Humans 2022, Kashiwa, Chiba, Japan</em>
-<div class="qp-links">
-<a href="{{ '/assets/pdf/Arcall.pdf' | relative_url }}" class="btn btn-sm z-depth-0" role="button">PDF (preprint)</a>
-<a href="https://doi.org/10.1145/3519391.3519398" class="btn btn-sm z-depth-0" role="button">ACM DL</a>
-<a href="https://arxiv.org/abs/2203.04358" class="btn btn-sm z-depth-0" role="button">arXiv</a>
-<a href="{{ '/publications/' | relative_url }}#surale2022arcall" class="btn btn-sm z-depth-0" role="button">Publication</a>
-<a href="#bibtex" class="btn btn-sm z-depth-0" role="button">BibTeX</a>
+{% include pp/hero.html %}
+{% include pp/jump.html %}
+
+## See it work
+
+<p class="pp-lede">Sharing AR with a friend today often means sending a pre-recorded video with effects on top, without knowing where they are. ARcall instead lets a friend on a phone see a smartglasses wearer's view, place AR content directly into it and talk, in short sessions the wearer controls.</p>
+
+{% include demos/dropping-in-on-a-friends-smartglasses.html %}
+
+We built ARcall on Snap's 4th generation AR Spectacles (2021) and tried it with 14 people who came as 7 pairs of friends: the Wearer walked outside while the Friend stayed in a conference room.
+
+<details class="pp-more"><summary>See the paper's figures of a call (Figures 1 and 4)</summary><div class="pp-more-body">
+<div class="pp-figrow">
+<figure><img src="{{ '/assets/img/blog/dropping-in-on-a-friends-smartglasses/fig1-teaser.png' | relative_url }}" alt="Five illustrated panels. A friend holds a phone showing a mountain trail seen through a smartglasses wearer's eyes, taps a rainbow in a carousel, and the rainbow appears over the trail in the wearer's view. The friend laughs 'HAHA!!' and the wearer says 'WOAH!!!'." loading="lazy"><figcaption>Drop-In (a), ARaction (b, c) and Micro-Chat (d, e): the Friend sends a rainbow, laughs, and the Wearer reacts while the Friend stays dropped in.</figcaption></figure>
+<figure><img src="{{ '/assets/img/blog/dropping-in-on-a-friends-smartglasses/fig4-phoenix.png' | relative_url }}" alt="Left: a phone shows the wearer's view of an apartment with a phoenix flying across it, a '23 s left' timer, and a carousel of AR items. Right: the same phoenix seen through smartglasses in front of a city building." loading="lazy"><figcaption>The Friend selects an AR phoenix from the carousel, and it is immediately projected into the Wearer's view.</figcaption></figure>
 </div>
-</div>
+</div></details>
 
-{% include figure.html path="assets/img/blog/dropping-in-on-a-friends-smartglasses/fig1-teaser.png" class="img-fluid rounded z-depth-1" alt="Five illustrated panels. A friend holds a phone showing a mountain trail seen through a smartglasses wearer's eyes, taps a rainbow in a carousel, and the rainbow appears over the trail in the wearer's view. The friend laughs 'HAHA!!' and the wearer says 'WOAH!!!'." %}
-<div class="caption">ARcall's three components. Drop-In: (a) the Friend sees the Wearer's view on a smartphone. ARaction: (b) the Friend picks an AR rainbow, and (c) the Wearer sees it augmenting their reality. Micro-Chat: (d) the Friend laughs after sending it, and (e) the Wearer reacts, while the Friend stays dropped in. Figure from the paper.</div>
+## Drop in, augment, talk
 
-## Quick facts
-
-Today, sharing AR with a friend often means sending a pre-recorded video with effects on top, without knowing where they are. ARcall instead connects a friend on a smartphone with a smartglasses wearer in real time: the friend sees the wearer's view, places AR content directly into it, and the two talk, in short sessions that respect the glasses' battery and the wearer's privacy. Overall, our work contributes:
-
-1. **An understanding of user behaviour and affordances** created by this AR-based, real-time communication method, with a design that takes into account the practical limits of modern smartglasses.
-2. **A qualitative evaluation** of ARcall's key components with 14 participants, showing the importance of context priming through Drop-In, engagement through ARaction, and meaningful conversation through Micro-Chat.
-
-## Abstract
-
-Augmented Reality (AR) smartglasses are increasingly regarded as the next generation personal computing platform. However, there is a lack of understanding about how to design communication systems using them. We present ARcall, a novel Augmented Reality-based real-time communication system that enables an immersive, delightful, and privacy-preserving experience between a smartphone user and a smartglasses wearer. ARcall allows a remote friend (Friend) to send and project AR content to a smartglasses wearer (Wearer). The ARcall system was designed with the practical limits of existing AR glasses in mind, including shorter battery life and a reduced field of view. We conduct a qualitative evaluation of the three main components of ARcall: Drop-In, ARaction, and Micro-Chat. Our results provide novel insights for building future AR-based communication methods, including, the importance of context priming, user control over AR content placement, and the feeling of co-presence while conversing.
-
-## The idea: drop in, augment, talk
-
-The Wearer starts an ARcall session and invites one Friend. During that session the Friend can drop in at any time, see what the Wearer sees, send AR content into the Wearer's glasses, and talk. Each drop-in is short to save the glasses' battery, and only the Wearer can extend it.
+The Wearer starts an ARcall session and invites one Friend. During that session the Friend can drop in at any time, see what the Wearer sees, send AR content into the Wearer's glasses and talk. Each drop-in is short to save the glasses' battery, and only the Wearer can extend it.
 
 <div class="qp-fig">
 <svg viewBox="0 70 440 225" role="img" aria-label="Smartglasses for the Wearer on one side and a smartphone for the Friend on the other. Three arrows connect them: the live view goes from glasses to phone (Drop-In), AR content goes from phone to glasses (ARaction), and voice goes both ways (Micro-Chat). Under the glasses: invites one Friend, sets blur 0 to 10, taps temple for 30 more seconds. Under the phone: drops in any time, picks from 10 AR items, can mute the mic.">
@@ -122,64 +151,74 @@ The Wearer starts an ARcall session and invites one Friend. During that session 
 
 Each component answers a practical problem with AR glasses. Drop-In lets the Friend check the Wearer's context before doing anything, the way a caller might ask "is this a good time?". ARaction augments the Wearer's world directly, instead of sending pre-recorded AR content or streaming the caller. Micro-Chat keeps voice short, because streaming video and audio drains smartglasses batteries quickly.
 
-## System
+<details class="pp-more"><summary>Design considerations, architecture and implementation</summary><div class="pp-more-body">
+<p><b>Design considerations.</b> We designed ARcall around five considerations: give the Wearer control and the Friend freedom (D1), respect the Wearer's privacy (D2), make AR content relevant and well placed (D3), accommodate the narrow field of view (D4), and handle power constraints (D5). For example, invitations are for a single Friend and expire automatically, the Wearer can blur their video feed, and AR content is restricted to virtual objects rather than whole-world reskins, since Wearers found partial augmentation more compelling.</p>
+<p><b>Drop-In length.</b> We tested how long the glasses could stream video before getting too hot, and limited each drop-in to between 30 seconds and one minute.</p>
+<p><b>Implementation.</b> The Glass App is written in Java for Android, and the Wearer and Friend Apps in Swift for iOS (the Friend App renders AR with ARKit, SceneKit and SpriteKit). Video calls use the Sinch API, settings are stored in Firebase, and end-to-end latency is around 100 ms.</p>
+<div class="pp-figrow" style="grid-template-columns: minmax(0, 1fr)">
+<figure><img src="{{ '/assets/img/blog/dropping-in-on-a-friends-smartglasses/fig3-system-diagram.png' | relative_url }}" alt="System diagram with four parts: the Friend App on a smartphone, a web server with Sinch video call APIs and a Firebase database of friendships, call settings, and lens triggers, the Glass App showing rainbows on sunglasses, and the Wearer App with sliders for session duration, Drop-In duration, and blur level." loading="lazy"><figcaption>(a) The Friend App to drop in, send AR content and talk; (b) a web server for video streaming, friendships and call settings; (c) the Wearer App to configure and start sessions, and the Glass App that displays the AR content.</figcaption></figure>
+</div>
+</div></details>
 
-**Design considerations.** We designed ARcall around five considerations: give the Wearer control and the Friend freedom (D1), respect the Wearer's privacy (D2), make AR content relevant and well placed (D3), accommodate the narrow field of view (D4), and handle power constraints (D5). For example, invitations are for a single Friend and expire automatically, the Wearer can blur their video feed, and AR content is restricted to virtual objects rather than whole-world reskins, since Wearers found partial augmentation more compelling.
+## What we found
 
-{% include figure.html path="assets/img/blog/dropping-in-on-a-friends-smartglasses/fig3-system-diagram.png" class="img-fluid rounded z-depth-1" alt="System diagram with four parts: the Friend App on a smartphone, a web server with Sinch video call APIs and a Firebase database of friendships, call settings, and lens triggers, the Glass App showing rainbows on sunglasses, and the Wearer App with sliders for session duration, Drop-In duration, and blur level." %}
-<div class="caption">ARcall's architecture: (a) the Friend App to drop in, send AR content, and talk; (b) a web server for video streaming, friendships, and call settings; (c) the Wearer App to configure and start sessions, and the Glass App that displays the AR content. Figure from the paper.</div>
+A qualitative first-use study. We analysed app logs, a post-experience questionnaire with 7-point Likert items (1 = strongly disagree, 7 = strongly agree) and a semi-structured interview; two researchers coded the responses and merged their findings into themes.
 
-**Drop-In.** In the Wearer App, the Wearer picks the Friend, a blur level from 0 (clear video) to 10 (fully blurred), the ARcall session length (5 minutes to an hour), and the Drop-In length. We tested how long the glasses could stream video before getting too hot, and limited each drop-in to between 30 seconds and one minute. The Friend gets an invitation and can drop in at any time by tapping it, which shows the Wearer's camera feed in the center of the phone.
+<div class="pp-findings">
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">1</span><h3 id="finding-use">People kept dropping in and extending</h3></div>
+<p>Drop-ins could be set to at most one minute, yet the median drop-in lasted 1.9 minutes: Wearers extended drop-ins 48 times in total. Overall, participants felt ARcall would add great value to smartglasses (median 6 of 7).</p>
+<div class="pp-pair">
+<div class="pp-stat"><span class="pp-v">1.9 min</span><span class="pp-l">median drop-in</span></div>
+<div class="pp-stat"><span class="pp-v">11</span><span class="pp-l">median AR items per drop-in</span></div>
+<div class="pp-stat"><span class="pp-v">200+</span><span class="pp-l">AR items sent in total</span></div>
+<div class="pp-stat is-good"><span class="pp-v">48</span><span class="pp-l">extensions by Wearers</span></div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">2</span><h3 id="finding-context">Seeing the Wearer's view made AR content feel personal</h3></div>
+<p>Friends picked up on the artifacts we had placed on the path, so Wearers felt the content was hand-picked for them, and both sides found it surprising and fun. <em>"Based on what I was looking at, they augmented the AR content to my reality, and it was pretty spot on"</em> (W3).</p>
+<div class="pp-pair">
+<div class="pp-stat is-good"><span class="pp-v">6 of 7</span><span class="pp-l">Wearers: content was relevant to my context (median)</span></div>
+<div class="pp-stat is-good"><span class="pp-v">6 of 7</span><span class="pp-l">Wearers: I understood the intent behind it (median)</span></div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">3</span><h3 id="finding-privacy">Invite-only felt safe, but Wearers wanted to know when a Friend arrived</h3></div>
+<p>Most Wearers set drop-ins to the maximum of one minute and chose "No Blur"; one started at full blur and switched to no blur once they began using ARcall. ARcall gave no signal when a Friend dropped in, on purpose, and some Wearers wanted one: <em>"unless my friend [projected] an AR experience, I couldn't tell if they had joined"</em> (W7).</p>
+<div class="pp-pair">
+<div class="pp-stat is-good"><span class="pp-v">7 of 7</span><span class="pp-l">Wearers: invite-only is important for my privacy (median)</span></div>
+<div class="pp-stat is-good"><span class="pp-v">6 of 7</span><span class="pp-l">Friends: I did not feel I was invading their privacy (median)</span></div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">4</span><h3 id="finding-voice">Voice turned AR into a shared moment</h3></div>
+<p>A few Friends found the time limit short, although the Wearer could always extend it. <em>"I think more than the AR experience, the voice chat was fantastic"</em> (W3).</p>
+<div class="pp-pair">
+<div class="pp-stat is-good"><span class="pp-v">6 of 7</span><span class="pp-l">Wearers: felt together as soon as I heard my Friend (median)</span></div>
+<div class="pp-stat is-good"><span class="pp-v">6 of 7</span><span class="pp-l">Friends: getting the Wearer's reaction was important (median)</span></div>
+</div>
+</div>
+</div>
 
-**ARaction.** The Friend scrolls through a carousel of ten pieces of AR content and sends one with a tap. Animated 3D objects, such as a bird or a dragon, appear in the middle of the glasses' display and follow the Wearer's head. Particle effects, such as snow, cover the whole display. One piece is shown at a time, but the Friend can send as many as they like.
-
-{% include figure.html path="assets/img/blog/dropping-in-on-a-friends-smartglasses/fig4-phoenix.png" class="img-fluid rounded z-depth-1" alt="Left: a phone shows the wearer's view of an apartment with a phoenix flying across it, a '23 s left' timer, and a carousel of AR items. Right: the same phoenix seen through smartglasses in front of a city building." %}
-<div class="caption">The Friend selects an AR phoenix from the carousel in the Friend App, and it is immediately projected into the Wearer's view. Figure from the paper.</div>
-
-**Micro-Chat.** A voice call starts as soon as the Friend drops in and lasts as long as the drop-in. The Glass App shows a countdown, and the Wearer can add 30 seconds at a time by pressing a button on the right temple of the glasses. The Friend can mute or unmute their microphone.
-
-**Implementation.** We built ARcall on Snap's 4th generation AR Spectacles (2021). The Glass App is written in Java for Android, and the Wearer and Friend Apps in Swift for iOS (the Friend App renders AR with ARKit, SceneKit, and SpriteKit). Video calls use the Sinch API, settings are stored in Firebase, and end-to-end latency is around 100 ms.
-
-## First-use study
-
-**Participants.** 14 people (4 women, 10 men; 2 in their 20s and 12 in their 30s) took part in pairs of friends, for seven sessions in total. Six had used smartglasses before.
-
-**Procedure.** After a 20-minute onboarding, the Wearer took a walk outside and invited the Friend, who stayed in a conference room, and the pair used ARcall for 10 to 15 minutes. Since the study ran during the holiday season, the AR content was holiday and fantasy themed. To see whether context shaped what Friends sent, we placed six visual artifacts along the Wearer's path, each subtly matching a piece of AR content (for example, a news poster with a dragon). Each session took about an hour.
-
-**Measures.** App logs, a post-experience questionnaire with 7-point Likert items (1 = strongly disagree, 7 = strongly agree), and a semi-structured interview. Two researchers coded the responses and merged their findings into themes.
-
-## What do we learn?
-
-### 1. People kept dropping in and extending
-
-The median drop-in lasted 1.9 minutes, and Friends sent a median of 11 pieces of AR content per drop-in. Over 200 pieces were sent in total, and Wearers extended drop-ins 48 times. Overall, participants felt ARcall would add great value to smartglasses (median 6 of 7).
-
-### 2. Seeing the Wearer's view made AR content feel personal
-
-Wearers felt the content their Friends sent was relevant to their context (median 6), that it augmented their reality (median 6), and that they understood the intent behind it (median 6). Friends picked up on the artifacts we had placed on the path, so Wearers felt the content was hand-picked: "Based on what I was looking at, they augmented the AR content to my reality, and it was pretty spot on" (W3). Both sides also described the content as surprising and fun.
-
-{% include figure.html path="assets/img/blog/dropping-in-on-a-friends-smartglasses/fig6-visual-artifacts.png" class="img-fluid rounded z-depth-1" alt="Top: a holiday cartoon framed by ornaments, and a news article about a Chinese New Year dragon dance. Bottom: matching AR content, large ornaments floating in the sky, and a dragon on a beach path." %}
-<div class="caption">Visual artifacts we placed along the Wearer's path (top) and the AR content they matched (bottom): (a) holiday ornaments; (b) a dragon. Figure from the paper.</div>
-
-### 3. Invite-only felt safe, but Wearers wanted to know when a Friend arrived
-
-Wearers strongly agreed that the invite-only design was important for controlling their privacy (median 7). Most set drop-ins to the maximum of one minute and chose "No Blur"; one Wearer started with full blur and switched to no blur once they began using ARcall. Friends did not feel they were invading the Wearer's privacy (median 6). But ARcall gave no signal when a Friend dropped in, which we did on purpose to keep the AR a surprise, and some Wearers wanted one: "unless my friend [projected] an AR experience, I couldn't tell if they had joined" (W7).
-
-### 4. Voice turned AR into a shared moment
-
-Wearers felt together with their Friend as soon as they heard them talk (median 6), and Friends found it important to get the Wearer's reaction to the content they sent (median 6). "I think more than the AR experience, the voice chat was fantastic" (W3). A few Friends found the time limit short, although the Wearer could always extend it.
+<details class="pp-more"><summary>How the study ran, and the artifacts on the Wearer's path</summary><div class="pp-more-body">
+<p>Participants were 4 women and 10 men (2 in their 20s, 12 in their 30s); six had used smartglasses before. After a 20-minute onboarding, the Wearer took a walk outside and invited the Friend, and the pair used ARcall for 10 to 15 minutes. Since the study ran during the holiday season, the AR content was holiday and fantasy themed. To see whether context shaped what Friends sent, we placed six visual artifacts along the Wearer's path, each subtly matching a piece of AR content (for example, a news poster with a dragon). Each session took about an hour.</p>
+<div class="pp-figrow" style="grid-template-columns: minmax(0, 1fr)">
+<figure><img src="{{ '/assets/img/blog/dropping-in-on-a-friends-smartglasses/fig6-visual-artifacts.png' | relative_url }}" alt="Top: a holiday cartoon framed by ornaments, and a news article about a Chinese New Year dragon dance. Bottom: matching AR content, large ornaments floating in the sky, and a dragon on a beach path." loading="lazy"><figcaption>Visual artifacts on the Wearer's path (top) and the AR content they matched (bottom): (a) holiday ornaments; (b) a dragon.</figcaption></figure>
+</div>
+</div></details>
 
 ## Design implications
 
-1. **Let Wearers know when a Friend drops in**, for example with a "John just dropped-in!" message, a snooze option, or an LED-like notification instead of the content itself.
-2. **Offer a wide variety of AR content and scene-based recommendations**, such as suggesting a beach ball or a sandcastle when the Wearer is at the beach, while balancing automation with freedom of expression.
-3. **Minimize the difference between how the Friend and the Wearer see content.** Snow filled the Friend's phone screen edge to edge, but not the Wearer's field of view, which made the display edge obvious and broke immersion.
-4. **Make AR content movable and anchor it to real-world objects and surfaces.** Content that took over the view sometimes occluded what the Wearer was doing, such as reading.
-5. **Treat short Micro-Chats as a social feature, not only a battery saver.** Brief drop-ins can work like a hallway chat or office hours.
+<div class="pp-use">
+<div class="pp-use-card is-yes"><p class="pp-use-k">Do</p><ul><li><b>Tell Wearers when a Friend drops in</b>, for example with a "John just dropped-in!" message, a snooze option, or an LED-like notification instead of the content itself.</li><li><b>Make AR content movable</b> and anchor it to real-world objects and surfaces.</li></ul></div>
+<div class="pp-use-card is-next"><p class="pp-use-k">Consider</p><ul><li><b>More AR content and scene-based suggestions</b>, such as a beach ball or a sandcastle at the beach, balancing automation with freedom of expression.</li><li><b>Short Micro-Chats as a social feature</b>, like a hallway chat or office hours, not only a battery saver.</li></ul></div>
+<div class="pp-use-card is-no"><p class="pp-use-k">Avoid</p><ul><li><b>Content that looks different on each side.</b> Snow filled the Friend's phone edge to edge but not the Wearer's view, which made the display edge obvious and broke immersion.</li><li><b>Content that takes over the view</b> while the Wearer is doing something, such as reading.</li></ul></div>
+</div>
 
 ## Limitations
 
-ARcall is a proof of concept evaluated in a first-use study with 14 participants who came as pairs of friends. Their trust in each other may be why most did not use the blur setting, which may matter more in other contexts or relationships. The AR content was limited to ten themed items that were positioned automatically and could not be moved. We also did not investigate other ways to save power, such as lowering display brightness or using only one side of the display, or sessions with more than one Friend.
+<div class="pp-note"><p>ARcall is a proof of concept evaluated in a first-use study with 14 participants who came as pairs of friends. Their trust in each other may be why most did not use the blur setting, which may matter more in other contexts or relationships. The AR content was limited to ten themed items that were positioned automatically and could not be moved. We also did not investigate other ways to save power, such as lowering display brightness or using only one side of the display, or sessions with more than one Friend.</p></div>
 
 ## Study blueprint
 
@@ -187,32 +226,12 @@ How we designed, ran and analysed the study, in enough detail to follow or repli
 
 {% include blueprints/dropping-in-on-a-friends-smartglasses.html %}
 
-## Publication
+## Cite this paper
 
-Hemant Bhaskar Surale, Yu Jiang Tham, Brian A. Smith, and Rajan Vaish. 2022. ARcall: Real-Time AR Communication using Smartphones and Smartglasses. In *Augmented Humans 2022 (AHs '22)*, Kashiwa, Chiba, Japan. ACM, 46-57. [https://doi.org/10.1145/3519391.3519398](https://doi.org/10.1145/3519391.3519398)
+The PDF linked here is the arXiv preprint (arXiv:2203.04358), which this post follows; the published version in the ACM Digital Library may differ.
 
-The PDF linked on this page is the arXiv preprint (arXiv:2203.04358), and this post describes its content. The published version is in the ACM Digital Library and may differ.
+{% include pp/cite.html %}
 
-### BibTeX
-
-```bibtex
-@inproceedings{surale2022arcall,
-  title     = {ARcall: Real-Time AR Communication using Smartphones and Smartglasses},
-  author    = {Surale, Hemant Bhaskar and Tham, Yu Jiang and Smith, Brian A. and Vaish, Rajan},
-  booktitle = {Augmented Humans 2022},
-  series    = {AHs '22},
-  location  = {Kashiwa, Chiba, Japan},
-  pages     = {46--57},
-  year      = {2022},
-  publisher = {ACM},
-  doi       = {10.1145/3519391.3519398}
-}
-```
-
-## Contact
-
-Questions? Feel free to contact:
-
-- **Hemant Bhaskar Surale**, University of Waterloo and Snap Inc.: hemant.surale [at] gmail.com
+<p class="pp-contact">Questions? Email Hemant Bhaskar Surale at hemant.surale [at] gmail.com.</p>
 
 <p class="caption">Figures are from the paper (© 2022 ACM) and are reproduced here by the authors.</p>

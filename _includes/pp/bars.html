@@ -1,0 +1,11 @@
+{%- assign c = include.chart -%}
+<figure class="pp-chart">
+{%- if c.title %}<figcaption class="pp-chart-title">{{ c.title }}</figcaption>{% endif -%}
+<div class="pp-bars" role="img" aria-label="{{ c.title }}: {% for b in c.bars %}{{ b.label }} {{ b.display | default: b.value }}{% if c.unit %} {{ c.unit }}{% endif %}{% unless forloop.last %}; {% endunless %}{% endfor %}">
+{%- for b in c.bars -%}
+{%- assign pct = b.value | times: 100.0 | divided_by: c.max | round: 2 -%}
+<div class="pp-bar{% if b.tone %} is-{{ b.tone }}{% endif %}" aria-hidden="true"><span class="pp-bar-label">{{ b.label }}</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:{{ pct }}%"></span></span><span class="pp-bar-value">{{ b.display | default: b.value }}{% if c.unit == "%" %}%{% elsif c.unit %} {{ c.unit }}{% endif %}</span></div>
+{%- endfor -%}
+</div>
+{%- if c.note %}<p class="pp-chart-note">{{ c.note }}</p>{% endif -%}
+</figure>

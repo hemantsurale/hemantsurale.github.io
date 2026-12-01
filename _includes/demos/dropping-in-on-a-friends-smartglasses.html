@@ -1,0 +1,202 @@
+<div class="pp-demo" id="arc">
+<style>
+#arc .pp-demo-stage { max-height: 380px; }
+#arc .a-send { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pp-muted); align-self: center; margin-right: 0.15rem; }
+#arc .a-phone { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2.5; }
+#arc .a-view { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2; }
+#arc .a-sky { fill: color-mix(in srgb, var(--global-theme-color) 10%, var(--global-bg-color)); }
+#arc .a-ground { fill: color-mix(in srgb, var(--global-text-color) 10%, var(--global-bg-color)); }
+#arc .a-path { fill: color-mix(in srgb, var(--global-text-color) 20%, var(--global-bg-color)); }
+#arc .a-bld { fill: color-mix(in srgb, var(--global-text-color) 26%, var(--global-bg-color)); }
+#arc .a-win { fill: var(--global-bg-color); }
+#arc .a-board { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 1.5; }
+#arc .a-ink { fill: none; stroke: var(--global-text-color); stroke-width: 2; stroke-linecap: round; }
+#arc .a-ar { fill: var(--global-theme-color); }
+#arc .a-line { fill: none; stroke: var(--global-theme-color); stroke-width: 4; stroke-linecap: round; }
+#arc .a-thick { fill: none; stroke: var(--global-theme-color); stroke-width: 8; stroke-linecap: round; }
+#arc .a-str { stroke: var(--global-theme-color); stroke-width: 1.5; }
+#arc .a-snow { fill: var(--global-theme-color); }
+#arc .a-disp { fill: none; stroke: var(--pp-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+#arc .a-small { font-size: 12px; fill: var(--pp-muted); }
+#arc .a-lab { font-size: 13px; font-weight: 600; text-anchor: middle; }
+#arc .a-t { font-size: 12px; }
+#arc .a-card { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 1.5; }
+#arc .a-btn { fill: var(--global-theme-color); }
+#arc .a-btnt { font-size: 12px; fill: #fff; text-anchor: middle; font-weight: 600; }
+#arc .a-chip { fill: var(--pp-faint); stroke: var(--global-divider-color); stroke-width: 1.5; }
+#arc .a-chip.is-on { fill: color-mix(in srgb, var(--global-theme-color) 18%, transparent); stroke: var(--global-theme-color); stroke-width: 2.5; }
+#arc .a-bub { fill: var(--global-bg-color); stroke: var(--pp-good); stroke-width: 2; }
+#arc .a-bubt { font-size: 12px; font-weight: 600; fill: var(--pp-good); text-anchor: middle; }
+#arc .a-plus { font-size: 13px; font-weight: 700; fill: var(--pp-good); }
+#arc .pp-cost b.is-ok { color: var(--pp-good); }
+#arc .pp-cost b.is-neutral { color: var(--global-text-color); font-size: 1.2rem; }
+#arc .a-nav { display: flex; gap: 0.35rem; justify-content: flex-end; flex-wrap: wrap; }
+@media (max-width: 576px) { #arc .a-nav { justify-content: flex-start; } }
+</style>
+<div class="pp-demo-tabs" role="group" aria-label="Send AR content"><span class="a-send">Send</span>
+<button type="button" data-i="bird" aria-pressed="false">Bird</button>
+<button type="button" data-i="dragon" aria-pressed="false">Dragon</button>
+<button type="button" data-i="orn" aria-pressed="false">Ornaments</button>
+<button type="button" data-i="snow" aria-pressed="false">Snow</button>
+</div>
+<svg class="pp-demo-stage" viewBox="0 0 400 236" role="img" aria-label="Left: the Friend's phone, showing the Wearer's live view with a carousel of AR items below. Right: the Wearer's view through the smartglasses, with a smaller dashed area for the glasses display. AR content sent from the phone appears in the middle of the glasses display; snow fills the phone's view edge to edge but only the display area in the glasses.">
+<defs><clipPath id="arc-cv"><rect x="138" y="8" width="254" height="200" rx="6"/></clipPath></defs>
+<rect class="a-phone" x="10" y="8" width="116" height="200" rx="14"/>
+<text class="a-t" id="arc-timer" x="20" y="34"></text>
+<g id="arc-mic"><circle class="a-chip" cx="110" cy="29" r="9"/><rect class="a-ar" x="107.5" y="23" width="5" height="9" rx="2.5"/><path class="a-str" d="M105,29 Q110,37 115,29 M110,34 V37" fill="none"/></g>
+<g id="arc-feed" transform="translate(16,44) scale(0.4094) translate(-138,-8)"></g>
+<g id="arc-inv"><rect class="a-card" x="18" y="56" width="100" height="70" rx="6"/><text class="a-t" id="arc-invt" x="68" y="78" text-anchor="middle"></text><rect class="a-btn" x="24" y="92" width="88" height="22" rx="11"/><text class="a-btnt" id="arc-invb" x="68" y="107"></text></g>
+<g id="arc-car"></g>
+<g id="arc-wear"></g>
+<rect class="a-view" x="138" y="8" width="254" height="200" rx="6" fill="none" style="fill:none"/>
+<g id="arc-bf"><rect class="a-bub" x="64" y="132" width="60" height="22" rx="11"/><text class="a-bubt" x="94" y="147">Hahaha!</text></g>
+<g id="arc-bw"><rect class="a-bub" x="318" y="16" width="64" height="22" rx="11"/><text class="a-bubt" x="350" y="31">Whoa!</text></g>
+<text class="a-plus" id="arc-plus" x="146" y="200">temple tap: +30 s</text>
+<text class="a-lab" x="68" y="228">Friend's phone</text>
+<text class="a-lab" x="265" y="228">Wearer's view through the glasses</text>
+</svg>
+<div class="pp-demo-readout">
+<div><span class="pp-k" id="arc-k">Step 1</span><p class="pp-how" id="arc-how"></p></div>
+<div class="pp-cost"><span class="pp-k" id="arc-tk">Drop-in time left</span><b id="arc-tv"></b><div class="a-nav"><button type="button" class="pp-demo-play" id="arc-back">Back</button><button type="button" class="pp-demo-play" id="arc-play">Pause</button><button type="button" class="pp-demo-play" id="arc-next">Next</button></div></div>
+</div>
+</div>
+<p class="pp-demo-note">A walkthrough of one ARcall drop-in. The setting ranges, the one-minute drop-in and the 30-second extension are from the paper, as are the two kinds of AR content (3D objects in the middle of the display, particles over the whole display); the scene, the countdown between steps and the drawings are illustrative.</p>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("arc");
+  if (!root) return;
+  function el(tag, cls, par, a) {
+    var e = document.createElementNS(NS, tag), n;
+    if (cls) e.setAttribute("class", cls);
+    for (n in a) if (a.hasOwnProperty(n)) e.setAttribute(n, a[n]);
+    par.appendChild(e); return e;
+  }
+  function $(id) { return document.getElementById(id); }
+  var CX = 265, CY = 90, D = { x: 200, y: 44, w: 130, h: 92 };
+  function items(g) {
+    var o = { bird: el("g", null, g, {}), dragon: el("g", null, g, {}), orn: el("g", null, g, {}) };
+    o.wings = el("path", "a-line", o.bird, { d: "M-30,-4 Q-15,-20 0,0 Q15,-20 30,-4" });
+    el("ellipse", "a-ar", o.bird, { cx: 0, cy: 2, rx: 7, ry: 5 });
+    el("path", "a-thick", o.dragon, { d: "M-40,10 C-28,-10 -14,24 0,6 S26,-12 32,-1" });
+    el("circle", "a-ar", o.dragon, { cx: 36, cy: -4, r: 8 }); el("path", "a-ar", o.dragon, { d: "M33,-10 L37,-19 L41,-9 Z" });
+    [[-30, -8], [0, 10], [30, -14]].forEach(function (c) {
+      el("line", "a-str", o.orn, { x1: c[0], y1: -46, x2: c[0], y2: c[1] - 12 });
+      el("rect", "a-ar", o.orn, { x: c[0] - 3, y: c[1] - 13, width: 6, height: 5 }); el("circle", "a-ar", o.orn, { cx: c[0], cy: c[1], r: 9 });
+    });
+    return o;
+  }
+  function snow(g, x, y, w, h) {
+    var d = [], i;
+    for (i = 0; i < 26; i++) d.push({ e: el("circle", "a-snow", g, { r: 2.4, cx: x + ((i * 47) % w) }), y0: (i * 61) % h, s: 0.018 + (i % 4) * 0.006 });
+    return { g: g, d: d, y: y, h: h };
+  }
+  function view(g, phone) {
+    el("rect", "a-sky", g, { x: 118, y: 8, width: 294, height: 200 });
+    var pan = el("g", null, g, {});
+    el("rect", "a-ground", pan, { x: 100, y: 130, width: 330, height: 80 });
+    el("path", "a-path", pan, { d: "M255,130 L275,130 L340,210 L190,210 Z" });
+    el("rect", "a-bld", pan, { x: 144, y: 44, width: 58, height: 86 });
+    for (var r = 0; r < 3; r++) for (var c = 0; c < 2; c++) el("rect", "a-win", pan, { x: 154 + c * 24, y: 56 + r * 24, width: 12, height: 12 });
+    el("path", "a-ink", pan, { d: "M354,98 V130" });
+    el("rect", "a-board", pan, { x: 328, y: 60, width: 54, height: 38, rx: 2 });
+    el("path", "a-ink", pan, { d: "M334,84 C340,70 346,92 352,80 S364,70 374,80" });
+    var ar = el("g", null, g, { transform: "translate(" + CX + "," + CY + ")" });
+    var sn = phone ? snow(el("g", null, g, {}), 138, 8, 254, 200) : snow(el("g", null, g, {}), D.x, D.y, D.w, D.h);
+    if (!phone) {
+      el("rect", "a-disp", g, { x: D.x, y: D.y, width: D.w, height: D.h, rx: 4 });
+      el("text", "a-small", g, { x: D.x + D.w - 6, y: D.y + D.h - 6, "text-anchor": "end" }).textContent = "glasses display";
+    }
+    return { pan: pan, it: items(ar), sn: sn };
+  }
+  var wear = el("g", null, $("arc-wear"), { "clip-path": "url(#arc-cv)" });
+  var feed = el("g", null, $("arc-feed"), { "clip-path": "url(#arc-cv)" });
+  var V = [view(wear, false), view(feed, true)];
+  var KINDS = ["bird", "dragon", "orn", "snow"], chips = [];
+  KINDS.forEach(function (kd, i) {
+    var x = 28 + i * 27, g = el("g", null, $("arc-car"), {});
+    chips.push(el("circle", "a-chip", g, { cx: x, cy: 176, r: 11 }));
+    var ic = el("g", null, g, { transform: "translate(" + x + ",176) scale(0.22)" });
+    if (kd === "snow") { [[-20, -18], [16, -22], [-4, 2], [22, 14], [-24, 22], [6, 26]].forEach(function (p) { el("circle", "a-snow", ic, { cx: p[0], cy: p[1], r: 7 }); }); }
+    else { var o = items(ic); KINDS.forEach(function (q) { if (o[q]) o[q].style.display = q === kd ? "" : "none"; }); }
+  });
+  var STEPS = [
+    { n: "Start a session", t: "The Wearer starts an ARcall session in the Wearer App and invites one Friend, choosing a blur level from 0 (clear) to 10 (fully blurred), a session of 5 minutes to an hour, and drop-ins of 30 seconds to one minute." },
+    { n: "Drop-In", t0: 60, t: "The Friend taps the invitation and drops in: the Wearer's live view fills the middle of the phone, and a voice call starts. By design, the Wearer gets no signal, to keep the AR a surprise." },
+    { n: "ARaction", t0: 52, it: "dragon", t: "The Friend notices a dragon poster on the Wearer's path and taps the dragon. Animated 3D objects appear in the middle of the glasses display and follow the Wearer's head." },
+    { n: "ARaction", t0: 44, it: "snow", t: "Particle effects such as snow cover the whole glasses display. On the phone the snow fills the view edge to edge, so the two see it differently. One item shows at a time." },
+    { n: "Micro-Chat", t0: 36, t: "The Friend laughs, the Wearer reacts, and both hear it live. The Wearer taps the right temple of the glasses to add 30 seconds, as often as they like." },
+    { n: "Drop-In ends", t: "When the countdown ends, so do the video and the call. The Friend can drop in again at any time until the session expires." }
+  ];
+  var DUR = 6500, STILL = 2600, k = 0, tStep = 0, clock = 0, item = "dragon";
+  function draw() {
+    var st = STEPS[k], live = k >= 1 && k <= 4, showIt = k >= 2 && k <= 4 && tStep > 500, i;
+    var pan = 10 * Math.sin(clock / 1400), flap = 0.35 + 0.65 * Math.abs(Math.cos(clock / 170)), bob = 4 * Math.sin(clock / 450);
+    V.forEach(function (v) {
+      v.pan.setAttribute("transform", "translate(" + pan.toFixed(1) + ",0)");
+      ["bird", "dragon", "orn"].forEach(function (q) { v.it[q].style.display = showIt && item === q ? "" : "none"; });
+      v.it.wings.setAttribute("transform", "scale(1," + flap.toFixed(2) + ")");
+      v.it.bird.setAttribute("transform", "translate(0," + bob.toFixed(1) + ")");
+      v.it.dragon.setAttribute("transform", "translate(" + (bob * 1.5).toFixed(1) + "," + bob.toFixed(1) + ")");
+      v.it.orn.setAttribute("transform", "rotate(" + (bob * 1.5).toFixed(1) + " 0 -46)");
+      v.sn.g.style.display = showIt && item === "snow" ? "" : "none";
+      if (showIt && item === "snow") for (i = 0; i < v.sn.d.length; i++) { var d = v.sn.d[i]; d.e.setAttribute("cy", (v.sn.y + (d.y0 + clock * d.s) % v.sn.h).toFixed(1)); }
+    });
+    chips.forEach(function (c, i) { c.setAttribute("class", "a-chip" + (showIt && KINDS[i] === item ? " is-on" : "")); });
+    $("arc-feed").style.display = live ? "" : "none";
+    $("arc-inv").style.display = live ? "none" : "";
+    $("arc-invt").textContent = k === 0 ? "ARcall invite" : "Drop-in ended";
+    $("arc-invb").textContent = k === 0 ? "Drop in" : "Drop in again";
+    $("arc-bf").style.display = k === 4 && tStep > 700 ? "" : "none";
+    $("arc-bw").style.display = k === 4 && tStep > 1300 ? "" : "none";
+    $("arc-plus").style.display = k === 4 && tStep > 2000 ? "" : "none";
+    var left = st.t0 ? Math.max(0, st.t0 - Math.floor(tStep / 1000) + (k === 4 && tStep > 2000 ? 30 : 0)) : null, tv = $("arc-tv");
+    $("arc-timer").textContent = left === null ? "" : left + " s left";
+    $("arc-mic").style.display = live ? "" : "none";
+    if (left !== null) { $("arc-tk").textContent = "Drop-in time left"; tv.textContent = left + " s"; tv.className = k === 4 && tStep > 2000 ? "is-ok" : ""; }
+    else { $("arc-tk").textContent = k === 0 ? "Session length" : "Drop-in"; tv.textContent = k === 0 ? "5 min to 1 h" : "Ended"; tv.className = "is-neutral"; }
+  }
+  function setText() {
+    $("arc-k").textContent = "Step " + (k + 1) + " of " + STEPS.length + " · " + STEPS[k].n;
+    $("arc-how").textContent = STEPS[k].t;
+    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+      b.setAttribute("aria-pressed", k >= 2 && k <= 4 && b.getAttribute("data-i") === item ? "true" : "false");
+    });
+  }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playing = !reduce, visible = true, last = null, raf = null, playBtn = $("arc-play");
+  function loop(now) {
+    var dt = last === null ? 0 : now - last; last = now;
+    tStep += dt; clock += dt;
+    if (tStep >= DUR) go(k + 1, false);
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+  function kick() { if (raf === null && visible && playing) { last = null; raf = requestAnimationFrame(loop); } }
+  function halt() { if (raf !== null) { cancelAnimationFrame(raf); raf = null; last = null; } }
+  function go(n, user) {
+    k = (n + STEPS.length) % STEPS.length;
+    if (STEPS[k].it) item = STEPS[k].it;
+    if (user) { playing = false; playBtn.textContent = "Play"; halt(); }
+    tStep = playing ? 0 : STILL;
+    setText(); draw();
+  }
+  $("arc-back").addEventListener("click", function () { go(k - 1, true); });
+  $("arc-next").addEventListener("click", function () { go(k + 1, true); });
+  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+    b.addEventListener("click", function () {
+      var keep = k >= 2 && k <= 4;
+      if (!keep) go(2, true);
+      item = b.getAttribute("data-i"); tStep = playing ? 0 : STILL; setText(); draw();
+    });
+  });
+  playBtn.addEventListener("click", function () {
+    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
+    if (playing) kick(); else halt();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) kick(); else halt(); }).observe(root);
+  }
+  if (reduce) { playBtn.textContent = "Play"; go(2, false); } else { go(0, false); kick(); }
+})();
+</script>

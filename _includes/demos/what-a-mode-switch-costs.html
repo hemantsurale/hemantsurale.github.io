@@ -1,0 +1,144 @@
+<div class="pp-demo" id="tmap">
+<style>
+#tmap .pp-demo-stage { max-height: 380px; }
+#tmap .m-node { cursor: pointer; outline: none; }
+#tmap .m-box { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 1.5; transition: stroke 0.3s, fill 0.3s; }
+#tmap .m-node:hover .m-box, #tmap .m-node:focus-visible .m-box { stroke: var(--global-theme-color); }
+#tmap .m-node.is-on .m-box { stroke: var(--global-theme-color); stroke-width: 2.5; fill: color-mix(in srgb, var(--global-theme-color) 8%, var(--global-bg-color)); }
+#tmap .m-t { font-size: 15px; font-weight: 600; fill: var(--global-text-color); }
+#tmap .m-node.is-on .m-t { fill: var(--global-theme-color); }
+#tmap .m-s, #tmap .m-step { font-size: 12px; fill: var(--pp-muted); }
+#tmap .m-ic { fill: none; stroke: var(--pp-muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#tmap .m-node.is-on .m-ic { stroke: var(--global-text-color); }
+#tmap .m-dot { fill: var(--pp-muted); }
+#tmap .m-hand rect { fill: var(--pp-muted); }
+#tmap .m-hand polyline { fill: none; stroke: var(--pp-muted); stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; }
+#tmap .m-node.is-on .m-hand rect { fill: var(--global-text-color); }
+#tmap .m-node.is-on .m-hand polyline { stroke: var(--global-text-color); }
+#tmap .m-node.is-on .m-dot { fill: var(--global-theme-color); }
+#tmap .m-mode { stroke: var(--pp-mode); }
+#tmap .m-node.is-on .m-mode { stroke: var(--pp-mode); }
+#tmap .m-arr { stroke: var(--pp-muted); stroke-width: 1.8; fill: none; stroke-linecap: round; }
+#tmap .m-arr.is-on { stroke: var(--global-theme-color); stroke-dasharray: 5 4; animation: tmap-flow 0.9s linear infinite; }
+#tmap .m-node.is-on .m-draw { stroke-dasharray: 40; animation: tmap-draw 2.4s ease-in-out infinite; }
+#tmap .m-node.is-on .m-blink { animation: tmap-blink 2.4s ease-in-out infinite; }
+#tmap .m-node.is-on .m-blink.b2 { animation-delay: 0.8s; }
+#tmap .m-node.is-on .m-blink.b3 { animation-delay: 1.6s; }
+#tmap.is-paused * { animation-play-state: paused !important; }
+@keyframes tmap-flow { to { stroke-dashoffset: -9; } }
+@keyframes tmap-draw { 0% { stroke-dashoffset: 40; } 55%, 100% { stroke-dashoffset: 0; } }
+@keyframes tmap-blink { 0%, 100% { opacity: 0.35; } 30%, 60% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #tmap * { animation: none !important; } }
+#tmap .pp-cost b { color: var(--global-theme-color); }
+#tmap .pp-how + .pp-how { margin-top: 0.4rem; }
+#tmap .tmap-go { margin: 0.55rem 0 0; font-size: 0.9rem; }
+</style>
+<div class="pp-demo-tabs" role="group" aria-label="Choose a study">
+<button type="button" data-t="ch3" aria-pressed="true" data-url="{{ '/blog/2017/two-fingers-beat-a-long-press/' | relative_url }}">Ch. 3 Touch</button>
+<button type="button" data-t="ch4" aria-pressed="false" data-url="{{ '/blog/2019/switching-modes-with-bare-hands-in-vr/' | relative_url }}">Ch. 4 Mid-air in VR</button>
+<button type="button" data-t="ch5" aria-pressed="false" data-url="{{ '/blog/2019/what-a-tablet-can-do-in-vr/' | relative_url }}">Ch. 5 Tablet in VR</button>
+<button type="button" data-t="ch6" aria-pressed="false" data-url="{{ '/assets/pdf/Thesis.pdf' | relative_url }}">Ch. 6 What is a mode?</button>
+</div>
+<svg class="pp-demo-stage" viewBox="0 0 400 300" aria-label="Map of the thesis: chapters 3 and 4 measure mode switching on touch and in VR, both feed chapter 5, which combines a tablet and bare hands in VR, which leads to chapter 6 on what a mode is. Select a study to see its question, setting and result.">
+<text class="m-step" x="8" y="17">1. Measure the switch</text>
+<text class="m-step" x="200" y="127" text-anchor="middle">2. Combine them</text>
+<text class="m-step" x="210" y="223">3. Step back</text>
+<path class="m-arr" data-from="ch3" d="M102,108 L102,136 M97,130 L102,136 L107,130"/>
+<path class="m-arr" data-from="ch4" d="M298,108 L298,136 M293,130 L298,136 L303,130"/>
+<path class="m-arr" data-from="ch5" d="M200,202 L200,230 M195,224 L200,230 L205,224"/>
+<g class="m-node" data-t="ch3" role="button" tabindex="0" aria-label="Chapter 3, touch mode switching">
+<rect class="m-box" x="8" y="26" width="188" height="80" rx="9"/>
+<rect class="m-ic" x="20" y="42" width="32" height="48" rx="4"/>
+<path class="m-ic m-mode m-draw" d="M25,74 L47,58"/>
+<circle class="m-dot m-blink" cx="31" cy="54" r="3"/><circle class="m-dot m-blink" cx="38" cy="51" r="3"/>
+<text class="m-t" x="64" y="52">Ch. 3 · Touch</text>
+<text class="m-s" x="64" y="71">CHI '17 · on a tablet</text>
+<text class="m-s" x="64" y="88">6 techniques</text>
+</g>
+<g class="m-node" data-t="ch4" role="button" tabindex="0" aria-label="Chapter 4, bare-hand mode switching in VR">
+<rect class="m-box" x="204" y="26" width="188" height="80" rx="9"/>
+<circle class="m-ic" cx="222" cy="52" r="8"/><circle class="m-ic" cx="246" cy="52" r="8"/>
+<path class="m-ic m-mode m-draw" d="M222,52 L246,52"/>
+<g class="m-hand" transform="translate(236,90) scale(0.42)"><rect x="-17" y="-13" width="34" height="30" rx="9"/><polyline points="-12,-12 -18,-28 -26,-31"/><polyline points="-4,-13 -5,-30 -7,-42"/><polyline points="4,-13 5,-28 6,-39"/><polyline points="12,-11 14,-22 16,-31"/><polyline points="-16,6 -29,-10 -27,-29"/></g>
+<circle class="m-dot m-blink" cx="225" cy="77" r="2.8"/>
+<text class="m-t" x="262" y="52">Ch. 4 · Mid-air</text>
+<text class="m-s" x="262" y="71">CHI '19 · in VR</text>
+<text class="m-s" x="262" y="88">11 techniques</text>
+</g>
+<g class="m-node" data-t="ch5" role="button" tabindex="0" aria-label="Chapter 5, a tablet and bare hands in VR">
+<rect class="m-box" x="8" y="140" width="384" height="60" rx="9"/>
+<rect class="m-ic" x="20" y="150" width="28" height="40" rx="4"/>
+<circle class="m-dot m-blink" cx="30" cy="166" r="3"/><circle class="m-dot m-blink b2" cx="38" cy="174" r="3"/>
+<path class="m-ic m-blink b3" d="M66,160 L76,155 L86,160 L86,172 L76,177 L66,172 Z M66,160 L76,165 L86,160 M76,165 L76,177"/>
+<text class="m-t" x="100" y="164">Ch. 5 · Tablet and hands in VR</text>
+<text class="m-s" x="100" y="184">CHI '19 · 11 design dimensions, a 3D modeling tool</text>
+</g>
+<g class="m-node" data-t="ch6" role="button" tabindex="0" aria-label="Chapter 6, what is a mode">
+<rect class="m-box" x="8" y="234" width="384" height="58" rx="9"/>
+<rect class="m-ic m-blink" x="18" y="250" width="16" height="26" rx="2"/>
+<path class="m-ic m-blink b2" d="M40,256 L54,256 L54,276 L40,276 Z M44,250 L58,250 L58,270"/>
+<path class="m-ic m-blink b3" d="M64,250 L84,250 L84,276 L64,276 Z M74,250 L74,276 M64,263 L84,263"/>
+<text class="m-t" x="100" y="257">Ch. 6 · What is a mode?</text>
+<text class="m-s" x="100" y="276">pilot study · characteristics beyond switch time</text>
+</g>
+</svg>
+<div class="pp-demo-readout">
+<div><span class="pp-k" id="tmap-k"></span>
+<p class="pp-how"><b>Question.</b> <span id="tmap-q"></span></p>
+<p class="pp-how"><b>Setting.</b> <span id="tmap-s"></span></p>
+<p class="pp-how"><b>Found.</b> <span id="tmap-r"></span></p>
+<p class="tmap-go"><a id="tmap-a" href="#"></a></p></div>
+<div class="pp-cost"><span class="pp-k" id="tmap-vk"></span><b id="tmap-v"></b><button type="button" class="pp-demo-play" id="tmap-play">Pause</button></div>
+</div>
+</div>
+<p class="pp-demo-note">Click a study, or let the tour step through them. All numbers are from the thesis; chapters 3 to 5 each have their own post with an interactive demo of the task.</p>
+<script>
+(function () {
+  var root = document.getElementById("tmap");
+  if (!root) return;
+  var C = {
+    ch3: { k: "Chapter 3 · CHI '17", q: "Which way of switching modes on a touchscreen is fastest and most accurate?", s: "36 participants on a tablet, half sitting and half standing, compared six techniques on the crossing task from Li et al.'s pen study.", r: "Two fingers was fastest; long press, at 1,244 ms, was more than five times slower. Sitting or standing had no significant effect on switch time.", vk: "Two fingers, fastest switch", v: "222 ms", go: "Read the post: two fingers beat a long press" },
+    ch4: { k: "Chapter 4 · CHI '19", q: "How fast and reliable are bare-hand mode switches in VR?", s: "Two experiments with 16 and 12 participants standing in an HTC Vive, drawing 3D lines between spheres with 11 bare-hand techniques.", r: "Non-dominant hand actions were fast and accurate, and dominant pointing was slowest (955 ms). A middle finger pinch was not significantly different from a controller button (226 ms).", vk: "Middle finger pinch", v: "233 ms", go: "Read the post: switching modes with bare hands in VR" },
+    ch5: { k: "Chapter 5 · CHI '19", q: "How can a tracked tablet and bare hands work together in VR?", s: "A formative study with 10 participants led to 11 design dimensions and a 3D modeling prototype, evaluated with 6 experienced modelers.", r: "All six rebuilt the target model; navigation and the menu on the back of the tablet were the hardest parts.", vk: "Rebuilt the target model", v: "6 of 6", go: "Read the post: what a tablet can do in VR" },
+    ch6: { k: "Chapter 6 · pilot study", q: "What is a mode, beyond the time it takes to switch?", s: "12 Amazon Mechanical Turk participants crossed lines in three abstract layouts, a single canvas, overlapping canvases and multiple canvases, each with five ink colours as modes.", r: "Overlapping canvases had the most mode errors and multiple canvases the fewest (below 1%) but the slowest responses (638 ms). The error differences were not significant.", vk: "Mode errors, overlapping canvases", v: "6.6%", go: "Read Chapter 6 in the thesis (PDF)" }
+  };
+  var order = ["ch3", "ch4", "ch5", "ch6"], cur = "ch3", timer = null, playing = true, visible = true;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("tmap-play");
+  function each(sel, fn) { Array.prototype.forEach.call(root.querySelectorAll(sel), fn); }
+  function txt(id, v) { document.getElementById("tmap-" + id).textContent = v; }
+  function show(id) {
+    var c = C[id], url = "#";
+    cur = id;
+    each(".pp-demo-tabs button", function (b) {
+      var on = b.getAttribute("data-t") === id;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) url = b.getAttribute("data-url");
+    });
+    each(".m-node", function (n) { n.setAttribute("class", "m-node" + (n.getAttribute("data-t") === id ? " is-on" : "")); });
+    each(".m-arr", function (a) { a.setAttribute("class", "m-arr" + (a.getAttribute("data-from") === id ? " is-on" : "")); });
+    txt("k", c.k); txt("q", c.q); txt("s", c.s); txt("r", c.r); txt("vk", c.vk); txt("v", c.v);
+    var a = document.getElementById("tmap-a");
+    a.textContent = c.go; a.setAttribute("href", url);
+  }
+  function schedule() {
+    clearTimeout(timer); timer = null;
+    root.className = root.className.replace(/ ?is-paused/g, "") + (playing && visible ? "" : " is-paused");
+    if (!playing || !visible) return;
+    timer = setTimeout(function () { show(order[(order.indexOf(cur) + 1) % order.length]); schedule(); }, 7000);
+  }
+  function setPlaying(p) { playing = p; playBtn.textContent = p ? "Pause" : "Play"; schedule(); }
+  function pick(id) { show(id); setPlaying(false); }
+  each(".pp-demo-tabs button", function (b) { b.addEventListener("click", function () { pick(b.getAttribute("data-t")); }); });
+  each(".m-node", function (n) {
+    n.addEventListener("click", function () { pick(n.getAttribute("data-t")); });
+    n.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(n.getAttribute("data-t")); } });
+  });
+  playBtn.addEventListener("click", function () { setPlaying(!playing); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; schedule(); }).observe(root);
+  }
+  if (reduce) { playing = false; playBtn.textContent = "Play"; }
+  show("ch3"); schedule();
+})();
+</script>

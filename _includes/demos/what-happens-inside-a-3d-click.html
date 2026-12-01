@@ -1,0 +1,202 @@
+<div class="pp-demo" id="q3d">
+<style>
+#q3d .pp-demo-stage { max-height: 340px; }
+#q3d .d-tgt { fill: color-mix(in srgb, var(--pp-default) 30%, transparent); stroke: var(--pp-default); stroke-width: 2; }
+#q3d .d-tgt.is-hover { fill: color-mix(in srgb, var(--pp-default) 58%, transparent); stroke: var(--global-text-color); }
+#q3d .d-ray { stroke: var(--pp-mode); stroke-width: 2; stroke-dasharray: 6 5; opacity: 0.6; }
+#q3d .d-pl { fill: none; stroke: var(--pp-mode); stroke-width: 1.6; opacity: 0.55; }
+#q3d .d-pd, #q3d .d-cur, #q3d .d-k-ray { fill: var(--pp-mode); }
+#q3d .d-gl { fill: none; stroke: var(--global-theme-color); stroke-width: 1.6; stroke-dasharray: 3 3; opacity: 0.7; }
+#q3d .d-gd, #q3d .d-gcur, #q3d .d-k-gaze { fill: var(--global-theme-color); }
+#q3d .d-al { stroke: var(--global-text-color); stroke-width: 1; opacity: 0.22; }
+#q3d .d-ring { fill: none; stroke: var(--pp-good); stroke-width: 3; }
+#q3d .d-axis, #q3d .d-tick { stroke: var(--pp-muted); stroke-width: 1.5; }
+#q3d .d-tick.is-on { stroke: var(--pp-mode); stroke-width: 3; }
+#q3d .d-ph { fill: var(--global-text-color); }
+#q3d .pp-demo-stage text { font-size: 14px; }
+#q3d .pp-demo-stage text.d-m { fill: var(--pp-muted); }
+#q3d .pp-demo-stage text.d-r { font-size: 16px; font-weight: 600; }
+#q3d .pp-demo-stage text.is-hit { fill: var(--pp-good); }
+#q3d .pp-demo-stage text.is-miss { fill: var(--pp-mode); }
+#q3d .pp-cost button { margin-left: 0.3rem; }
+#q3d .pp-how + .pp-k { margin-top: 0.6rem; }
+</style>
+<div class="pp-demo-tabs" role="group" aria-label="Choose a pointing technique">
+<button type="button" data-t="controller" aria-pressed="true">Controller</button>
+<button type="button" data-t="gazecontr" aria-pressed="false">Gaze-Contr</button>
+<button type="button" data-t="gazepinch" aria-pressed="false">Gaze-Pinch</button>
+<button type="button" data-t="handray" aria-pressed="false">Handray</button>
+<button type="button" data-t="ring" aria-pressed="false">Ring</button>
+</div>
+<svg class="pp-demo-stage" viewBox="0 6 400 232" role="img" aria-label="Front view of a spherical target. A pointer aims at it, then during the click, from press to release, its hit point leaves one dot per sensor sample. For techniques that do not point with gaze, the gaze hit points are shown too, and a green ring marks the sample where pointer and gaze were closest, the alignment-adjusted endpoint.">
+<line class="d-ray" id="q3d-ray" x1="215" y1="250" x2="120" y2="100"/>
+<circle class="d-tgt" id="q3d-tgt" cx="120" cy="100" r="64"/>
+<g id="q3d-al"></g>
+<polyline class="d-gl" id="q3d-gl"/>
+<g id="q3d-gd"></g>
+<polyline class="d-pl" id="q3d-pl"/>
+<g id="q3d-pd"></g>
+<circle class="d-ring" id="q3d-ring" r="10"/>
+<circle class="d-gcur" id="q3d-gcur" r="6"/>
+<circle class="d-cur" id="q3d-cur" r="6"/>
+<g id="q3d-k1"><circle class="d-k-ray" cx="246" cy="30" r="5"/><text x="258" y="35">ray hit point</text></g>
+<circle class="d-k-gaze" cx="246" cy="52" r="5"/><text x="258" y="57" id="q3d-k2">gaze hit point</text>
+<g id="q3d-k3"><circle class="d-ring" cx="246" cy="74" r="6"/><text x="258" y="79">closest to gaze</text></g>
+<text class="d-m" x="240" y="112">Standard rule</text>
+<text class="d-r" x="240" y="133" id="q3d-std"></text>
+<text class="d-m" x="240" y="156">Alignment-adjusted</text>
+<text class="d-r" x="240" y="177" id="q3d-adj"></text>
+<line class="d-axis" x1="30" y1="207" x2="370" y2="207"/>
+<g id="q3d-ticks"></g>
+<circle class="d-ph" id="q3d-ph" cy="207" r="4.5"/>
+<text class="d-m" x="30" y="197">press</text>
+<text class="d-m" x="370" y="197" text-anchor="end">release</text>
+<text class="d-m" x="200" y="230" text-anchor="middle" id="q3d-tl"></text>
+</svg>
+<div class="pp-demo-readout">
+<div><span class="pp-k">How it works</span><p class="pp-how" id="q3d-how"></p><span class="pp-k">This click</span><p class="pp-how" id="q3d-out"></p></div>
+<div class="pp-cost is-neutral"><span class="pp-k">Throughput</span><b id="q3d-tp"></b><button type="button" class="pp-demo-play" id="q3d-near" aria-pressed="false">Show a near miss</button><button type="button" class="pp-demo-play" id="q3d-play">Pause</button></div>
+</div>
+</div>
+<p class="pp-demo-note">Throughput is each technique's measured mean. The 0.17 s click and its 12 sensor samples are the study averages (about 10 for Handray, tracked at 60 Hz instead of 72 Hz), shown 20 times slower. The traces are illustrative: their lengths follow the paper's ranking of pointer movement during the click (Handray least, Controller and Ring most), and the near miss is one example, not a typical trial.</p>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("q3d");
+  if (!root) return;
+  var T = {
+    controller: { tp: "2.49", n: 12, s: 4, gaze: false, how: "Point with the controller's ray and press its button. It had the most pointer movement during the click, yet the highest accuracy and throughput and the lowest physical demand of the five." },
+    gazecontr: { tp: "2.23", n: 12, s: 2.6, gaze: true, how: "Look at the target and press the controller button; no ray is drawn for gaze. The two gaze techniques had the smallest gaze range during the click, yet the highest eye exertion." },
+    gazepinch: { tp: "1.94", n: 12, s: 2.6, gaze: true, how: "Look at the target and pinch thumb and index finger. As with Gaze-Contr, the eyes moved least during the click, yet eye exertion was highest." },
+    handray: { tp: "1.34", n: 10, s: 1, gaze: false, how: "A ray from the palm; pinch to select. The steadiest pointer of the five, but the highest physical demand and the lowest throughput. Participants called it \"laggy\"." },
+    ring: { tp: "1.75", n: 12, s: 4.4, gaze: false, how: "A ray from a ring on the index finger; tap the thumb on the middle of the index finger to select. Pointer movement was close to the controller's, with the most variation in behavior." }
+  };
+  var OUT = {
+    ray0: "The ray is on the target at press and at release: a hit. The green ring marks the sample where ray and gaze were closest, the alignment-adjusted endpoint.",
+    ray1: "The ray slid off the target just before release, so the standard rule scores a miss. Where ray and gaze were closest (green ring) the ray was still on the target, so the alignment-adjusted endpoint scores a hit. Across Controller, Handray and Ring, rescoring turned 196 misses into hits and 52 hits into misses.",
+    gaze0: "The gaze point stays on the target from press to release: a hit. Gaze is the pointer here, so there is no second ray to align with.",
+    gaze1: "The gaze point drifted off the target before release: a miss. Gaze is the pointer here, so there is no second ray to align with, and the miss stands."
+  };
+  var C = { x: 120, y: 100 }, R = 64, TH = 3.6, A = { x: 22, y: 172 };
+  var O = [Math.cos(TH), Math.sin(TH)], P = [-O[1], O[0]];
+  var APP = 1000, CLK = 3400, RES = 3400, total = APP + CLK + RES;
+  function el(tag, cls, parent) { var e = document.createElementNS(NS, tag); e.setAttribute("class", cls); parent.appendChild(e); return e; }
+  function $(id) { return document.getElementById("q3d-" + id); }
+  function shape(u) { return [-1.2 * Math.sin(Math.PI * u) + 3.3 * u * u + 0.25 * Math.sin(29 * u + 1), 0.5 * Math.sin(19 * u) + 0.25 * Math.sin(41 * u)]; }
+  function pt(a, b) { return { x: C.x + O[0] * a + P[0] * b, y: C.y + O[1] * a + P[1] * b }; }
+  function inside(p) { return Math.sqrt((p.x - C.x) * (p.x - C.x) + (p.y - C.y) * (p.y - C.y)) <= R; }
+  function lerp(p, q, f) { return { x: p.x + (q.x - p.x) * f, y: p.y + (q.y - p.y) * f }; }
+  function ease(f) { return 1 - (1 - f) * (1 - f) * (1 - f); }
+  function setC(e, p) { e.setAttribute("cx", p.x.toFixed(1)); e.setAttribute("cy", p.y.toFixed(1)); }
+  var pd = [], gd = [], al = [], ticks = [], i;
+  for (i = 0; i < 12; i++) {
+    pd.push(el("circle", "d-pd", $("pd"))); pd[i].setAttribute("r", 3.6);
+    gd.push(el("circle", "d-gd", $("gd"))); gd[i].setAttribute("r", 3.4);
+    al.push(el("line", "d-al", $("al")));
+    ticks.push(el("line", "d-tick", $("ticks"))); ticks[i].setAttribute("y1", 201); ticks[i].setAttribute("y2", 213);
+  }
+  var tech = "controller", near = false, pts = [], gz = [], best = 0, std = "", adj = "";
+  function build() {
+    var k = T[tech], n = k.n, sc = k.s * 4.5, end = shape(1), a0, b0, u, f, d, dmin = 1e9;
+    if (near) { a0 = R + 9 - sc * end[0]; b0 = -sc * end[1]; } else { a0 = -0.5 * sc * end[0]; b0 = 4; }
+    pts = []; gz = [];
+    for (i = 0; i < n; i++) {
+      u = i / (n - 1); f = shape(u);
+      pts.push(pt(a0 + sc * f[0], b0 + sc * f[1]));
+      gz.push(pt(-10 + (u > 0.45 ? 7 : 0) + 2.5 * Math.sin(13 * u), 8 + 2.5 * Math.cos(11 * u)));
+      d = Math.sqrt((pts[i].x - gz[i].x) * (pts[i].x - gz[i].x) + (pts[i].y - gz[i].y) * (pts[i].y - gz[i].y));
+      if (d < dmin) { dmin = d; best = i; }
+    }
+    for (i = 0; i < 12; i++) {
+      if (i < n) {
+        setC(pd[i], pts[i]); setC(gd[i], gz[i]);
+        al[i].setAttribute("x1", pts[i].x.toFixed(1)); al[i].setAttribute("y1", pts[i].y.toFixed(1));
+        al[i].setAttribute("x2", gz[i].x.toFixed(1)); al[i].setAttribute("y2", gz[i].y.toFixed(1));
+        ticks[i].setAttribute("x1", 30 + 340 * i / (n - 1)); ticks[i].setAttribute("x2", 30 + 340 * i / (n - 1));
+      }
+      ticks[i].style.display = i < n ? "" : "none";
+    }
+    setC($("ring"), pts[best]);
+    std = inside(pts[0]) && inside(pts[n - 1]) ? "Hit" : "Miss";
+    adj = k.gaze ? "not applicable" : (inside(pts[0]) && inside(pts[best]) ? "Hit" : "Miss");
+    $("how").textContent = k.how;
+    $("out").textContent = OUT[(k.gaze ? "gaze" : "ray") + (near ? "1" : "0")];
+    $("tp").textContent = k.tp + " bits/s";
+    $("tl").textContent = "0.17 s, " + n + " samples, 20× slower";
+    $("k1").style.display = k.gaze ? "none" : ""; $("k3").style.display = k.gaze ? "none" : "";
+    $("k2").textContent = k.gaze ? "gaze (the pointer)" : "gaze hit point";
+    $("ray").style.display = k.gaze ? "none" : "";
+  }
+  function render(t) {
+    var k = T[tech], n = k.n, shown, cur, g, p, j, ph = 30, list = [], glist = [];
+    if (t < APP) {
+      shown = 0; cur = lerp(A, pts[0], ease(t / APP)); g = lerp(A, gz[0], ease(Math.min(1, t / 450)));
+    } else if (t < APP + CLK) {
+      p = (t - APP) / CLK * (n - 1); j = Math.floor(p); shown = j + 1;
+      cur = lerp(pts[j], pts[Math.min(j + 1, n - 1)], p - j); g = lerp(gz[j], gz[Math.min(j + 1, n - 1)], p - j); ph = 30 + 340 * p / (n - 1);
+    } else { shown = n; cur = pts[n - 1]; g = gz[n - 1]; ph = 370; }
+    for (i = 0; i < 12; i++) {
+      var on = i < shown && i < n;
+      pd[i].style.display = on ? "" : "none";
+      gd[i].style.display = on && !k.gaze ? "" : "none";
+      al[i].style.display = on && !k.gaze ? "" : "none";
+      ticks[i].setAttribute("class", "d-tick" + (on ? " is-on" : ""));
+      if (on) { list.push(pts[i].x.toFixed(1) + "," + pts[i].y.toFixed(1)); glist.push(gz[i].x.toFixed(1) + "," + gz[i].y.toFixed(1)); }
+    }
+    list.push(cur.x.toFixed(1) + "," + cur.y.toFixed(1)); glist.push(g.x.toFixed(1) + "," + g.y.toFixed(1));
+    $("pl").setAttribute("points", shown ? list.join(" ") : "");
+    $("gl").setAttribute("points", shown && !k.gaze ? glist.join(" ") : "");
+    setC($("cur"), cur); setC($("gcur"), g);
+    $("cur").style.display = k.gaze ? "none" : "";
+    $("pd").style.opacity = k.gaze ? 0 : 1; $("pl").style.opacity = k.gaze ? 0 : "";
+    if (k.gaze) { setC($("gcur"), cur); $("gd").style.display = ""; for (i = 0; i < n; i++) { setC(gd[i], pts[i]); gd[i].style.display = i < shown ? "" : "none"; } $("gl").setAttribute("points", shown ? list.join(" ") : ""); }
+    else { for (i = 0; i < n; i++) setC(gd[i], gz[i]); }
+    var rs = 58 / (250 - cur.y);
+    $("ray").setAttribute("x1", (215 + (cur.x - 215) * rs).toFixed(1)); $("ray").setAttribute("y1", 192);
+    $("ray").setAttribute("x2", cur.x.toFixed(1)); $("ray").setAttribute("y2", cur.y.toFixed(1));
+    $("tgt").setAttribute("class", "d-tgt" + (shown && inside(cur) ? " is-hover" : ""));
+    $("ph").setAttribute("cx", ph.toFixed(1));
+    var done = t >= APP + CLK;
+    $("ring").style.display = done && !k.gaze ? "" : "none";
+    $("std").textContent = done ? std : ""; $("std").setAttribute("class", "d-r is-" + std.toLowerCase());
+    $("adj").textContent = done ? adj : ""; $("adj").setAttribute("class", "d-r" + (adj === "Hit" ? " is-hit" : (adj === "Miss" ? " is-miss" : " d-m")));
+  }
+  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = $("play"), nearBtn = $("near");
+  function frame(now) {
+    if (t0 === null) t0 = now - tPaused;
+    render((now - t0) % total);
+    raf = requestAnimationFrame(frame);
+  }
+  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
+  function stop() {
+    if (raf === null) return;
+    cancelAnimationFrame(raf); raf = null;
+    if (t0 !== null) tPaused = (performance.now() - t0) % total;
+  }
+  function still() { tPaused = APP + CLK + 600; render(tPaused); }
+  function reset() { build(); stop(); tPaused = 0; if (playing) start(); else still(); }
+  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+    b.addEventListener("click", function () {
+      tech = b.getAttribute("data-t");
+      Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      reset();
+    });
+  });
+  nearBtn.addEventListener("click", function () {
+    near = !near; nearBtn.setAttribute("aria-pressed", near ? "true" : "false");
+    nearBtn.textContent = near ? "Show a typical click" : "Show a near miss";
+    reset();
+  });
+  playBtn.addEventListener("click", function () {
+    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
+    if (playing) start(); else stop();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
+  }
+  build();
+  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { start(); }
+})();
+</script>

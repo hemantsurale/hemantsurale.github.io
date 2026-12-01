@@ -7,6 +7,88 @@ tags: vr hand-input mode-switching
 categories: papers
 thumbnail: /assets/img/publication_preview/CHI19.jpg
 related_posts: false
+paper_post: true
+paper:
+  kind: Conference paper
+  venue: CHI '19 · Best Paper Honorable Mention
+  authors: Hemant Bhaskar Surale, Fabrice Matulic, Daniel Vogel
+  affiliation: Cheriton School of Computer Science, University of Waterloo, Canada; Preferred Networks Inc., Japan
+  venue_full: ACM CHI Conference on Human Factors in Computing Systems, Glasgow, Scotland, UK
+  links:
+    - { label: PDF, url: /assets/pdf/Vrmode.pdf, local: true }
+    - { label: ACM DL, url: "https://doi.org/10.1145/3290605.3300426" }
+    - { label: All publications, url: "/publications/#surale2019experimental", local: true }
+tldr: In VR, holding a mode with the non-dominant hand was fast and accurate, while big dominant hand postures were slow and error prone. A subtle middle finger pinch (233 ms) was as fast as a controller button (226 ms).
+glance:
+  - { value: "28", label: "participants in two experiments" }
+  - { value: "11", label: "bare hand mode-switching techniques" }
+  - { value: "233 ms", label: "middle finger pinch, as fast as a button" }
+  - { value: "955 ms", label: "dominant pointing, the slowest" }
+abstract: >-
+  We present an empirical comparison of eleven bare hand, mid-air mode-switching techniques suitable for virtual reality in two experiments. The first evaluates seven techniques spanning dominant and non-dominant hand actions. Techniques represent common classes of actions selected by a methodical examination of 56 examples of prior art. The standard "subtraction method" protocol is adapted for 3D interfaces, with two baseline selection methods, bare hand pinch and device controller button. A second experiment with four techniques explores more subtle dominant-hand techniques and the effect of using a dominant hand device for selection. Results provide guidance to practitioners when choosing bare hand, mid-air mode-switching techniques, and for researchers when designing new mode-switching methods in VR.
+jump:
+  - { id: try-the-task, label: The task }
+  - { id: how-we-isolated-a-switch, label: Measuring a switch }
+  - { id: what-we-found, label: Findings }
+  - { id: what-to-use, label: What to use }
+  - { id: limitations, label: Limitations }
+  - { id: study-blueprints, label: Study blueprints }
+  - { id: cite-this-paper, label: Cite }
+charts:
+  exp1:
+    title: Mode-switch time, Experiment 1
+    unit: ms
+    max: 1000
+    note: 16 participants. The controller was faster than all three dominant postures (p < .001) and than head touch and hand into view (p < .05); the non-dominant palm and fist did not differ significantly from it. ND = non-dominant, D = dominant.
+    bars:
+      - { label: ND controller, value: 331, tone: best }
+      - { label: ND palm, value: 459 }
+      - { label: ND fist, value: 513 }
+      - { label: ND touch head, value: 528 }
+      - { label: D palm, value: 729 }
+      - { label: ND hand into view, value: 793 }
+      - { label: D fist, value: 846 }
+      - { label: D point, value: 955, tone: worst }
+  err1:
+    title: Overall error rate, Experiment 1
+    unit: "%"
+    max: 20
+    note: The un-moded baseline task had 8% errors. The controller was lower than all three dominant postures (p < .001), and dominant pointing was higher than every non-dominant bare hand technique.
+    bars:
+      - { label: ND controller, value: 5.3, tone: best }
+      - { label: ND touch head, value: 7.8 }
+      - { label: ND palm, value: 8.0, display: "8.0" }
+      - { label: ND hand into view, value: 9.2 }
+      - { label: ND fist, value: 9.5 }
+      - { label: D palm, value: 13.6 }
+      - { label: D fist, value: 15.3 }
+      - { label: D point, value: 18.3, tone: worst }
+  exp2:
+    title: Mode-switch time, Experiment 2
+    unit: ms
+    max: 700
+    note: 12 participants. * = lines drawn with a controller trigger in the dominant hand. The middle finger pinch did not differ significantly from the controller and was faster than the oriented pinch (p < .001).
+    bars:
+      - { label: ND controller*, value: 226, tone: best }
+      - { label: D middle finger pinch, value: 233, tone: best }
+      - { label: ND palm*, value: 467 }
+      - { label: D oriented pinch, value: 669, tone: worst }
+cite:
+  text: >-
+    Hemant Bhaskar Surale, Fabrice Matulic, and Daniel Vogel. 2019. Experimental Analysis of Barehand Mid-air Mode-Switching Techniques in Virtual Reality. In <em>Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems (CHI '19)</em>, Glasgow, Scotland, UK. ACM, Paper 196, 1-14. <a href="https://doi.org/10.1145/3290605.3300426">https://doi.org/10.1145/3290605.3300426</a>
+  bibtex: |
+    @inproceedings{surale2019experimental,
+      title     = {Experimental Analysis of Barehand Mid-air Mode-Switching Techniques in Virtual Reality},
+      author    = {Surale, Hemant Bhaskar and Matulic, Fabrice and Vogel, Daniel},
+      booktitle = {Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems},
+      series    = {CHI '19},
+      location  = {Glasgow, Scotland, UK},
+      articleno = {196},
+      pages     = {1--14},
+      year      = {2019},
+      publisher = {ACM},
+      doi       = {10.1145/3290605.3300426}
+    }
 _styles: |
   .qp-fig { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin: 1.5rem 0 0; }
   .qp-fig svg { flex: 1 1 380px; min-width: 0; max-width: 540px; height: auto; }
@@ -33,47 +115,31 @@ _styles: |
   .qp-fig .qp-stage-hi { stroke: #e07b39; stroke-width: 1.5; fill: none; }
   .qp-fig .qp-arrow { stroke: var(--global-text-color-light); stroke-width: 1.5; }
   .qp-fig .qp-arrowhead { fill: var(--global-text-color-light); stroke: none; }
-  .qp-header { text-align: center; margin-bottom: 1.5rem; }
-  pre.highlight { white-space: pre-wrap; word-break: break-word; }
-  .qp-links { margin-top: 0.75rem; }
-  .qp-links a.btn { color: var(--global-text-color); border: 1px solid var(--global-text-color); padding: 0.25rem 1rem; margin: 0.2rem; }
-  .qp-links a.btn:hover { color: var(--global-theme-color); border-color: var(--global-theme-color); }
 ---
 
-<div class="qp-header">
-Hemant Bhaskar Surale<sup>1</sup>, Fabrice Matulic<sup>2</sup>, Daniel Vogel<sup>1</sup><br>
-<sup>1</sup>Cheriton School of Computer Science, University of Waterloo, Canada &nbsp;&middot;&nbsp; <sup>2</sup>Preferred Networks Inc., Japan<br>
-<em>Conference paper · CHI '19: ACM Conference on Human Factors in Computing Systems, Glasgow, Scotland, UK</em><br>
-🏆 Best Paper Honorable Mention Award
-<div class="qp-links">
-<a href="{{ '/assets/pdf/Vrmode.pdf' | relative_url }}" class="btn btn-sm z-depth-0" role="button">PDF</a>
-<a href="https://doi.org/10.1145/3290605.3300426" class="btn btn-sm z-depth-0" role="button">ACM DL</a>
-<a href="{{ '/publications/' | relative_url }}#surale2019experimental" class="btn btn-sm z-depth-0" role="button">Publication</a>
-<a href="#bibtex" class="btn btn-sm z-depth-0" role="button">BibTeX</a>
+{% include pp/hero.html %}
+{% include pp/jump.html %}
+
+## Try the task
+
+<p class="pp-lede">In VR, the same hand movement can draw, select or move things depending on the mode, so people switch modes constantly. With bare hands there is no button to press, so we measured how fast and how reliably eleven hand actions can do the job, using the method from our <a href="{{ '/blog/2017/two-fingers-beat-a-long-press/' | relative_url }}">touchscreen study</a> adapted to 3D.</p>
+
+{% include demos/switching-modes-with-bare-hands-in-vr.html %}
+
+Participants stood in an HTC Vive and connected five pairs of spheres, pinching to start and end each line; red pairs had to be drawn in the other mode. 16 people tried eight techniques in Experiment 1 (720 lines each), and 12 more tried four in Experiment 2 (360 lines each).
+
+<details class="pp-more"><summary>How we sensed the hand postures</summary><div class="pp-more-body">
+<p>A LEAP Motion on the headset tracked the hands. Its built-in recognizer often confused fist, palm and pinch during rapid switching, so we trained a simple per-user classifier on fingertip features (almost 99% accurate in a 6-person pilot) and taped force-sensitive resistors to the thumb and to the side of the headset to detect pinches and head touches. In Experiment 2, two more force sensors on the index and middle fingertips detected the middle finger pinch.</p>
+<figure><img src="{{ '/assets/img/blog/switching-modes-with-bare-hands-in-vr/fig1-techniques.png' | relative_url }}" alt="Line drawings of a person wearing a VR headset performing seven hand postures, with the posture highlighted: non-dominant fist, non-dominant palm, non-dominant hand raised into view, non-dominant hand touching the head, dominant fist, dominant palm, and dominant pointing." loading="lazy" style="width:100%;height:auto;border-radius:6px"><figcaption class="caption">The seven bare hand techniques in Experiment 1.</figcaption></figure>
+<div class="pp-figrow">
+<figure><img src="{{ '/assets/img/blog/switching-modes-with-bare-hands-in-vr/fig2-line-drawing-task.png' | relative_url }}" alt="Illustrations and VR screenshots of the line drawing task. Top: a participant connects two blue spheres with a blue line using a pinch. Bottom: in the compound task, red sphere pairs are connected with a red line while the other hand holds an open palm." loading="lazy"><figcaption>(a) Baseline: every pair blue, drawn with a pinch. (b) Compound: red pairs drawn with the technique (here, a non-dominant palm).</figcaption></figure>
+<figure><img src="{{ '/assets/img/blog/switching-modes-with-bare-hands-in-vr/fig6-subtle-pinches.png' | relative_url }}" alt="Line drawings of two dominant hand techniques: rotating the wrist while pinching, and pinching the thumb with the middle finger instead of the index finger." loading="lazy"><figcaption>Experiment 2's subtle dominant techniques: (a) oriented pinch, wrist rotated more than 45°; (b) middle finger pinch.</figcaption></figure>
 </div>
-</div>
+</div></details>
 
-{% include figure.html path="assets/img/blog/switching-modes-with-bare-hands-in-vr/fig1-techniques.png" class="img-fluid rounded z-depth-1" alt="Line drawings of a person wearing a VR headset performing seven hand postures, with the posture highlighted: non-dominant fist, non-dominant palm, non-dominant hand raised into view, non-dominant hand touching the head, dominant fist, dominant palm, and dominant pointing." %}
-<div class="caption">The seven bare hand techniques in our first experiment. Four use the non-dominant hand (fist, palm, raising the hand into the field of view, touching the head) and three use the dominant hand (fist, palm, pointing). Figure from the paper.</div>
+## How we isolated a switch
 
-## Quick facts
-
-In VR, the same hand movement can draw, select, or move things depending on the current mode, so people switch modes constantly. We measured how fast and how reliably eleven bare hand techniques do that, in two experiments with 28 participants. Overall, our work contributes:
-
-1. **Dominant hand postures with large motions** (fist, palm, point) are error prone and less preferred, but a **subtle variation of the pinch** is comparable to the fastest non-dominant techniques.
-2. **Comparable to touch.** Except for a few dominant techniques, bare hand mode-switching times are comparable to most touch methods.
-3. **A pinch can replace a button.** Using a dominant hand pinch as the manipulation trigger performs about the same as a controller button.
-4. **A full ranking** of all techniques, from the non-dominant controller button and dominant middle finger pinch (fastest) to dominant pointing (slowest).
-
-This paper is the mid-air follow-up to our [study of mode switching on touchscreens]({{ '/publications/' | relative_url }}#surale2017experimental), and it adapts that study's method (baseline and compound blocks, with mode-switch time as the difference) so the two can be compared.
-
-## Abstract
-
-We present an empirical comparison of eleven bare hand, mid-air mode-switching techniques suitable for virtual reality in two experiments. The first evaluates seven techniques spanning dominant and non-dominant hand actions. Techniques represent common classes of actions selected by a methodical examination of 56 examples of prior art. The standard "subtraction method" protocol is adapted for 3D interfaces, with two baseline selection methods, bare hand pinch and device controller button. A second experiment with four techniques explores more subtle dominant-hand techniques and the effect of using a dominant hand device for selection. Results provide guidance to practitioners when choosing bare hand, mid-air mode-switching techniques, and for researchers when designing new mode-switching methods in VR.
-
-## The idea: isolate the cost of one mode switch
-
-With bare hands there are no buttons, so something has to tell the system whether a hand movement means "draw in the default mode" or "draw in the other mode". In our setup, a thumb-index pinch starts and stops drawing, and a held hand posture (with either hand) selects the mode. The system reads the posture at the instant the pinch starts a line.
+A thumb-index pinch starts and stops each line, and a held posture (with either hand) selects the mode, read at the instant the pinch starts the line. Every line also includes the time to move to the next start sphere, so we compare full cycles of two lines: switch in, draw, switch out, draw, against two lines drawn in the default mode. The extra time is the cost of the switch.
 
 <div class="qp-fig">
 <svg viewBox="0 0 440 335" role="img" aria-label="Timeline of one compound cycle. The mode hand holds a posture, the pinch starts a line and the system reads the mode, producing a red moded line. The posture is released, the next pinch produces a blue default line. Below, a bar for the baseline full cycle is shorter than the bar for the compound full cycle; the difference is the mode-switch time.">
@@ -128,81 +194,59 @@ With bare hands there are no buttons, so something has to tell the system whethe
   <text class="qp-small qp-muted" x="140" y="315" text-anchor="middle">subtle pinches, controller trigger</text>
 </svg>
 </div>
-<div class="caption">How one mode switch is measured: a compound cycle draws one moded line and one default line, and the extra time over a baseline cycle (default mode only) is the mode-switch time. How the techniques were chosen: a review of prior art filtered by three criteria, then a second experiment to follow up on the first.</div>
+<div class="caption">Left: a compound cycle draws one moded and one default line; its extra time over a baseline cycle is the mode-switch time. Right: how the techniques were chosen.</div>
 
-The measure comes from the "subtraction method" used before for mouse, pen, and touch. Every line drawing includes some overhead for moving to the next start point, so comparing single lines would mix that overhead into the result. Instead, we compare full cycles: two lines in the compound task (switch in, draw, switch out, draw) against two lines in the baseline task (both default). Subtracting the mean baseline cycle from the mean compound cycle leaves the cost of the switch.
+To choose the techniques, we collected 40 bare hand actions from 56 publications and device manuals and kept those that are **independent** (recognizable in a single sensor frame, so no dwell or drawn gestures), **kinesthetic** (held for as long as the mode is needed) and **unconstrained** (the dominant hand can still reach anywhere). That left 29 actions in six classes: pinch, extend finger, close hand, open hand, raise hand and touch body. We tested the most popular action from each.
 
-To choose what to test, we collected 40 bare hand actions from 56 publications and device manuals, and kept those that are:
+## What we found
 
-- **Independent:** recognizable in a single sensor frame, without timing or a gesture path (so no dwell, and no drawing an "X").
-- **Kinesthetic:** held by the user for as long as the mode is needed, and released to end it.
-- **Unconstrained:** the dominant hand stays free to reach any position while the mode is held.
+<div class="pp-findings">
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">1</span><h3 id="finding-nondominant">The non-dominant hand is fast and accurate</h3></div>
+<p>Holding a palm or fist with the non-dominant hand was not significantly slower than holding a controller button, and their error rates were close to the 8% of the un-moded baseline task. Even so, almost half of the participants picked the controller as their favorite.</p>
+{% include pp/bars.html chart=page.charts.exp1 %}
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">2</span><h3 id="finding-dominant">Big dominant hand postures cause errors, and pointing is the worst</h3></div>
+<p>Pointing also had the highest mode-in error rate (7.6%): people often failed to enter the mode. We chose fist, palm and point because they look very different from a pinch, but switching quickly between such different postures seemed to confuse people: "I feel Index, Fist, and Pinch are all same" (P7).</p>
+{% include pp/bars.html chart=page.charts.err1 %}
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">3</span><h3 id="finding-subtle">A subtle pinch fixes the dominant hand</h3></div>
+<p>Pinching with the middle finger instead of the index switches the mode and starts the line in one action. It matched the controller and 42% of participants liked it. Its only significant error difference was a higher end error rate (5.0%, against 0.6% for the non-dominant palm with a controller trigger), and its 9.5% overall error rate hints at some cost compared with a controller.</p>
+{% include pp/bars.html chart=page.charts.exp2 %}
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">4</span><h3 id="finding-trigger">A pinch works as well as a controller button</h3></div>
+<p>Keeping the non-dominant technique fixed, swapping the pinch trigger (Experiment 1) for a controller in the dominant hand (Experiment 2) made no significant difference to mode-switch time. Plain line drawing was significantly faster with the pinch.</p>
+<div class="pp-pair">
+<div class="pp-stat"><span class="pp-v">331 vs 226 ms</span><span class="pp-l">ND controller, pinch vs controller trigger (p = .07)</span></div>
+<div class="pp-stat"><span class="pp-v">459 vs 467 ms</span><span class="pp-l">ND palm, pinch vs controller trigger (p = .94)</span></div>
+<div class="pp-stat is-good"><span class="pp-v">41 ms</span><span class="pp-l">faster baseline drawing with a pinch (ND controller pair)</span></div>
+</div>
+</div>
+</div>
 
-That left 29 actions in six classes (pinch, extend finger, close hand, open hand, raise hand, touch body), and we tested the most popular action from each class.
+<details class="pp-more"><summary>See the paper's charts, with 95% confidence intervals</summary><div class="pp-more-body">
+<div class="pp-figrow">
+<figure><img src="{{ '/assets/img/blog/switching-modes-with-bare-hands-in-vr/fig3-mode-switch-time-exp1.png' | relative_url }}" alt="Bar chart of mode-switch time by technique in Experiment 1. Dominant pointing and dominant fist are the slowest, around 850 to 950 ms, and the non-dominant controller is the fastest, around 330 ms." loading="lazy"><figcaption>Mode-switch time by technique, Experiment 1.</figcaption></figure>
+<figure><img src="{{ '/assets/img/blog/switching-modes-with-bare-hands-in-vr/fig7-mode-switch-time-exp2.png' | relative_url }}" alt="Bar chart of mode-switch time by technique in Experiment 2. Oriented pinch is slowest at about 670 ms, middle finger pinch and the non-dominant controller are both about 230 ms, and non-dominant palm is about 470 ms." loading="lazy"><figcaption>Mode-switch time by technique, Experiment 2. An asterisk marks a controller in the dominant hand.</figcaption></figure>
+</div>
+</div></details>
 
-## Experiment 1
+## What to use
 
-**Techniques.** Four non-dominant hand postures (fist, palm, raising the hand into the field of view, touching the side of the head) and three dominant hand postures (fist, palm, pointing). In all non-dominant techniques the dominant hand draws with a pinch. As a non-bare-hand comparison, an eighth condition used the button of an HTC controller held in the non-dominant hand.
+<div class="pp-use">
+<div class="pp-use-card is-yes"><p class="pp-use-k">Use</p><ul><li><b>Non-dominant actions</b>, such as raising a palm or touching the head, for accuracy-focused tasks.</li><li><b>A pinch</b> as the manipulation trigger: a practical alternative to a controller button.</li></ul></div>
+<div class="pp-use-card is-next"><p class="pp-use-k">Consider</p><ul><li><b>A subtle dominant pinch</b>, like the middle finger pinch, if the dominant hand must switch modes.</li><li><b>Slower dominant postures</b> (fist, palm) for infrequent switches where accuracy matters less, such as panning. A mix may work best, since the non-dominant hand may tire over long sessions.</li></ul></div>
+<div class="pp-use-card is-no"><p class="pp-use-k">Avoid</p><ul><li><b>Pointing</b> for frequent mode switching: the slowest and most error-prone technique, although it is a common mid-air action.</li><li><b>Rapid switches between very different dominant postures</b>, like pinch, fist and point.</li></ul></div>
+</div>
 
-**Apparatus.** An HTC Vive (1080 × 1200 px per eye, 90 Hz) and a Unity application at 90 FPS. A LEAP Motion on the headset tracked the hands. Its built-in recognizer often confused fist, palm, and pinch during rapid switching, so we trained a simple per-user classifier on fingertip features (almost 99% accurate in a 6-person pilot) and taped force-sensitive resistors to the thumb and to the side of the headset to detect pinches and head touches.
-
-**Task.** 3D line drawing, standing. Five pairs of spheres (100 mm diameter) are stacked with the top pair at shoulder height, and each pair is connected by pinching inside the first sphere, moving to the second, and releasing. In the baseline task all pairs are blue and drawn with the plain pinch. In the compound task, pairs alternate blue and red, and red pairs must be drawn while holding the mode-switching posture.
-
-{% include figure.html path="assets/img/blog/switching-modes-with-bare-hands-in-vr/fig2-line-drawing-task.png" class="img-fluid rounded z-depth-1" alt="Illustrations and VR screenshots of the line drawing task. Top: a participant connects two blue spheres with a blue line using a pinch. Bottom: in the compound task, red sphere pairs are connected with a red line while the other hand holds an open palm." %}
-<div class="caption">The line drawing task: (a) baseline, where every pair is blue and drawn with a pinch; (b) compound, where red pairs must be drawn with the mode-switching technique (here, a non-dominant palm). Figure from the paper.</div>
-
-**Participants.** 16 people (5 women, all right-handed, mean age 28.5), 7 with prior VR experience.
-
-**Measures.** Mode-switch time from the subtraction method, and error rates for start errors (line started outside the sphere), end errors, and mode errors (wrong mode), split into mode-in and mode-out errors. Each participant completed 720 line drawings across 8 techniques, and rated each technique afterwards.
-
-## Experiment 2
-
-The first experiment raised two questions: would dominant hand actions that are closer to the pinch itself work better, and does the bare hand pinch trigger hurt performance compared to a controller button?
-
-{% include figure.html path="assets/img/blog/switching-modes-with-bare-hands-in-vr/fig6-subtle-pinches.png" class="img-fluid rounded z-depth-1" alt="Line drawings of two dominant hand techniques: rotating the wrist while pinching, and pinching the thumb with the middle finger instead of the index finger." %}
-<div class="caption">The two subtle dominant hand techniques in the second experiment: (a) oriented pinch, where the wrist is rotated more than 45° while pinching; (b) middle finger pinch, which switches the mode and starts the line in one action. Figure from the paper.</div>
-
-**Techniques.** Oriented pinch and middle finger pinch, both with the plain pinch as the default. We also re-ran the non-dominant palm and the non-dominant controller button, but this time with a controller in the dominant hand as the drawing trigger.
-
-**Participants.** 12 people (5 women, 1 left-handed, mean age 29.6). Apparatus, task, and measures were the same as in Experiment 1, with 360 line drawings per participant.
-
-## What do we learn?
-
-### 1. The non-dominant hand is fast and accurate
-
-Ranked by mode-switch time in Experiment 1: non-dominant controller button (331 ms), non-dominant palm (459 ms), non-dominant fist (513 ms), head touch (528 ms), dominant palm (729 ms), raising the hand into view (793 ms), dominant fist (846 ms), and dominant pointing (955 ms). The non-dominant palm and fist were not significantly different from the controller, and their error rates were close to the 8% of the un-moded baseline task.
-
-{% include figure.html path="assets/img/blog/switching-modes-with-bare-hands-in-vr/fig3-mode-switch-time-exp1.png" class="img-fluid rounded z-depth-1" alt="Bar chart of mode-switch time by technique in Experiment 1. Dominant pointing and dominant fist are the slowest, around 850 to 950 ms, and the non-dominant controller is the fastest, around 330 ms." %}
-<div class="caption">Mode-switch time by technique in Experiment 1, with 95% confidence intervals. Figure from the paper.</div>
-
-Even so, almost half of the participants picked the controller as their favorite.
-
-### 2. Big dominant hand postures cause confusion, and pointing is the worst
-
-Overall error rates ranged from 5.3% (controller) to 18.3% (dominant pointing), with the dominant fist at 15.3% and the dominant palm at 13.6%. Pointing also had the highest mode-in error rate (7.6%), meaning people often failed to enter the mode. We had chosen fist, palm, and point because they look very different from a pinch, but switching quickly between such different postures seemed to confuse people: "I feel Index, Fist, and Pinch are all same" (P7).
-
-### 3. A subtle pinch fixes the dominant hand
-
-In Experiment 2, the middle finger pinch (233 ms) was as fast as the non-dominant controller button (226 ms), with no significant difference, and faster than the oriented pinch (669 ms). Its only significant error difference was a higher end error rate (5.0%, against 0.6% for the non-dominant palm with a controller trigger), and its 9.5% overall error rate hints at some cost compared with a controller. For overall preference, 42% of participants liked the middle finger pinch and the controller.
-
-{% include figure.html path="assets/img/blog/switching-modes-with-bare-hands-in-vr/fig7-mode-switch-time-exp2.png" class="img-fluid rounded z-depth-1" alt="Bar chart of mode-switch time by technique in Experiment 2. Oriented pinch is slowest at about 670 ms, middle finger pinch and the non-dominant controller are both about 230 ms, and non-dominant palm is about 470 ms." %}
-<div class="caption">Mode-switch time by technique in Experiment 2. An asterisk marks the techniques drawn with a controller in the dominant hand. Figure from the paper.</div>
-
-### 4. A pinch works as well as a controller button
-
-Holding the non-dominant technique constant, swapping the pinch trigger for a dominant hand controller made no significant difference to mode-switch time (controller button: p = .07; palm: p = .94). Baseline line drawing was significantly faster with the pinch (t(1775.5) = −4.20, p < .001); for the controller button pair the gap was about 41 ms.
-
-## Design implications
-
-1. **Use non-dominant actions for accuracy-focused tasks**, such as raising a palm or touching the head. Slower dominant postures like fist or palm may suit infrequent switches where accuracy matters less, such as panning. A mix of both may work best, since the non-dominant hand may tire over long periods.
-2. **Avoid the pointing posture for frequent mode switching.** It is a common mid-air action, but it was the slowest and most error-prone technique here.
-3. **If the dominant hand must switch modes, make it subtle**, like a middle finger pinch that switches and starts the action at once.
-4. **Avoid rapid switching between very different dominant postures.** Variations on the pinch avoided the confusion we saw with fist, palm, and point.
-5. **A pinch is a practical alternative to a controller button** for triggering manipulation.
+<div class="pp-note"><p><b>Compared with touch.</b> Except for a few dominant techniques, these bare hand switch times are comparable to most touch techniques in our <a href="{{ '/blog/2017/two-fingers-beat-a-long-press/' | relative_url }}">touchscreen study</a>, where two fingers took 222 ms and a long press 1,244 ms.</p></div>
 
 ## Limitations
 
-We focused on absolute, single-point input for direct manipulation, and did not consider non-hand input such as feet, voice, or gaze. To make sensing reliable for the experiment, we added force sensors and a per-user posture classifier instead of relying only on the hand tracker. Sessions were designed to take under an hour, and non-dominant techniques may become fatiguing over longer periods of use. More subtle gestures, such as single-hand microgestures, remain to be tested.
+<div class="pp-note"><p>We focused on absolute, single-point input for direct manipulation, and did not consider non-hand input such as feet, voice or gaze. To make sensing reliable, we added force sensors and a per-user posture classifier instead of relying only on the hand tracker. Sessions took under an hour, so fatigue over longer use, especially for non-dominant techniques, is untested. More subtle gestures, such as single-hand microgestures, remain to be tested.</p></div>
 
 ## Study blueprints
 
@@ -210,31 +254,10 @@ How we designed, ran and analysed each of the 2 studies, in enough detail to fol
 
 {% include blueprints/switching-modes-with-bare-hands-in-vr.html %}
 
-## Publication
+## Cite this paper
 
-Hemant Bhaskar Surale, Fabrice Matulic, and Daniel Vogel. 2019. Experimental Analysis of Barehand Mid-air Mode-Switching Techniques in Virtual Reality. In *Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems (CHI '19)*, Glasgow, Scotland, UK. ACM, Paper 196, 1-14. [https://doi.org/10.1145/3290605.3300426](https://doi.org/10.1145/3290605.3300426)
+{% include pp/cite.html %}
 
-### BibTeX
+<p class="pp-contact">Questions? Email Hemant Bhaskar Surale at hemant.surale [at] gmail.com. This study follows our <a href="{{ '/blog/2017/two-fingers-beat-a-long-press/' | relative_url }}">touchscreen mode-switching study</a>, and both are chapters of Hemant's <a href="{{ '/blog/2020/what-a-mode-switch-costs/' | relative_url }}">PhD thesis</a>.</p>
 
-```bibtex
-@inproceedings{surale2019experimental,
-  title     = {Experimental Analysis of Barehand Mid-air Mode-Switching Techniques in Virtual Reality},
-  author    = {Surale, Hemant Bhaskar and Matulic, Fabrice and Vogel, Daniel},
-  booktitle = {Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems},
-  series    = {CHI '19},
-  location  = {Glasgow, Scotland, UK},
-  articleno = {196},
-  pages     = {1--14},
-  year      = {2019},
-  publisher = {ACM},
-  doi       = {10.1145/3290605.3300426}
-}
-```
-
-## Contact
-
-Questions? Feel free to contact:
-
-- **Hemant Bhaskar Surale**, University of Waterloo: hemant.surale [at] gmail.com
-
-<p class="caption">Figures are from the paper (© 2019 ACM) and are reproduced here by the authors.</p>
+<p class="caption">Figures from the paper © 2019 ACM, reproduced by the authors.</p>

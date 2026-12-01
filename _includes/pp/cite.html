@@ -1,0 +1,23 @@
+<div class="pp-cite">
+<p>{{ page.cite.text }}</p>
+<details class="pp-bib"><summary>BibTeX</summary>
+<div class="pp-bib-body"><button type="button" class="pp-copy">Copy</button><pre><code>{{ page.cite.bibtex | strip | xml_escape }}</code></pre></div>
+</details>
+</div>
+<script>
+(function () {
+  var btn = document.querySelector(".pp-copy");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var code = btn.parentNode.querySelector("code");
+    var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code.textContent).then(done, function () { selectText(code); });
+    } else { selectText(code); }
+  });
+  function selectText(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+})();
+</script>

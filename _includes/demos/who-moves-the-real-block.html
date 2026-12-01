@@ -1,0 +1,240 @@
+<div class="pp-demo" id="cfm">
+<style>
+#cfm .c-title { font-size: 15px; font-weight: 600; }
+#cfm .c-sub { font-size: 13px; fill: var(--pp-muted); }
+#cfm .c-sub.is-act { fill: var(--global-theme-color); font-weight: 600; }
+#cfm .c-sub.is-bad { fill: var(--pp-mode); font-weight: 600; }
+#cfm .c-sub.is-ok { fill: var(--pp-good); font-weight: 600; }
+#cfm .c-split { stroke: var(--global-divider-color); stroke-width: 1.5; }
+#cfm .c-table { stroke: var(--global-text-color); stroke-width: 3; stroke-linecap: round; }
+#cfm .c-table.is-virt { stroke: var(--global-theme-color); stroke-dasharray: 6 5; }
+#cfm .c-tab { fill: none; stroke: var(--global-text-color); stroke-width: 2; }
+#cfm .c-real { fill: color-mix(in srgb, var(--global-text-color) 22%, transparent); stroke: var(--global-text-color); stroke-width: 1.5; }
+#cfm .c-real.is-bad { stroke: var(--pp-mode); stroke-width: 3; }
+#cfm .c-real.is-own, #cfm .c-virt.is-own { stroke: var(--pp-good); stroke-width: 3; }
+#cfm .c-virt { fill: color-mix(in srgb, var(--global-theme-color) 14%, transparent); stroke: var(--global-theme-color); stroke-width: 1.5; stroke-dasharray: 4 3; }
+#cfm .c-num { font-size: 13px; font-weight: 600; text-anchor: middle; }
+#cfm .c-gap { stroke: var(--pp-mode); stroke-width: 2; stroke-dasharray: 4 4; }
+#cfm .c-key { font-size: 12px; fill: var(--pp-muted); }
+#cfm .c-states { margin: 0.35rem 0 0; font-size: 0.8rem; color: var(--pp-muted); }
+#cfm .pp-cost b.is-ok { color: var(--pp-good); }
+#cfm .pp-cost b.is-neutral { color: var(--global-text-color); }
+#cfm .c-nav { display: flex; gap: 0.35rem; justify-content: flex-end; flex-wrap: wrap; }
+@media (max-width: 576px) { #cfm .c-nav { justify-content: flex-start; } }
+</style>
+<div class="pp-demo-tabs" role="group" aria-label="Choose a scenario">
+<button type="button" data-s="ab" aria-pressed="true">A and B</button>
+<button type="button" data-s="ac" aria-pressed="false">A and C</button>
+<button type="button" data-s="cd" aria-pressed="false">C and D</button>
+<button type="button" data-s="bc" aria-pressed="false">B and C</button>
+<button type="button" data-s="bd" aria-pressed="false">B and D</button>
+<button type="button" data-s="ad" aria-pressed="false">A and D</button>
+</div>
+<svg class="pp-demo-stage" id="cfm-svg" viewBox="0 0 520 150" role="img" aria-label="Two remote collaborators, each with four numbered blocks on a table. Solid blocks have a real counterpart at that spot; dashed blocks are virtual only. When one person moves a block that is real for the other, the other person's real block is left behind and marked out of sync.">
+<line class="c-split" id="cfm-split"/>
+<g id="cfm-p0"></g>
+<g id="cfm-p1"></g>
+<g id="cfm-key"></g>
+</svg>
+<div class="pp-demo-readout">
+<div><span class="pp-k" id="cfm-k">Step 1</span><p class="pp-how" id="cfm-how"></p><p class="c-states" id="cfm-states"></p></div>
+<div class="pp-cost"><span class="pp-k">Shared state</span><b id="cfm-st"></b><div class="c-nav"><button type="button" class="pp-demo-play" id="cfm-back">Back</button><button type="button" class="pp-demo-play" id="cfm-play">Pause</button><button type="button" class="pp-demo-play" id="cfm-next">Next</button></div></div>
+</div>
+</div>
+<p class="pp-demo-note">An illustration of the paper's six scenarios, not measured data. The paper gives B and C two real and two virtual blocks each; which blocks are real, and where they move, is our choice (they differ between B and C so that the B and C scenario has owned, shared and unowned blocks).</p>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("cfm");
+  if (!root) return;
+  var CTX = {
+    A: { n: "A · tablet", s: "no conformity", real: [], f: "tab" },
+    B: { n: "B · AR", s: "high conformity", real: [1, 3], f: "real" },
+    C: { n: "C · VR, conforming", s: "high conformity", real: [1, 2], f: "real" },
+    D: { n: "D · VR", s: "no conformity", real: [], f: "virt" }
+  };
+  var SC = {
+    ab: { p: ["A", "B"], s: [
+      { t: "A arranges the blocks on a tablet; real blocks sit nearby, but nothing links them. B is in AR, where blocks 2 and 4 are real and 1 and 3 are virtual." },
+      { m: [0, 0], t: "If either person moves an orphaned block (here A moves block 1), it is virtual for both, so there are no awareness or synchronization issues." },
+      { m: [1, 3], t: "B moves owned block 4 by hand. A's tablet updates, and nothing goes out of sync." },
+      { m: [0, 1], t: "A moves block 2 on the tablet. It is real for B, so B's real block and its moved virtual version diverge, and awareness becomes conflicting." },
+      { f: [0, 1], t: "B's view must show the displacement (for example by colour change or ghosting) and prompt B to move the real block. A still has to re-sync A's own real blocks after the collaboration." }
+    ] },
+    ac: { p: ["A", "C"], s: [
+      { t: "C is in VR: the table and blocks 2 and 3 conform to real ones, and blocks 1 and 4 are purely virtual. For A, blocks can only be unowned or orphaned." },
+      { m: [0, 2], t: "A moves block 3 on the tablet. C stays aware, because the block is now visibly virtual, but C may not know it no longer conforms until C tries to grab it." },
+      { f: [0, 2], t: "Feedback must give C a visual cue that the block has moved and no longer conforms, so that C can move the real block to match." }
+    ] },
+    cd: { p: ["C", "D"], s: [
+      { t: "D is in VR where everything is virtual; D's real blocks and table might be elsewhere in the room. For C, blocks 2 and 3 conform to real ones." },
+      { m: [0, 1], t: "C reaches into the world and moves owned block 2. D's view updates immediately, since the virtual space is shared." },
+      { m: [1, 2], t: "D moves block 3. The virtual space updates instantly, but C's real block no longer matches. D's move is almost a suggestion: only C can act on C's physical blocks." }
+    ] },
+    bc: { p: ["B", "C"], s: [
+      { t: "Both have high conformity, but over different blocks. From B's view, block 1 is orphaned, 2 shared, 3 unowned and 4 owned." },
+      { m: [0, 3], t: "B moves owned block 4. It is virtual for C, so C's view updates and the shared state is maintained." },
+      { m: [0, 1], t: "B moves shared block 2. B stays in sync, but C's real block is left behind: C must re-sync it to re-establish conformity." },
+      { m: [0, 2], t: "B moves unowned block 3, which is real only for C. C has the same problem as with the shared block." },
+      { own: true, t: "One way to stay in sync: each collaborator may move only their owned blocks (green). Otherwise some mechanism has to maintain the shared state." }
+    ] },
+    bd: { p: ["B", "D"], s: [
+      { t: "B is in AR, where blocks 2 and 4 are real. D is in VR with no conformity." },
+      { m: [0, 3], t: "B moves owned block 4. The shared state stays synchronized, and D is notified of the change immediately." },
+      { m: [1, 1], t: "D moves block 2. B is notified, but B's real block no longer matches. At best D's move is a suggestion: B decides whether to apply it." }
+    ] },
+    ad: { p: ["A", "D"], s: [
+      { t: "Neither collaborator has any conformity, so every block is orphaned and nobody has agency over real blocks." },
+      { m: [0, 0], t: "A moves block 1. Awareness and synchronization of the shared virtual space are trivial." },
+      { f: [0, 0], st: "Real blocks still to arrange", t: "But the task is to arrange real blocks. Once both accept the virtual layout, each has to leave the interaction and arrange their own real blocks separately." }
+    ] }
+  };
+  var SZ = 32, TY = 112, DUR = 7000, M0 = 500, M1 = 1900;
+  var sc = "ab", k = 0, P = [], narrow = false, O = [[10, 0], [270, 0]];
+  function el(tag, cls, par) { var e = document.createElementNS(NS, tag); if (cls) e.setAttribute("class", cls); par.appendChild(e); return e; }
+  function attrs(e, a) { for (var n in a) if (a.hasOwnProperty(n)) e.setAttribute(n, a[n]); }
+  function slotX(j, s) { return O[j][0] + 14 + s * 46; }
+  function layout() {
+    var w = root.clientWidth, kg = document.getElementById("cfm-key");
+    narrow = w > 0 && w < 520;
+    O = narrow ? [[10, 0], [10, 132]] : [[10, 0], [270, 0]];
+    document.getElementById("cfm-svg").setAttribute("viewBox", narrow ? "0 0 260 304" : "0 0 520 156");
+    attrs(document.getElementById("cfm-split"), narrow ? { x1: 10, y1: 127, x2: 250, y2: 127 } : { x1: 260, y1: 8, x2: 260, y2: 122 });
+    var y1 = narrow ? 262 : 134, y2 = narrow ? 284 : 134, xs = narrow ? [12, 140, 12] : [12, 148, 262];
+    while (kg.firstChild) kg.removeChild(kg.firstChild);
+    var kt = function (x, y, t) { var e = document.createElementNS(NS, "text"); attrs(e, { "class": "c-key", x: x, y: y }); e.textContent = t; kg.appendChild(e); };
+    var kr = function (cls, x, y) { var e = document.createElementNS(NS, "rect"); attrs(e, { "class": cls, x: x, y: y, width: 13, height: 13, rx: 2 }); kg.appendChild(e); };
+    kr("c-real", xs[0], y1); kt(xs[0] + 19, y1 + 11, "real block there");
+    kr("c-virt", xs[1], y1); kt(xs[1] + 19, y1 + 11, "virtual only");
+    var kl = document.createElementNS(NS, "line"); attrs(kl, { "class": "c-gap", x1: xs[2], x2: xs[2] + 24, y1: y2 + 7, y2: y2 + 7 }); kg.appendChild(kl);
+    kt(xs[2] + 30, y2 + 11, "real and virtual apart");
+  }
+  function build() {
+    var cfg = SC[sc];
+    P = [];
+    for (var j = 0; j < 2; j++) {
+      var g = document.getElementById("cfm-p" + j), c = CTX[cfg.p[j]], px = O[j][0], py = O[j][1], o = { c: c, b: [], py: py };
+      while (g.firstChild) g.removeChild(g.firstChild);
+      var t = el("text", "c-title", g); attrs(t, { x: px + 6, y: py + 24 }); t.textContent = c.n;
+      o.sub = el("text", "c-sub", g); attrs(o.sub, { x: px + 6, y: py + 44 });
+      if (c.f === "tab") attrs(el("rect", "c-tab", g), { x: px + 4, y: py + 70, width: 232, height: 52, rx: 10 });
+      else attrs(el("line", "c-table" + (c.f === "virt" ? " is-virt" : ""), g), { x1: px + 4, x2: px + 236, y1: py + TY + 2, y2: py + TY + 2 });
+      for (var i = 0; i < 4; i++) {
+        var b = { gap: el("line", "c-gap", g), rv: el("rect", "c-virt", g), tv: el("text", "c-num", g), rr: el("rect", "c-real", g), tr: el("text", "c-num", g) };
+        attrs(b.rv, { y: py + TY - SZ, width: SZ, height: SZ, rx: 3 }); attrs(b.rr, { y: py + TY - SZ, width: SZ, height: SZ, rx: 3 });
+        b.tv.textContent = b.tr.textContent = String(i + 1);
+        b.tv.setAttribute("y", py + TY - SZ / 2 + 5); b.tr.setAttribute("y", py + TY - SZ / 2 + 5);
+        b.gap.setAttribute("y1", py + TY - SZ - 6); b.gap.setAttribute("y2", py + TY - SZ - 6);
+        o.b.push(b);
+      }
+      P.push(o);
+    }
+  }
+  function isReal(j, i) { return P[j].c.real.indexOf(i) >= 0; }
+  function state(st, e) {
+    var out = [[], []], j, i;
+    for (j = 0; j < 2; j++) {
+      for (i = 0; i < 4; i++) {
+        var v = i, ph = i;
+        if (st.m && st.m[1] === i) { v = i + (4 - i) * e; if (st.m[0] === j) ph = v; }
+        if (st.f && st.f[1] === i) { v = 4; ph = st.f[0] === j ? 4 : i + (4 - i) * e; }
+        var L = 33 * Math.sin(Math.PI * e), lv = st.m && st.m[1] === i ? L : 0, lr = (st.m && st.m[1] === i && st.m[0] === j) || (st.f && st.f[1] === i && st.f[0] !== j) ? L : 0;
+        out[j].push({ v: v, ph: ph, lv: lv, lr: lr, real: isReal(j, i), bad: isReal(j, i) && Math.abs(ph - v) > 0.02 });
+      }
+    }
+    return out;
+  }
+  function list(a) { return a.length < 2 ? String(a[0]) : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+  function stateName(j, i) {
+    var me = isReal(j, i), them = isReal(1 - j, i);
+    return me && them ? "shared" : me ? "owned" : them ? "unowned" : "orphaned";
+  }
+  function draw(p) {
+    var st = SC[sc].s[k], e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, S = state(st, e);
+    for (var j = 0; j < 2; j++) {
+      var badList = [];
+      for (var i = 0; i < 4; i++) {
+        var b = P[j].b[i], q = S[j][i], xv = slotX(j, q.v), xp = slotX(j, q.ph);
+        var own = st.own && stateName(j, i) === "owned" ? " is-own" : "";
+        b.rr.style.display = b.tr.style.display = q.real ? "" : "none";
+        var yb = P[j].py + TY - SZ;
+        b.rr.setAttribute("x", xp); b.tr.setAttribute("x", xp + SZ / 2); b.rr.setAttribute("y", yb - q.lr); b.tr.setAttribute("y", yb + SZ / 2 + 5 - q.lr);
+        b.rr.setAttribute("class", "c-real" + (q.bad ? " is-bad" : "") + own);
+        var showV = !q.real || q.bad;
+        b.rv.style.display = b.tv.style.display = showV ? "" : "none";
+        b.rv.setAttribute("x", xv); b.tv.setAttribute("x", xv + SZ / 2); b.rv.setAttribute("y", yb - q.lv); b.tv.setAttribute("y", yb + SZ / 2 + 5 - q.lv);
+        b.rv.setAttribute("class", "c-virt" + own);
+        b.gap.style.display = q.bad ? "" : "none";
+        b.gap.setAttribute("x1", xp + SZ / 2); b.gap.setAttribute("x2", xv + SZ / 2);
+        if (q.bad) badList.push(i + 1);
+      }
+      var sub = P[j].sub, cls = "c-sub", txt = P[j].c.s;
+      if (st.m && st.m[0] === j) { cls += " is-act"; txt = "moves block " + (st.m[1] + 1); }
+      else if (st.f && st.f[0] !== j && isReal(j, st.f[1])) { cls += " is-act"; txt = "re-syncs real block " + (st.f[1] + 1); }
+      else if (badList.length) { cls += " is-bad"; txt = "real block " + badList.join(", ") + " out of sync"; }
+      else if (st.own) { cls += " is-ok"; txt = "moves owned blocks only"; }
+      sub.setAttribute("class", cls); sub.textContent = txt;
+    }
+  }
+  function setText() {
+    var cfg = SC[sc], st = cfg.s[k], S = state(st, 1), bad = [], lines = [];
+    for (var j = 0; j < 2; j++) {
+      var groups = { owned: [], shared: [], unowned: [], orphaned: [] }, parts = [];
+      for (var i = 0; i < 4; i++) { if (S[j][i].bad) bad.push(cfg.p[j]); groups[stateName(j, i)].push(i + 1); }
+      ["owned", "shared", "unowned", "orphaned"].forEach(function (n) { if (groups[n].length) parts.push(list(groups[n]) + " " + n); });
+      lines.push(cfg.p[j] + ": " + parts.join("; "));
+    }
+    document.getElementById("cfm-k").textContent = "Step " + (k + 1) + " of " + cfg.s.length;
+    document.getElementById("cfm-how").textContent = st.t;
+    document.getElementById("cfm-states").textContent = "Block states. " + lines.join(". ") + ".";
+    var b = document.getElementById("cfm-st");
+    if (st.st) { b.textContent = st.st; b.className = "is-neutral"; }
+    else if (bad.length) { b.textContent = "Out of sync for " + bad[0]; b.className = ""; }
+    else { b.textContent = "In sync"; b.className = "is-ok"; }
+  }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playing = !reduce, visible = true, tStep = 0, last = null, raf = null;
+  var playBtn = document.getElementById("cfm-play");
+  function prog() { return Math.max(0, Math.min(1, (tStep - M0) / (M1 - M0))); }
+  function loop(now) {
+    tStep += last === null ? 0 : now - last; last = now;
+    if (playing && tStep >= DUR) go(k + 1, false);
+    draw(prog());
+    if (playing || tStep < M1) raf = requestAnimationFrame(loop); else { raf = null; last = null; }
+  }
+  function kick() { if (raf === null && visible) { last = null; raf = requestAnimationFrame(loop); } }
+  function halt() { if (raf !== null) { cancelAnimationFrame(raf); raf = null; last = null; } }
+  function go(n, user) {
+    var len = SC[sc].s.length;
+    k = (n + len) % len; tStep = reduce ? M1 : 0;
+    if (user) { playing = false; playBtn.textContent = "Play"; }
+    setText(); draw(prog()); kick();
+  }
+  function select(name) {
+    sc = name; build();
+    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-s") === name ? "true" : "false");
+    });
+    go(0, false);
+  }
+  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+    b.addEventListener("click", function () { select(b.getAttribute("data-s")); });
+  });
+  document.getElementById("cfm-back").addEventListener("click", function () { go(k - 1, true); });
+  document.getElementById("cfm-next").addEventListener("click", function () { go(k + 1, true); });
+  playBtn.addEventListener("click", function () {
+    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
+    if (playing) { if (tStep >= DUR) tStep = 0; kick(); }
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) kick(); else halt(); }).observe(root);
+  }
+  window.addEventListener("resize", function () {
+    var was = narrow; layout();
+    if (was !== narrow) { build(); draw(prog()); }
+  });
+  if (reduce) playBtn.textContent = "Play";
+  layout();
+  select("ab");
+})();
+</script>

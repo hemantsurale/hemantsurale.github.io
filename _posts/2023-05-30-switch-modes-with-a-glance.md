@@ -7,6 +7,83 @@ tags: gaze touch mode-switching
 categories: papers
 thumbnail: /assets/img/publication_preview/ETRA23.jpeg
 related_posts: false
+paper_post: true
+paper:
+  kind: Short paper
+  venue: ETRA '23
+  authors: Yanfei Hu Fleischhauer, Hemant Surale, Florian Alt, Ken Pfeuffer
+  affiliation: LMU Munich; University of Waterloo; Bundeswehr University Munich; Aarhus University
+  venue_full: "ETRA '23: 2023 Symposium on Eye Tracking Research and Applications, Tübingen, Germany"
+  links:
+    - { label: PDF, url: /assets/pdf/GazeModeSwitching.pdf, local: true }
+    - { label: ACM DL, url: "https://doi.org/10.1145/3588015.3588409" }
+    - { label: All publications, url: "/publications/#hu2023gaze", local: true }
+tldr: On a tablet, a glance at a menu item can replace the hand's trip to the menu. It took a little longer than reaching (1,236 ms with dwell vs 1,003 ms by hand), but most people preferred it, and a variant that starts the stroke with the confirming touch cut a switch to 519 ms.
+glance:
+  - { value: "18", label: "participants, with pen and with touch" }
+  - { value: "1,003 ms", label: "hand baseline, fastest in the main study" }
+  - { value: "16 of 18", label: "ranked a gaze technique first" }
+  - { value: "519 ms", label: "GazeTap* in a follow-up, 46.6% faster than the hand" }
+abstract: >-
+  In design work, a common task is the interaction with menus to change the drawing mode. Done frequently, this can become a tedious and fatiguing task, especially for tablets where users physically employ a stylus or finger touch. As our eyes are naturally involved in visual search and acquisition of desired menu items, we propose gaze to shortcut the physical movement. We investigate gaze-based mode-switching for menus in tablets by a novel mode-switching methodology, assessing a gaze-only (dwell-time) and multimodal (gaze and tap) technique, compared to hand-based interaction. The results suggest that users can efficiently alternate between manual and eye input when interacting with the menu; both gaze-based techniques have lower physical demand and individual speed-error trade-offs. This led to a novel technique that substantially reduces time by unifying mode-selection and mode-application. Our work points to new roles for our eyes to efficiently short-cut menu actions during the workflow.
+jump:
+  - { id: try-the-task, label: The task }
+  - { id: how-we-measured-a-switch, label: Measuring a switch }
+  - { id: what-we-found, label: Findings }
+  - { id: what-this-means, label: What this means }
+  - { id: limitations, label: Limitations }
+  - { id: study-blueprints, label: Study blueprints }
+  - { id: cite-this-paper, label: Cite }
+charts:
+  sel:
+    title: Menu selection time, main study
+    unit: ms
+    max: 1400
+    note: Means of pen and touch, 18 participants. The hand baseline was significantly faster than Dwell (p < .001) and GazeTap (p < .006).
+    bars:
+      - { label: Hand (baseline), value: 1003, display: "1,003", tone: best }
+      - { label: Dwell, value: 1236, display: "1,236" }
+      - { label: GazeTap, value: 1246, display: "1,246", tone: worst }
+  err:
+    title: Combined error rate, main study
+    unit: "%"
+    max: 3.5
+    note: Dwell had significantly fewer errors than GazeTap (p < .003). Values as printed in the paper's Figure 7.
+    bars:
+      - { label: "Dwell, pen", value: 1.23, tone: best }
+      - { label: "Dwell, touch", value: 1.18, tone: best }
+      - { label: "GazeTap, pen", value: 2.61, tone: worst }
+      - { label: "GazeTap, touch", value: 2.86, tone: worst }
+      - { label: "Hand, pen", value: 1.61 }
+      - { label: "Hand, touch", value: 2.08 }
+  fu:
+    title: Menu selection time, follow-up (N = 6)
+    unit: ms
+    max: 1400
+    note: GazeTap* was 46.6% faster than the hand baseline and 59.8% faster than Dwell (both p < .001). Values as printed in the paper's Figure 9a.
+    bars:
+      - { label: "GazeTap*, pen", value: 525, tone: best }
+      - { label: "GazeTap*, touch", value: 513, tone: best }
+      - { label: "Hand, pen", value: 999 }
+      - { label: "Hand, touch", value: 947 }
+      - { label: "Dwell, pen", value: 1319, display: "1,319" }
+      - { label: "Dwell, touch", value: 1267, display: "1,267" }
+cite:
+  text: >-
+    Yanfei Hu Fleischhauer, Hemant Surale, Florian Alt, and Ken Pfeuffer. 2023. Gaze-based Mode-Switching to Enhance Interaction with Menus on Tablets. In <em>2023 Symposium on Eye Tracking Research and Applications (ETRA ’23)</em>, Tübingen, Germany. ACM, 8 pages. <a href="https://doi.org/10.1145/3588015.3588409">https://doi.org/10.1145/3588015.3588409</a>
+  bibtex: |
+    @inproceedings{hu2023gaze,
+      title     = {Gaze-based Mode-Switching to Enhance Interaction with Menus on Tablets},
+      author    = {Hu Fleischhauer, Yanfei and Surale, Hemant Bhaskar and Alt, Florian and Pfeuffer, Ken},
+      booktitle = {2023 Symposium on Eye Tracking Research and Applications},
+      series    = {ETRA '23},
+      location  = {Tübingen, Germany},
+      numpages  = {8},
+      pages     = {1--8},
+      year      = {2023},
+      publisher = {ACM},
+      doi       = {10.1145/3588015.3588409}
+    }
 _styles: |
   .qp-fig { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin: 1.5rem 0 0; }
   .qp-fig svg { flex: 1 1 380px; min-width: 0; max-width: 520px; height: auto; }
@@ -34,43 +111,33 @@ _styles: |
   .qp-fig .qp-seg-mode { fill: none; stroke: var(--global-theme-color); stroke-width: 1.8; }
   .qp-fig .qp-guide { stroke: var(--global-text-color-light); stroke-width: 1; stroke-dasharray: 3 4; opacity: 0.8; }
   .qp-fig .qp-bracket { stroke: var(--global-text-color); stroke-width: 1.5; }
-  .qp-header { text-align: center; margin-bottom: 1.5rem; }
-  pre.highlight { white-space: pre-wrap; word-break: break-word; }
-  .qp-links { margin-top: 0.75rem; }
-  .qp-links a.btn { color: var(--global-text-color); border: 1px solid var(--global-text-color); padding: 0.25rem 1rem; margin: 0.2rem; }
-  .qp-links a.btn:hover { color: var(--global-theme-color); border-color: var(--global-theme-color); }
 ---
 
-<div class="qp-header">
-Yanfei Hu Fleischhauer<sup>1</sup>, Hemant Surale<sup>2</sup>, Florian Alt<sup>3</sup>, Ken Pfeuffer<sup>3,4</sup><br>
-<sup>1</sup>LMU Munich &nbsp;&middot;&nbsp; <sup>2</sup>University of Waterloo &nbsp;&middot;&nbsp; <sup>3</sup>Bundeswehr University Munich &nbsp;&middot;&nbsp; <sup>4</sup>Aarhus University<br>
-<em>Short paper · ETRA '23: 2023 Symposium on Eye Tracking Research and Applications, Tübingen, Germany</em>
-<div class="qp-links">
-<a href="{{ '/assets/pdf/GazeModeSwitching.pdf' | relative_url }}" class="btn btn-sm z-depth-0" role="button">PDF</a>
-<a href="https://doi.org/10.1145/3588015.3588409" class="btn btn-sm z-depth-0" role="button">ACM DL</a>
-<a href="{{ '/publications/' | relative_url }}#hu2023gaze" class="btn btn-sm z-depth-0" role="button">Publication</a>
-<a href="#bibtex" class="btn btn-sm z-depth-0" role="button">BibTeX</a>
+{% include pp/hero.html %}
+{% include pp/jump.html %}
+
+## Try the task
+
+<p class="pp-lede">Changing modes on a tablet usually means moving the pen or finger up to a menu and back. We let the eyes make that trip instead: look at the menu item, then confirm by dwelling on it or with a tap wherever the hand already is.</p>
+
+{% include demos/switch-modes-with-a-glance.html %}
+
+18 participants (9 female, 9 male, all right-handed) used a Microsoft Surface Pro 4 tilted at 60°, with a Tobii 4c eye tracker below the screen, and did every technique with the pen and with finger touch. A follow-up with 6 participants tested GazeTap*. The work was led by Yanfei Hu Fleischhauer.
+
+<details class="pp-more"><summary>Task, apparatus and participants</summary><div class="pp-more-body">
+<p><b>Task.</b> Participants crossed rectangles with strokes, a task adapted from Dillon et al. and from our <a href="{{ '/blog/2017/two-fingers-beat-a-long-press/' | relative_url }}">touch mode-switching study</a>. Baseline blocks had five crossings and no menu selection. Compound blocks had the same five crossings, but before crossings 2 and 4 the participant selected the color mode that matched the outlined target. Menu items appeared at three positions along the top of the screen, and the crossing direction changed between blocks: 720 crossings per participant. Techniques and devices (3 × 2) were ordered by Latin square.</p>
+<p><b>Apparatus.</b> Java and Processing on a Surface Pro 4 (12.3", 2736×1824 px) with a Surface Pen and a Tobii 4c eye tracker, with participants seated about 60 cm from the screen. Gaze techniques used an invisible 4×4 cm selection area around each menu item, and a post-hoc check put gaze accuracy at about 1 cm (about 0.954° of visual angle). The crossing targets sat on the right side of the screen so that the hands would not block the eye tracker.</p>
+<p><b>Participants.</b> Aged 20 to 56 (M = 27.97). On a 1 to 5 scale they rated themselves moderately experienced with tablets (M = 3.77) and less experienced with gaze (M = 2.37) and pen input (M = 1.9). A session took 45 to 50 minutes.</p>
+<div class="pp-figrow">
+<figure><img src="{{ '/assets/img/blog/switch-modes-with-a-glance/fig1-setup.png' | relative_url }}" alt="A participant draws on a Microsoft Surface Pro 4 tablet, tilted at 60 degrees, with a pen. A Tobii 4c eye tracker sits along the bottom edge of the tablet. On screen, a red menu square is at the top left and a row of arrow targets is in the middle." loading="lazy"><figcaption>The setup: a Surface Pro 4 tilted at 60°, with a Tobii 4c eye tracker below the screen.</figcaption></figure>
+<figure><img src="{{ '/assets/img/blog/switch-modes-with-a-glance/fig3-compound-block.png' | relative_url }}" alt="Four line drawings of a hand holding a pen: 1) crossing the first gray arrow target with a black stroke, 2) moving the pen to the green menu square at the top left, 3) crossing the second, red-outlined target with a red stroke, 4) crossing the third gray target with a black stroke." loading="lazy"><figcaption>The start of a compound block with the pen baseline: cross, switch mode at the menu, cross the next two targets.</figcaption></figure>
+<figure><img src="{{ '/assets/img/blog/switch-modes-with-a-glance/fig5-gazetap.png' | relative_url }}" alt="Three-step illustration of GazeTap on a tilted tablet with a row of colored menu circles: 1) the user writes with the pen, 2) the user looks at the green menu item, which gets a gray highlight, 3) the user taps with the pen on the text and the green item is selected." loading="lazy"><figcaption>GazeTap: pen input on the canvas (1), gaze hovers on a menu item (2), and a tap with the pen confirms the switch (3).</figcaption></figure>
 </div>
-</div>
+</div></details>
 
-{% include figure.html path="assets/img/blog/switch-modes-with-a-glance/fig1-setup.png" class="img-fluid rounded z-depth-1" alt="A participant draws on a Microsoft Surface Pro 4 tablet, tilted at 60 degrees, with a pen. A Tobii 4c eye tracker sits along the bottom edge of the tablet. On screen, a red menu square is at the top left and a row of arrow targets is in the middle." %}
-<div class="caption">The setup: a Microsoft Surface Pro 4 tilted at 60°, with a Tobii 4c eye tracker below the screen. The participant crosses arrow targets with the pen and switches modes with the menu at the top. Figure from the paper.</div>
+## How we measured a switch
 
-## Quick facts
-
-Changing modes on a tablet usually means moving the pen or finger up to a menu and back. We let the eyes make that trip instead: look at the menu item, then confirm by dwelling or with a tap wherever the hand already is. Led by Yanfei Hu Fleischhauer (LMU Munich). Overall, our work contributes:
-
-1. **The first investigation of mode-switching between manual and gaze input**, using the subtraction method to isolate the cost of a mode switch inside a drawing workflow.
-2. **Empirical evidence** (N=18) that users switch efficiently between gaze and hand, that gaze saves manual effort, and that users prefer gaze-based methods over the familiar hand baseline.
-3. **A new technique, GazeTap\***, that unifies selecting a mode and applying it, and saved substantial time in a follow-up study (N=6).
-
-## Abstract
-
-In design work, a common task is the interaction with menus to change the drawing mode. Done frequently, this can become a tedious and fatiguing task, especially for tablets where users physically employ a stylus or finger touch. As our eyes are naturally involved in visual search and acquisition of desired menu items, we propose gaze to shortcut the physical movement. We investigate gaze-based mode-switching for menus in tablets by a novel mode-switching methodology, assessing a gaze-only (dwell-time) and multimodal (gaze and tap) technique, compared to hand-based interaction. The results suggest that users can efficiently alternate between manual and eye input when interacting with the menu; both gaze-based techniques have lower physical demand and individual speed-error trade-offs. This led to a novel technique that substantially reduces time by unifying mode-selection and mode-application. Our work points to new roles for our eyes to efficiently short-cut menu actions during the workflow.
-
-## The idea: let the eyes make the trip to the menu
-
-A mode switch has three steps: find the menu item, move the hand to select it, and move the hand back to the workspace. The eyes already do the first step, so we let them do the selection as well, and the hand stays on the canvas. To measure what one switch costs inside a real workflow, rather than in an isolated selection task, we used the subtraction method.
+A mode switch has three steps: find the menu item, move the hand to select it, and move the hand back to the workspace. The eyes already do the first step, so the gaze techniques let them do the selection as well. To measure what one switch costs inside a drawing workflow, rather than in an isolated selection task, we used the subtraction method: the mean cycle time of baseline blocks is subtracted from the mean cycle time of compound blocks.
 
 <div class="qp-fig">
 <svg viewBox="0 0 460 368" role="img" aria-label="Four ways to switch to a new mode on a tablet with a menu at the top and a row of crossing targets. Hand baseline: the pen travels up to the menu item and back. Dwell: the eyes rest on the menu item for 0.5 seconds while the pen stays put. GazeTap: the eyes look at the item and the pen taps in place. GazeTap star: the eyes look at the item, the pen touches down and keeps drawing through the next target in the new mode.">
@@ -161,53 +228,62 @@ A mode switch has three steps: find the menu item, move the hand to select it, a
 </div>
 <div class="caption">Four ways to switch to the next mode before crossing the outlined target. With the hand baseline, the pen travels to the menu and back. With Dwell, resting the eyes on the item for 0.5 s selects it. With GazeTap, the user looks at the item and taps wherever the pen already is. GazeTap* (follow-up study) turns that touch into the start of the next stroke. The second panel shows how the subtraction method isolates the time of one mode switch.</div>
 
-## Experiment
+## What we found
 
-**Techniques.** *Dwell*: looking at a menu item for 500 ms selects it, with visual feedback when the item is viewed and when the selection is confirmed. *GazeTap*: look at the item (its border highlights), then tap with the pen or finger at the current position to confirm. *Baseline*: move the pen or finger to the menu item, the default in today's apps. Each technique was done with the pen and with finger touch, giving 3 × 2 conditions in Latin square order.
+<div class="pp-findings">
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">1</span><h3 id="finding-effort">Gaze spares the hand, at some cost to the eyes</h3></div>
+<p>After about 30 seconds of training per technique, every participant used gaze for quick menu switches during hand-controlled drawing, in every trial. Hand fatigue was rated significantly lower for Dwell and GazeTap than for the hand baseline; eye fatigue was rated higher for Dwell. Ratings from 1 to 5:</p>
+<div class="pp-pair">
+<div class="pp-stat is-good"><span class="pp-v">4.2 vs 3.1</span><span class="pp-l">hand comfort, Dwell vs hand, with pen</span></div>
+<div class="pp-stat is-good"><span class="pp-v">3.2 vs 2.3</span><span class="pp-l">hand comfort, Dwell vs hand, with touch</span></div>
+<div class="pp-stat is-bad"><span class="pp-v">3.0 vs 3.9</span><span class="pp-l">eye comfort, Dwell vs hand, with pen</span></div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">2</span><h3 id="finding-time">Skipping the hand trip cost about a quarter of a second</h3></div>
+<p>Looking took longer than reaching: 233 ms more with Dwell and 243 ms more with GazeTap than with the hand baseline.</p>
+{% include pp/bars.html chart=page.charts.sel %}
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">3</span><h3 id="finding-errors">Dwell was the more accurate gaze technique</h3></div>
+<p>Dwell caused significantly fewer errors than GazeTap, and Dwell and the hand baseline were rated easier to use and faster than GazeTap. GazeTap also had more out-of-target errors than both.</p>
+{% include pp/bars.html chart=page.charts.err %}
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">4</span><h3 id="finding-preference">Most people still preferred gaze</h3></div>
+<p>16 of 18 participants ranked a gaze technique first. P16: "Gaze dwell is very intuitive, as you automatically look at the colour square". Those who preferred the hand found the coordination hard: "I thought it is difficult to switch between two modalities" (P9).</p>
+<div class="pp-pair">
+<div class="pp-stat is-good"><span class="pp-v">9</span><span class="pp-l">ranked Dwell first (5 pen, 4 touch)</span></div>
+<div class="pp-stat is-good"><span class="pp-v">7</span><span class="pp-l">ranked GazeTap first (5 pen, 2 touch)</span></div>
+<div class="pp-stat"><span class="pp-v">2</span><span class="pp-l">ranked the hand first (both pen)</span></div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">5</span><h3 id="finding-gazetap-star">Keep drawing after the touch, and switching gets much faster</h3></div>
+<p>GazeTap* joins selecting a mode and applying it: look at the item, touch down to switch, and keep dragging to draw the line. In a 6-person follow-up it took about 519 ms per switch. Errors went up (6.94% with pen and 10.28% with touch, versus about 4% for the others), although post-hoc tests found no significant differences. Gaze data suggests why: the eyes were still on the menu when the stroke began, so people started drawing eyes-free.</p>
+{% include pp/bars.html chart=page.charts.fu %}
+</div>
+</div>
 
-{% include figure.html path="assets/img/blog/switch-modes-with-a-glance/fig5-gazetap.png" class="img-fluid rounded z-depth-1" alt="Three-step illustration of GazeTap on a tilted tablet with a row of colored menu circles: 1) the user writes with the pen, 2) the user looks at the green menu item, which gets a gray highlight, 3) the user taps with the pen on the text and the green item is selected." %}
-<div class="caption">GazeTap: pen input on the canvas (1), gaze hovers on a menu item (2), and a tap with the pen confirms the switch (3). Figure from the paper.</div>
+<details class="pp-more"><summary>See the paper's charts, by device and menu position</summary><div class="pp-more-body">
+<div class="pp-figrow">
+<figure><img src="{{ '/assets/img/blog/switch-modes-with-a-glance/fig6-selection-time.png' | relative_url }}" alt="Bar chart of mean menu selection time in milliseconds for Dwell, GazeTap, and Baseline with pen and touch, for all positions and for menu positions 1, 2, and 3. Across all positions: Dwell 1239 and 1233, GazeTap 1211 and 1281, Baseline 1013 and 993." loading="lazy"><figcaption>Main study: menu selection time by technique, device and menu position, with 95% confidence intervals.</figcaption></figure>
+<figure><img src="{{ '/assets/img/blog/switch-modes-with-a-glance/fig9-followup.png' | relative_url }}" alt="Three bar charts for the follow-up study. (a) Mean menu selection time: Dwell pen 1319, Dwell touch 1267, GazeTap* pen 525, GazeTap* touch 513, Pen 999, Touch 947 ms. (b) Combined error rate: 4.47, 4.17, 6.94, 10.28, 4.32, and 4.14 percent. (c) Stacked error proportions by crossing, mode, and out-of-target errors." loading="lazy"><figcaption>Follow-up (N = 6) with GazeTap*: selection time (a), combined error rate (b) and error types (c).</figcaption></figure>
+</div>
+</div></details>
 
-**Task.** Participants crossed rectangles with strokes, a task adapted from Dillon et al. and Surale et al. Baseline blocks had five crossings and no menu selection. Compound blocks had the same five crossings, but before crossings 2 and 4 the participant had to select the color mode that matched the outlined target. Menu items appeared at three positions along the top of the screen, and the crossing direction changed between blocks, for 720 crossings per participant.
+## What this means
 
-{% include figure.html path="assets/img/blog/switch-modes-with-a-glance/fig3-compound-block.png" class="img-fluid rounded z-depth-1" alt="Four line drawings of a hand holding a pen: 1) crossing the first gray arrow target with a black stroke, 2) moving the pen to the green menu square at the top left, 3) crossing the second, red-outlined target with a red stroke, 4) crossing the third gray target with a black stroke." %}
-<div class="caption">The start of a compound block with the pen baseline: cross the first target, switch mode at the menu, then cross the second and third targets. Crossings 4 and 5 repeat the pattern. Figure from the paper.</div>
-
-**Apparatus.** Software written in Java with Processing on a Microsoft Surface Pro 4 (12.3", 2736×1824 px) with a Surface Pen and a Tobii 4c eye tracker, with participants seated about 60 cm from the screen. Gaze techniques used an invisible 4×4 cm selection area around each menu item, and a post-hoc check put gaze accuracy at about 1 cm (about 0.954° of visual angle). The crossing targets sat on the right side of the screen so that the hands would not block the eye tracker.
-
-**Participants.** 18 paid participants (9 female, 9 male, all right-handed), aged 20 to 56 (M = 27.97). On a 1 to 5 scale they rated themselves as moderately experienced with tablets (M = 3.77) and less experienced with gaze (M = 2.37) and pen input (M = 1.9). A session took 45 to 50 minutes.
-
-**Measures.** Menu selection time from the subtraction method (mean cycle time in compound blocks minus mean cycle time in baseline blocks); crossing, out-of-target, and mode errors; six usability ratings; and a final ranking of the techniques.
-
-## What do we learn?
-
-### 1. People mix eyes and hands without trouble
-
-All participants used gaze for quick menu switches during hand-controlled drawing, in every trial, after about 30 seconds of training per technique. Both gaze techniques removed the hand's trip to the menu, and hand fatigue was rated significantly lower for Dwell and GazeTap than for the manual baseline. The trade-off was eye fatigue, which was rated higher for Dwell than for the baseline.
-
-### 2. Skipping the hand trip cost about a quarter of a second
-
-Mean menu selection time was 1003 ms for the manual baseline, 1236 ms for Dwell, and 1246 ms for GazeTap. The baseline was significantly faster than both gaze techniques (F(1.715, 29.161) = 12.032, p < .001). Between the two gaze techniques, Dwell caused significantly fewer errors than GazeTap and was rated easier to use and faster.
-
-{% include figure.html path="assets/img/blog/switch-modes-with-a-glance/fig6-selection-time.png" class="img-fluid rounded z-depth-1" alt="Bar chart of mean menu selection time in milliseconds for Dwell, GazeTap, and Baseline with pen and touch, for all positions and for menu positions 1, 2, and 3. Across all positions: Dwell 1239 and 1233, GazeTap 1211 and 1281, Baseline 1013 and 993." %}
-<div class="caption">Menu selection time by technique, device (pen or touch), and menu position, with 95% confidence intervals. Figure from the paper.</div>
-
-### 3. Most people still preferred gaze
-
-16 of 18 participants ranked a gaze technique first: Dwell 9 times (5 with pen, 4 with touch) and GazeTap 7 times (5 with pen, 2 with touch), against 2 for the hand baseline. P16: "Gaze dwell is very intuitive, as you automatically look at the colour square". Those who preferred the hand found the coordination hard: "I thought it is difficult to switch between two modalities" (P9).
-
-### 4. Keep drawing after the tap, and switching gets much faster
-
-GazeTap\* extends GazeTap: the user looks at the menu item and touches down to switch the mode, then keeps dragging to draw the line without lifting the pen or finger. This joins selecting a mode and applying it into one continuous action. In a follow-up with 6 participants, menu selection time with GazeTap\* averaged about 519 ms (525 ms pen, 513 ms touch), 46.6% faster than the manual baseline and 59.8% faster than Dwell (both p < .001).
-
-{% include figure.html path="assets/img/blog/switch-modes-with-a-glance/fig9-followup.png" class="img-fluid rounded z-depth-1" alt="Three bar charts for the follow-up study. (a) Mean menu selection time: Dwell pen 1319, Dwell touch 1267, GazeTap* pen 525, GazeTap* touch 513, Pen 999, Touch 947 ms. (b) Combined error rate: 4.47, 4.17, 6.94, 10.28, 4.32, and 4.14 percent. (c) Stacked error proportions by crossing, mode, and out-of-target errors." %}
-<div class="caption">Follow-up study (N=6) with GazeTap*: menu selection time (a), combined error rate (b), and error types (c). Figure from the paper.</div>
-
-Errors went up (6.94% with pen and 10.28% with touch, versus about 4% for the others), although post-hoc tests found no significant differences. Gaze data suggests why: with GazeTap\*, the eyes were still far from the target, on the menu, when the stroke began, so users started drawing eyes-free. The technique may therefore suit rapid, short ink strokes, or tasks where the stroke does not need to start at a precise spot.
+<div class="pp-use">
+<div class="pp-use-card is-yes"><p class="pp-use-k">Use gaze when</p><ul><li><b>Hand effort matters</b>: both gaze techniques lowered hand fatigue, and 16 of 18 people preferred one.</li><li><b>Dwell</b> is the safer gaze option: fewer errors than GazeTap, and rated easier to use.</li></ul></div>
+<div class="pp-use-card is-next"><p class="pp-use-k">Try next</p><ul><li><b>Merge selection and stroke</b>, as GazeTap* does: one touch picks the mode and starts drawing.</li><li><b>Rapid, short ink strokes</b>, or strokes that need not start at a precise spot, suit it best.</li></ul></div>
+<div class="pp-use-card is-no"><p class="pp-use-k">Watch out for</p><ul><li><b>Eye fatigue</b>, rated higher with Dwell than with the hand.</li><li><b>Eyes-free stroke starts</b> with GazeTap*, which raised errors.</li><li><b>Small menu items</b>: gaze needs large targets; we used a 4×4 cm selection area.</li></ul></div>
+</div>
 
 ## Limitations
 
-We ran both studies in a lab. On the move, hands may be less steady, which could make gaze shortcuts more useful, but eye tracking may be less precise. Participants were students and employees of the local university; other groups, such as older users, may benefit more from reduced physical effort. The follow-up study was small (N=6) and has limited statistical power. Finally, our menu targets were large by the standards of regular menus, though typical for gaze interfaces; nested menus could address this.
+<div class="pp-note"><p>We ran both studies in a lab. On the move, hands may be less steady, which could make gaze shortcuts more useful, but eye tracking may be less precise. Participants were students and employees of the local university; other groups, such as older users, may benefit more from reduced physical effort. The follow-up study was small (N = 6) and has limited statistical power. Our menu targets were large by the standards of regular menus, though typical for gaze interfaces; nested menus could address this.</p></div>
 
 ## Study blueprints
 
@@ -215,32 +291,10 @@ How we designed, ran and analysed each of the 2 studies, in enough detail to fol
 
 {% include blueprints/switch-modes-with-a-glance.html %}
 
-## Publication
+## Cite this paper
 
-Yanfei Hu Fleischhauer, Hemant Surale, Florian Alt, and Ken Pfeuffer. 2023. Gaze-based Mode-Switching to Enhance Interaction with Menus on Tablets. In *2023 Symposium on Eye Tracking Research and Applications (ETRA ’23)*, Tübingen, Germany. ACM, 8 pages. [https://doi.org/10.1145/3588015.3588409](https://doi.org/10.1145/3588015.3588409)
+{% include pp/cite.html %}
 
-### BibTeX
+<p class="pp-contact">Questions? Email Yanfei Hu Fleischhauer at yanfei.hu [at] campus.lmu.de or Hemant Bhaskar Surale at hemant.surale [at] gmail.com. The crossing task and the subtraction method come from our earlier touch study: <a href="{{ '/blog/2017/two-fingers-beat-a-long-press/' | relative_url }}">two fingers beat a long press</a>.</p>
 
-```bibtex
-@inproceedings{hu2023gaze,
-  title     = {Gaze-based Mode-Switching to Enhance Interaction with Menus on Tablets},
-  author    = {Hu Fleischhauer, Yanfei and Surale, Hemant Bhaskar and Alt, Florian and Pfeuffer, Ken},
-  booktitle = {2023 Symposium on Eye Tracking Research and Applications},
-  series    = {ETRA '23},
-  location  = {Tübingen, Germany},
-  numpages  = {8},
-  pages     = {1--8},
-  year      = {2023},
-  publisher = {ACM},
-  doi       = {10.1145/3588015.3588409}
-}
-```
-
-## Contact
-
-Questions? Feel free to contact:
-
-- **Yanfei Hu Fleischhauer**, LMU Munich: yanfei.hu [at] campus.lmu.de
-- **Hemant Bhaskar Surale**, University of Waterloo: hemant.surale [at] gmail.com
-
-<p class="caption">Figures are from the paper (© 2023 ACM) and are reproduced here by the authors.</p>
+<p class="caption">Figures from the paper © 2023 ACM, reproduced by the authors.</p>

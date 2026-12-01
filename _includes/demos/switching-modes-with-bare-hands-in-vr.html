@@ -1,0 +1,252 @@
+<div class="pp-demo" id="vrm">
+<style>
+#vrm .vrm-exp { background: var(--pp-faint); }
+#vrm .pp-demo-stage { max-height: 330px; }
+#vrm .vrm-exp button { border-radius: 4px; }
+#vrm .v-body { fill: var(--global-bg-color); stroke: var(--pp-muted); stroke-width: 1.5; }
+#vrm .v-hmd { fill: var(--pp-muted); }
+#vrm .v-hmd.is-on { fill: var(--pp-mode); }
+#vrm .v-arm { stroke: color-mix(in srgb, var(--global-text-color) 20%, transparent); stroke-width: 8; stroke-linecap: round; }
+#vrm .v-fov { fill: none; stroke: var(--pp-muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+#vrm .v-sph { fill: var(--global-theme-color); }
+#vrm .v-sph.is-mode, #vrm .v-dot.is-mode, #vrm .v-btn.is-mode { fill: var(--pp-mode); }
+#vrm .v-ln { stroke: var(--global-theme-color); stroke-width: 5; stroke-linecap: round; }
+#vrm .v-ln.is-mode { stroke: var(--pp-mode); }
+#vrm .v-hand { color: color-mix(in srgb, var(--global-text-color) 70%, transparent); }
+#vrm .v-palm { fill: currentColor; }
+#vrm .v-f { fill: none; stroke: currentColor; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; }
+#vrm .v-dot { fill: var(--global-theme-color); stroke: var(--global-bg-color); stroke-width: 1.5; }
+#vrm .v-touch { fill: var(--pp-good); stroke: var(--global-bg-color); stroke-width: 1.5; }
+#vrm .v-ctl { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2; }
+#vrm .v-btn { fill: var(--pp-muted); }
+#vrm .v-btn.is-trig { fill: var(--global-theme-color); }
+#vrm .v-tag { fill: var(--pp-mode); font-weight: 600; font-size: 15px; }
+#vrm .v-small { fill: var(--pp-muted); font-size: 12px; }
+</style>
+<div class="pp-demo-tabs vrm-exp" role="group" aria-label="Choose an experiment">
+<button type="button" data-e="1" aria-pressed="true">Experiment 1</button>
+<button type="button" data-e="2" aria-pressed="false">Experiment 2: subtle pinches</button>
+</div>
+<div class="pp-demo-tabs" id="vrm-t1" role="group" aria-label="Choose a technique from Experiment 1">
+<button type="button" data-t="ndDev" aria-pressed="true">ND controller</button>
+<button type="button" data-t="ndPalm" aria-pressed="false">ND palm</button>
+<button type="button" data-t="ndFist" aria-pressed="false">ND fist</button>
+<button type="button" data-t="ndHead" aria-pressed="false">ND touch head</button>
+<button type="button" data-t="dPalm" aria-pressed="false">D palm</button>
+<button type="button" data-t="ndFov" aria-pressed="false">ND hand into view</button>
+<button type="button" data-t="dFist" aria-pressed="false">D fist</button>
+<button type="button" data-t="dPoint" aria-pressed="false">D point</button>
+</div>
+<div class="pp-demo-tabs" id="vrm-t2" role="group" aria-label="Choose a technique from Experiment 2" style="display:none">
+<button type="button" data-t="ndDevS" aria-pressed="false">ND controller*</button>
+<button type="button" data-t="dMid" aria-pressed="false">D middle finger pinch</button>
+<button type="button" data-t="ndPalmS" aria-pressed="false">ND palm*</button>
+<button type="button" data-t="dOri" aria-pressed="false">D oriented pinch</button>
+</div>
+<svg class="pp-demo-stage" viewBox="0 0 480 250" role="img" aria-label="Animated compound task seen from behind a standing VR user: the dominant hand draws lines between five pairs of spheres, blue pairs with a plain pinch and red pairs while holding the selected mode-switching posture.">
+<rect class="v-fov" id="vrm-fov" x="34" y="4" width="444" height="186" rx="12"/>
+<text class="v-small" id="vrm-fovt" x="468" y="183" text-anchor="end">field of view</text>
+<path class="v-body" d="M102,90 C108,78 152,78 158,90 L160,124 L154,190 L106,190 L100,124 Z"/>
+<circle class="v-body" cx="130" cy="42" r="18"/>
+<rect class="v-hmd" x="113" y="38" width="34" height="7" rx="3"/>
+<rect class="v-hmd" id="vrm-hmd" x="108" y="32" width="7" height="19" rx="3"/>
+<g id="vrm-sph"></g>
+<g id="vrm-lns"></g>
+<line class="v-arm" id="vrm-al" x1="103" y1="90"/>
+<line class="v-arm" id="vrm-ar" x1="157" y1="90"/>
+<g id="vrm-hl"></g>
+<g id="vrm-hd"></g>
+<text class="v-tag" id="vrm-tag" x="408"></text>
+<text class="v-small" x="100" y="242">non-dominant hand</text>
+</svg>
+<div class="pp-demo-readout">
+<div><span class="pp-k">How it works</span><p class="pp-how" id="vrm-how"></p></div>
+<div class="pp-cost"><span class="pp-k">Mode-switch time</span><b id="vrm-cost"></b><button type="button" class="pp-demo-play" id="vrm-play">Pause</button></div>
+</div>
+</div>
+<p class="pp-demo-note">One compound trial (left-to-right direction), played in real time. The pause before each red pair is the technique's measured mean mode-switch time; hand shapes and the rest of the motion are illustrative. ND = non-dominant hand, D = dominant hand; * = drawn with a controller trigger instead of a pinch.</p>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("vrm");
+  if (!root) return;
+  function el(tag, a, parent) {
+    var e = document.createElementNS(NS, tag), k;
+    for (k in a) e.setAttribute(k, a[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  var OI = [-12, -12, -14, -28, -17, -40], OM = [-4, -13, -4, -30, -5, -43], OR = [4, -13, 5, -28, 6, -40], OP = [12, -11, 14, -22, 16, -32];
+  var EI = [-12, -12, -15, -29, -18, -45], EM = [-4, -13, -4, -31, -4, -48], ER = [4, -13, 5, -29, 7, -44], EP = [12, -11, 16, -23, 20, -35];
+  var CI = [-12, -12, -12, -21, -11, -15], CM = [-4, -13, -4, -22, -3, -16], CR = [4, -13, 4, -21, 5, -15], CP = [12, -11, 12, -18, 12, -13];
+  var XI = [-12, -12, -13, -30, -14, -47], tSide = [-16, 6, -24, -8, -15, -19];
+  var P = {
+    open: OI.concat(OM, OR, OP, [-16, 6, -28, -6, -33, -19]),
+    pinch: [-12, -12, -18, -28, -26, -31].concat(OM, OR, OP, [-16, 6, -29, -10, -27, -29]),
+    fist: CI.concat(CM, CR, CP, [-16, 6, -23, -4, -13, -9]),
+    fistp: CI.concat(CM, CR, CP, tSide),
+    palm: EI.concat(EM, ER, EP, [-16, 6, -29, -3, -39, -11]),
+    palmp: EI.concat(EM, ER, EP, tSide),
+    point: XI.concat(CM, CR, CP, [-16, 6, -25, -4, -27, -14]),
+    pointp: XI.concat(CM, CR, CP, tSide),
+    mid0: XI.concat([-4, -13, -8, -30, -15, -41], OR, OP, [-16, 6, -29, -7, -31, -24]),
+    mid: XI.concat([-4, -13, -11, -29, -22, -33], OR, OP, [-16, 6, -28, -10, -23, -32]),
+    grip: CI.concat(CM, CR, CP, [-16, 6, -22, -8, -13, -14]),
+    gripp: CI.concat(CM, CR, CP, [-16, 6, -16, -17, -4, -32])
+  };
+  var CT = { pinch: [-26.5, -30], fistp: [-15, -19], palmp: [-15, -19], pointp: [-15, -19], mid: [-22.5, -32.5] };
+  var T = {
+    ndDev: { e: 1, h: "L", cost: 331, mL: "gripp", cL: 1, how: "Hold the button of a controller in the non-dominant hand while the dominant hand pinches to draw. Not bare hand: this was the comparison." },
+    ndPalm: { e: 1, h: "L", cost: 459, mL: "palm", how: "Extend all fingers of the non-dominant hand, pointing up, then pinch to draw. The mode ends when the palm turns or a finger bends." },
+    ndFist: { e: 1, h: "L", cost: 513, mL: "fist", how: "Clench the non-dominant hand into a fist. The mode ends as soon as a finger begins to open." },
+    ndHead: { e: 1, h: "L", cost: 528, mL: "open", pos: [94, 48], head: 1, how: "Touch the side of the head (the headset) with the non-dominant hand. A force sensor on the headset detected the touch." },
+    dPalm: { e: 1, h: "D", cost: 729, mD: "palm", dD: "palmp", how: "Extend all fingers of the dominant hand, palm facing away, and press the thumb against the side of the index finger to draw." },
+    ndFov: { e: 1, h: "L", cost: 793, mL: "open", pos: [78, 124], fov: 1, how: "Move the non-dominant hand into the field of view; the mode ends when it leaves." },
+    dFist: { e: 1, h: "D", cost: 846, mD: "fist", dD: "fistp", how: "Clench the dominant hand into a fist and press the thumb against the side of the index finger to draw." },
+    dPoint: { e: 1, h: "D", cost: 955, mD: "point", dD: "pointp", how: "Extend the dominant index finger with the other fingers closed, and press the thumb against its side to draw." },
+    ndDevS: { e: 2, h: "L", cost: 226, mL: "gripp", cL: 1, cD: 1, how: "Both hands hold controllers: the non-dominant button holds the mode and the dominant trigger draws." },
+    dMid: { e: 2, h: "D", cost: 233, mD: "mid0", dD: "mid", how: "Pinch the thumb with the middle finger instead of the index finger. One action switches the mode and starts the line." },
+    ndPalmS: { e: 2, h: "L", cost: 467, mL: "palm", cD: 1, how: "The non-dominant palm holds the mode, and a controller trigger in the dominant hand draws." },
+    dOri: { e: 2, h: "D", cost: 669, mD: "open", dD: "pinch", rot: 50, how: "Rotate the dominant wrist clockwise by more than 45 degrees, then pinch with thumb and index to draw." }
+  };
+  var ROW = [38, 66, 94, 122, 150], XS = 290, XE = 380, RL = [62, 226];
+  var sphG = document.getElementById("vrm-sph"), lnG = document.getElementById("vrm-lns"), sph = [], lns = [];
+  ROW.forEach(function (y, i) {
+    var cls = "v-sph" + (i % 2 ? " is-mode" : "");
+    sph.push([el("circle", { "class": cls, cx: XS, cy: y, r: 21 }, sphG), el("circle", { "class": cls, cx: XE, cy: y, r: 21 }, sphG)]);
+    lns.push(el("line", { "class": "v-ln" + (i % 2 ? " is-mode" : ""), x1: XS, y1: y, y2: y }, lnG));
+  });
+  function makeHand(g, dom) {
+    var h = { g: g, fs: [] };
+    h.c = el("g", {}, g);
+    el("rect", { "class": "v-ctl", x: -8, y: -46, width: 16, height: 70, rx: 7 }, h.c);
+    h.btn = el("circle", { "class": "v-btn", cx: 0, cy: -35, r: 5 }, h.c);
+    el("rect", { "class": "v-palm", x: -17, y: -13, width: 34, height: 30, rx: 9 }, g);
+    for (var f = 0; f < 5; f++) h.fs.push(el("polyline", { "class": "v-f" }, g));
+    h.touch = el("circle", { "class": "v-touch", r: 4 }, g);
+    if (dom) h.dot = el("circle", { "class": "v-dot", cx: 0, cy: 2, r: 4.5 }, g);
+    g.setAttribute("class", "v-hand");
+    return h;
+  }
+  var HL = makeHand(document.getElementById("vrm-hl"), false), HD = makeHand(document.getElementById("vrm-hd"), true);
+  function pose(h, a) {
+    for (var f = 0; f < 5; f++) {
+      var o = f * 6;
+      h.fs[f].setAttribute("points", a[o] + "," + a[o + 1] + " " + a[o + 2] + "," + a[o + 3] + " " + a[o + 4] + "," + a[o + 5]);
+    }
+  }
+  function mix(a, b, k) { var r = [], i; for (i = 0; i < a.length; i++) r.push(a[i] + (b[i] - a[i]) * k); return r; }
+  function ease(p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+  var tagEl = document.getElementById("vrm-tag"), armL = document.getElementById("vrm-al"), armR = document.getElementById("vrm-ar");
+  var tech = "ndDev", steps = [], total = 0;
+  function build() {
+    var k = T[tech], x = XE, y = ROW[4], i;
+    steps = []; total = 0;
+    function add(s) { s.start = total; total += s.d; steps.push(s); }
+    for (i = 0; i < 5; i++) {
+      add({ k: "move", i: i, fx: x, fy: y, tx: XS, ty: ROW[i], d: i ? 380 : 520 });
+      if (i % 2) add({ k: "eng", i: i, d: k.cost });
+      add({ k: "down", i: i, d: 110 });
+      add({ k: "drag", i: i, d: 560 });
+      add({ k: "up", i: i, d: 110 });
+      x = XE; y = ROW[i];
+    }
+    add({ k: "rest", i: 4, d: 1400 });
+    document.getElementById("vrm-how").textContent = k.how;
+    document.getElementById("vrm-cost").textContent = k.cost + " ms";
+    tagEl.textContent = "+" + k.cost + " ms";
+    var showFov = k.fov ? "" : "none";
+    document.getElementById("vrm-fov").style.display = showFov; document.getElementById("vrm-fovt").style.display = showFov;
+    HL.c.style.display = k.cL ? "" : "none"; HD.c.style.display = k.cD ? "" : "none";
+    HL.g.style.opacity = k.h === "D" ? 0.45 : 1;
+  }
+  function render(t) {
+    var k = T[tech], dx = XE, dy = ROW[4], down = false, eng = -1, ef = 0, rel = 0, cur = 0, fade = 1, len = [0, 0, 0, 0, 0], j, s, p, q;
+    var morph = Math.min(260, k.cost * 0.6);
+    for (j = 0; j < steps.length; j++) {
+      s = steps[j];
+      if (t < s.start) break;
+      p = Math.min(1, (t - s.start) / s.d); cur = s.i;
+      if (s.k === "move") { q = ease(p); dx = s.fx + (s.tx - s.fx) * q; dy = s.fy + (s.ty - s.fy) * q; rel = s.i % 2 === 0 && s.i > 0 ? Math.max(0, 1 - p * 2.5) : 0; }
+      else if (s.k === "eng") { eng = s.i; ef = Math.min(1, (p * k.cost) / morph); }
+      else if (s.k === "down") down = p >= 0.5;
+      else if (s.k === "drag") { down = true; dx = XS + (XE - XS) * p; len[s.i] = p; }
+      else if (s.k === "up") { if (p >= 0.5) { down = false; if (eng === s.i) { eng = -1; rel = 1; } } }
+      else if (s.k === "rest") fade = p < 0.75 ? 1 : (1 - p) * 4;
+      if (p < 1) break;
+    }
+    var on = eng >= 0, m = on ? ease(ef) : rel, act = on || rel > 0;
+    var dn = k.cD ? "grip" : (down ? "pinch" : "open"), dpose = P[dn], rot = 0;
+    if (k.h === "D" && act) {
+      dpose = mix(P.open, P[k.mD], m); rot = k.rot ? k.rot * m : 0;
+      if (down && on) { dn = k.dD; dpose = P[dn]; }
+    }
+    pose(HD, dpose);
+    var ct = down && !k.cD ? CT[dn] : null;
+    HD.touch.style.display = ct ? "" : "none";
+    if (ct) { HD.touch.setAttribute("cx", ct[0]); HD.touch.setAttribute("cy", ct[1]); }
+    HD.btn.setAttribute("class", "v-btn" + (k.cD && down ? " is-trig" : ""));
+    HD.dot.setAttribute("class", "v-dot" + (on ? " is-mode" : ""));
+    HD.g.setAttribute("transform", "translate(" + dx.toFixed(1) + "," + (dy - 1.6).toFixed(1) + ") rotate(" + rot.toFixed(1) + ") scale(0.8)");
+    var lb = k.cL ? "grip" : "open", lx = RL[0], ly = RL[1], lpose = P[lb];
+    if (k.h === "L" && act) {
+      lpose = mix(P[lb], P[k.mL], m);
+      if (k.pos) { lx += (k.pos[0] - lx) * m; ly += (k.pos[1] - ly) * m; }
+    }
+    pose(HL, lpose); HL.touch.style.display = "none";
+    HL.btn.setAttribute("class", "v-btn" + (k.cL && on && m > 0.9 ? " is-mode" : ""));
+    HL.g.setAttribute("transform", "translate(" + lx.toFixed(1) + "," + ly.toFixed(1) + ") scale(-0.8,0.8)");
+    document.getElementById("vrm-hmd").setAttribute("class", "v-hmd" + (k.head && on && m > 0.9 ? " is-on" : ""));
+    armL.setAttribute("x2", lx.toFixed(1)); armL.setAttribute("y2", (ly + 13).toFixed(1));
+    armR.setAttribute("x2", dx.toFixed(1)); armR.setAttribute("y2", (dy + 12).toFixed(1));
+    sph.forEach(function (pr, i) {
+      pr[0].style.fillOpacity = i === cur ? 0.9 : 0.15;
+      pr[1].style.fillOpacity = i === cur ? 0.45 : 0.12;
+      lns[i].setAttribute("x2", (XS + (XE - XS) * len[i]).toFixed(1));
+      lns[i].style.opacity = len[i] > 0 ? fade : 0;
+    });
+    tagEl.style.opacity = on ? 1 : 0;
+    tagEl.setAttribute("y", ROW[cur] + 5);
+  }
+  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("vrm-play");
+  function frame(now) {
+    if (t0 === null) t0 = now - tPaused;
+    render((now - t0) % total);
+    raf = requestAnimationFrame(frame);
+  }
+  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
+  function stop() {
+    if (raf === null) return;
+    cancelAnimationFrame(raf); raf = null;
+    if (t0 !== null) tPaused = (performance.now() - t0) % total;
+  }
+  function still() {
+    var s, j; for (j = 0; j < steps.length; j++) { s = steps[j]; if (s.k === "drag" && s.i === 1) break; }
+    tPaused = s.start + s.d * 0.5; render(tPaused);
+  }
+  function each(sel, fn) { Array.prototype.forEach.call(root.querySelectorAll(sel), fn); }
+  function select(name) {
+    var e = T[name].e;
+    tech = name; build();
+    each("[data-t]", function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === name ? "true" : "false"); });
+    each("[data-e]", function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-e") === String(e) ? "true" : "false"); });
+    document.getElementById("vrm-t1").style.display = e === 1 ? "" : "none";
+    document.getElementById("vrm-t2").style.display = e === 2 ? "" : "none";
+    stop(); tPaused = 0;
+    if (playing) start(); else still();
+  }
+  each("[data-t]", function (b) { b.addEventListener("click", function () { select(b.getAttribute("data-t")); }); });
+  each("[data-e]", function (b) { b.addEventListener("click", function () { select(b.getAttribute("data-e") === "1" ? "ndDev" : "dMid"); }); });
+  playBtn.addEventListener("click", function () {
+    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
+    if (playing) start(); else stop();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
+  }
+  build();
+  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { start(); }
+})();
+</script>

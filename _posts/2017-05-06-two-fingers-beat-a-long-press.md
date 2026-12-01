@@ -7,6 +7,82 @@ tags: touch mode-switching tablets
 categories: papers
 thumbnail: /assets/img/publication_preview/CHI17.jpg
 related_posts: false
+paper_post: true
+paper:
+  kind: Conference paper
+  venue: CHI '17
+  authors: Hemant Bhaskar Surale, Fabrice Matulic, Daniel Vogel
+  affiliation: Cheriton School of Computer Science, University of Waterloo
+  venue_full: ACM CHI Conference on Human Factors in Computing Systems, Denver, CO, USA
+  links:
+    - { label: PDF, url: /assets/pdf/Touchmode.pdf, local: true }
+    - { label: ACM DL, url: "https://doi.org/10.1145/3025453.3025865" }
+    - { label: All publications, url: "/publications/#surale2017experimental", local: true }
+tldr: On a tablet, switching modes with a second finger took 222 ms. A long press took 1,244 ms, more than five times as long.
+glance:
+  - { value: "36", label: "participants, half sitting and half standing" }
+  - { value: "6", label: "touch mode-switching techniques" }
+  - { value: "222 ms", label: "two fingers, the fastest switch" }
+  - { value: "1,244 ms", label: "long press, the slowest" }
+abstract: >-
+  This paper presents the results of a 36 participant empirical comparison of touch mode-switching. Six techniques are evaluated, spanning current and future techniques: long press, non-dominant hand, two-fingers, hard press, knuckle, and thumb-on-finger. Two poses are controlled for: seated with the tablet on a desk and standing with the tablet held on the forearm. Findings indicate pose has no effect on mode switching time and little effect on error rate; using two-fingers is fastest while long press is much slower; non-preferred hand and thumb-on-finger also rate highly in subjective scores. The experiment protocol is based on Li et al.'s pen mode-switching study, enabling a comparison of touch and pen mode switching. Among the common techniques, the non-dominant hand is faster than pressure with touch, whereas no significant difference had been found for pen. Our work addresses the lack of empirical evidence comparing touch mode-switching techniques and provides guidance to practitioners when choosing techniques and to researchers when designing new mode-switching methods.
+jump:
+  - { id: try-the-task, label: The task }
+  - { id: how-we-measured-a-switch, label: Measuring a switch }
+  - { id: what-we-found, label: Findings }
+  - { id: what-to-use, label: What to use }
+  - { id: limitations, label: Limitations }
+  - { id: study-blueprint, label: Study blueprint }
+  - { id: cite-this-paper, label: Cite }
+charts:
+  mst:
+    title: Mode-switch time by technique
+    unit: ms
+    max: 1300
+    note: Means over sitting and standing. Every pair differed significantly (p < .0001) except knuckle and hard press.
+    bars:
+      - { label: Two fingers, value: 222, tone: best }
+      - { label: Non-preferred hand, value: 311 }
+      - { label: Thumb-on-finger, value: 408 }
+      - { label: Knuckle, value: 500 }
+      - { label: Hard press, value: 568 }
+      - { label: Long press, value: 1244, display: "1,244", tone: worst }
+  oot:
+    title: Out-of-target errors
+    unit: "%"
+    max: 7
+    note: Thumb-on-finger was significantly lower than knuckle, the non-preferred hand and two fingers; hard press was lower than two fingers. All six techniques fell between 1.0% and 6.3%.
+    bars:
+      - { label: Thumb-on-finger, value: 1.0, display: "1.0", tone: best }
+      - { label: Hard press, value: 2.5 }
+      - { label: Knuckle, value: 2.6 }
+      - { label: Non-preferred hand, value: 5.0, display: "5.0" }
+      - { label: Two fingers, value: 5.9 }
+  pen:
+    title: Touch (ours) vs pen (Li et al., CHI '05), mode-switch time
+    unit: ms
+    max: 600
+    note: The same task and protocol, so the numbers are directly comparable. Touch took roughly twice as long.
+    bars:
+      - { label: "Non-preferred hand, pen", value: 139, tone: alt }
+      - { label: "Non-preferred hand, touch", value: 311, tone: accent }
+      - { label: "Pressure, pen", value: 284, tone: alt }
+      - { label: "Hard press, touch", value: 568, tone: accent }
+cite:
+  text: >-
+    Hemant Bhaskar Surale, Fabrice Matulic, and Daniel Vogel. 2017. Experimental Analysis of Mode Switching Techniques in Touch-based User Interfaces. In <em>Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems (CHI '17)</em>, Denver, CO, USA. ACM, 3267–3280. <a href="https://doi.org/10.1145/3025453.3025865">https://doi.org/10.1145/3025453.3025865</a>
+  bibtex: |
+    @inproceedings{surale2017experimental,
+      title     = {Experimental Analysis of Mode Switching Techniques in Touch-based User Interfaces},
+      author    = {Surale, Hemant Bhaskar and Matulic, Fabrice and Vogel, Daniel},
+      booktitle = {Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems},
+      series    = {CHI '17},
+      location  = {Denver, Colorado, USA},
+      pages     = {3267--3280},
+      year      = {2017},
+      publisher = {ACM},
+      doi       = {10.1145/3025453.3025865}
+    }
 _styles: |
   .qp-fig { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin: 1.5rem 0 0; }
   .qp-fig svg { flex: 1 1 380px; min-width: 0; max-width: 540px; height: auto; }
@@ -19,7 +95,6 @@ _styles: |
   .qp-fig .qp-sq-mode { fill: #e05a5a; }
   .qp-fig .qp-sq-arrow { stroke: #ffffff; stroke-width: 2; }
   .qp-fig .qp-bracket { stroke: var(--global-text-color-light); stroke-width: 1.2; }
-  .qp-fig .qp-guide { stroke: var(--global-text-color-light); stroke-width: 1; stroke-dasharray: 3 4; opacity: 0.7; }
   .qp-fig .qp-axis { stroke: var(--global-text-color-light); stroke-width: 1; }
   .qp-fig .qp-bar { fill: var(--global-text-color-light); opacity: 0.35; }
   .qp-fig .qp-extra { fill: #e07b39; }
@@ -30,47 +105,30 @@ _styles: |
   .qp-fig .t-before { fill: #8e6fd1; }
   .qp-fig .t-after { fill: #2e9e6a; }
   .qp-fig .qp-touch { stroke: var(--global-text-color); stroke-width: 1.5; }
-  .qp-header { text-align: center; margin-bottom: 1.5rem; }
-  pre.highlight { white-space: pre-wrap; word-break: break-word; }
-  .qp-links { margin-top: 0.75rem; }
-  .qp-links a.btn { color: var(--global-text-color); border: 1px solid var(--global-text-color); padding: 0.25rem 1rem; margin: 0.2rem; }
-  .qp-links a.btn:hover { color: var(--global-theme-color); border-color: var(--global-theme-color); }
 ---
 
-<div class="qp-header">
-Hemant Bhaskar Surale<sup>1</sup>, Fabrice Matulic<sup>1</sup>, Daniel Vogel<sup>1</sup><br>
-<sup>1</sup>Cheriton School of Computer Science, University of Waterloo<br>
-<em>Conference paper · CHI '17: ACM Conference on Human Factors in Computing Systems, Denver, CO, USA</em>
-<div class="qp-links">
-<a href="{{ '/assets/pdf/Touchmode.pdf' | relative_url }}" class="btn btn-sm z-depth-0" role="button">PDF</a>
-<a href="https://doi.org/10.1145/3025453.3025865" class="btn btn-sm z-depth-0" role="button">ACM DL</a>
-<a href="{{ '/publications/' | relative_url }}#surale2017experimental" class="btn btn-sm z-depth-0" role="button">Publication</a>
-<a href="#bibtex" class="btn btn-sm z-depth-0" role="button">BibTeX</a>
+{% include pp/hero.html %}
+{% include pp/jump.html %}
+
+## Try the task
+
+<p class="pp-lede">Touch interfaces need modes: the same stroke might draw, pan, select or open a menu. We asked 36 people to switch modes on a tablet with six techniques, using the task from Li et al.'s pen study so that touch and pen could be compared directly.</p>
+
+{% include demos/two-fingers-beat-a-long-press.html %}
+
+Each participant made 1,080 crossings with every technique in turn. Half sat with the tablet flat on a desk; half stood and held it on the forearm.
+
+<details class="pp-more"><summary>How we sensed the techniques tablets cannot detect yet</summary><div class="pp-more-body">
+<p>A Google Nexus 10 tablet (2560 × 1600 px, 300 PPI) ran the task. Hard press, knuckle and thumb-on-finger are not sensed by current tablets, so we simulated future sensors: a MYO EMG armband with a per-user classifier for hard press (almost 99% accurate in a 5-person pilot), an accelerometer on the back of the hand for knuckle, and a force-sensitive resistor on the index finger for thumb-on-finger. The non-preferred hand button sat wherever the other hand could reach it.</p>
+<div class="pp-figrow">
+<figure><img src="{{ '/assets/img/blog/two-fingers-beat-a-long-press/fig2-hardware.png' | relative_url }}" alt="Photos of a hand wearing sensors: an accelerometer on the back of the hand for knuckle touches, and a force sensor on the index finger for thumb-on-finger." loading="lazy"><figcaption>(a) Knuckle sensed with an accelerometer; (b) thumb-on-finger with a pressure sensor.</figcaption></figure>
+<figure><img src="{{ '/assets/img/blog/two-fingers-beat-a-long-press/fig1-nonpref-button.png' | relative_url }}" alt="Two illustrations of hands on a tablet. Sitting, the other hand presses a green button at the bottom-left corner; standing, the hand holding the tablet presses a button at the top-right corner." loading="lazy"><figcaption>The non-preferred hand button (green): bottom corner when sitting, top corner when standing.</figcaption></figure>
 </div>
-</div>
+</div></details>
 
-{% include figure.html path="assets/img/blog/two-fingers-beat-a-long-press/fig3-compound-task.png" class="img-fluid rounded z-depth-1" alt="Four rows of screen captures showing five square targets with left-pointing arrows, alternating grey and red. A black trail crosses the first grey target and a red trail crosses the second, red target." %}
-<div class="caption">The compound task: cross five targets in a row, using normal touch for grey targets and the mode-switching technique for red ones. Each row is a moment in one task, from top to bottom: about to cross the first target, crossing it, crossing the red "moded" target, and about to cross the third target. Figure from the paper.</div>
+## How we measured a switch
 
-## Quick facts
-
-Touch interfaces need modes: the same finger stroke might draw, pan, select, or open a menu. We compared six ways of switching modes on a tablet, with 36 participants seated or standing, using the protocol of a widely cited pen study so that touch and pen can be compared directly. Overall, our work contributes:
-
-1. **A ranking of techniques**, fastest to slowest: two fingers, a non-preferred hand button, thumb-on-finger, knuckle or hard press, and a much slower long press.
-2. **Pose barely matters.** Sitting or standing had no effect on speed and little or no effect on errors (only hard press and the non-preferred hand showed some interaction with pose).
-3. **Hard press is the least liked.** It was perceived as the least accurate, one of the most fatiguing, and the hardest to learn.
-4. **Touch versus pen.** Our touch mode-switching times and error rates are higher than those reported for pen (except knuckle compared to the pen eraser).
-5. **A design example**: one finger could draw, two fingers pan, thumb-on-finger select, and knuckle open a command menu.
-
-We later ran the same kind of study with bare hands in mid-air: see our [VR mode-switching paper]({{ '/publications/' | relative_url }}#surale2019experimental).
-
-## Abstract
-
-This paper presents the results of a 36 participant empirical comparison of touch mode-switching. Six techniques are evaluated, spanning current and future techniques: long press, non-dominant hand, two-fingers, hard press, knuckle, and thumb-on-finger. Two poses are controlled for: seated with the tablet on a desk and standing with the tablet held on the forearm. Findings indicate pose has no effect on mode switching time and little effect on error rate; using two-fingers is fastest while long press is much slower; non-preferred hand and thumb-on-finger also rate highly in subjective scores. The experiment protocol is based on Li et al.'s pen mode-switching study, enabling a comparison of touch and pen mode switching. Among the common techniques, the non-dominant hand is faster than pressure with touch, whereas no significant difference had been found for pen. Our work addresses the lack of empirical evidence comparing touch mode-switching techniques and provides guidance to practitioners when choosing techniques and to researchers when designing new mode-switching methods.
-
-## The idea: measure only the switch
-
-A mode switch is buried inside an ordinary stroke: you move to the target, switch, touch, drag, and lift. To isolate it, we used the "subtraction method". Each task is split into cycles of two crossings. In the compound task a full cycle contains one moded crossing and one default crossing, while in the baseline task both crossings are default. The difference between the two mean cycle times is the mode-switch time.
+A mode switch is buried inside an ordinary stroke. To isolate it we used the subtraction method: every task is split into cycles of two crossings. In the compound task a cycle has one moded and one normal crossing; in the baseline task both are normal. The extra time a compound cycle takes is the cost of the switch.
 
 <div class="qp-fig">
 <svg viewBox="0 22 440 264" role="img" aria-label="Five square targets in a row, grey, red, grey, red, grey. A bracket marks cycle 1 over the first square and full cycles over squares two and three, and four and five. Below, a baseline full cycle bar is shorter than a compound full cycle bar; the extra part is the mode-switch time.">
@@ -131,69 +189,60 @@ A mode switch is buried inside an ordinary stroke: you move to the target, switc
   <text class="qp-small t-after" x="340" y="290" text-anchor="middle">engaged after touching</text>
 </svg>
 </div>
-<div class="caption">How mode-switch time is measured: a full cycle has two crossings, and the extra time a compound cycle takes over a baseline cycle is the cost of the switch. When each technique engages the mode, from the paper's keystroke-level analysis: some add positioning time before the finger lands, others add time after touch down (bars drawn to scale).</div>
+<div class="caption">Left: the extra time of a compound cycle over a baseline cycle is the mode-switch time. Right: when each technique engages the mode, from the paper's keystroke-level analysis (bars to scale).</div>
 
-The second diagram explains why techniques differ. The non-preferred hand button, thumb-on-finger, and knuckle must be engaged before the finger touches the screen, so they add preparation time in the air (about 164, 179, and 223 ms). Two fingers and hard press engage after touch down, and quickly (26 and 45 ms). Long press has to wait out its 500 ms timer, and people then took another 238 ms to respond to the feedback.
+The right-hand diagram explains why the techniques differ. The non-preferred hand, thumb-on-finger and knuckle must be set up before the finger lands, so they add preparation time in the air. Two fingers and hard press engage just after touch down. Long press has to wait out its 500 ms timer, and people then took another 238 ms to react to the feedback.
 
-## Experiment
+## What we found
 
-**Techniques.** Six techniques spanning current and near-future touch input:
+<div class="pp-findings">
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">1</span><h3 id="finding-speed">Two fingers is fastest; long press is far slower</h3></div>
+<p>Long press was more than twice as slow as the next slowest technique and more than five times slower than two fingers.</p>
+{% include pp/bars.html chart=page.charts.mst %}
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">2</span><h3 id="finding-pose">Sitting or standing barely matters, except for two techniques</h3></div>
+<p>Pose had no significant effect on mode-switch time. Errors only diverged when standing, where hard press and the non-preferred hand stood out. Two participants with small hands struggled to reach the button across the bezel with the hand holding the tablet.</p>
+<div class="pp-pair">
+<div class="pp-stat"><span class="pp-v">4.8–7.5%</span><span class="pp-l">combined errors sitting, no technique differed</span></div>
+<div class="pp-stat is-bad"><span class="pp-v">13.5%</span><span class="pp-l">hard press, standing</span></div>
+<div class="pp-stat is-bad"><span class="pp-v">10.8%</span><span class="pp-l">non-preferred hand, standing</span></div>
+<div class="pp-stat"><span class="pp-v">3.3–7.1%</span><span class="pp-l">the other four, standing</span></div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">3</span><h3 id="finding-accuracy">When accuracy matters, use thumb-on-finger; avoid pressure</h3></div>
+<p>Thumb-on-finger missed targets least. Hard press was rated the least accurate technique and harder to learn than long press and two fingers; one participant said it almost felt like breaking the tablet. Hard press and knuckle were rated more tiring than the rest, although knuckle's error rate matched the best techniques.</p>
+{% include pp/bars.html chart=page.charts.oot %}
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head"><span class="pp-n">4</span><h3 id="finding-pen">Touch is not pen</h3></div>
+<p>With touch, the non-preferred hand was faster than pressure; with a pen, Li et al. found no significant difference. One likely reason: their participants rested a finger on a physical button, while ours had to target an on-screen one.</p>
+{% include pp/bars.html chart=page.charts.pen %}
+</div>
+</div>
 
-- **Long press:** hold still for 500 ms (the Android default) within a 3 mm radius.
-- **Two fingers:** two touches detected before the stroke enters the target, with the input point at their midpoint.
-- **Non-preferred hand:** press and hold a 45 × 25 mm on-screen button with the other hand before touching down.
-- **Hard press:** press hard enough to cross a per-user threshold.
-- **Thumb-on-finger:** press the thumb against the side of the index finger before touching down, like a pen's barrel button.
-- **Knuckle:** turn the hand over and touch with a knuckle, like flipping a pen to its eraser.
+<details class="pp-more"><summary>See the paper's charts, split by sitting and standing</summary><div class="pp-more-body">
+<div class="pp-figrow">
+<figure><img src="{{ '/assets/img/blog/two-fingers-beat-a-long-press/fig4-mode-switch-time.png' | relative_url }}" alt="Grouped bar chart of mode-switch time by technique for sitting and standing. Long press is highest at over 1,100 ms in both poses, and two fingers is lowest at about 200 to 250 ms." loading="lazy"><figcaption>Mode-switch time by pose, with 95% confidence intervals.</figcaption></figure>
+<figure><img src="{{ '/assets/img/blog/two-fingers-beat-a-long-press/fig5-error-rate.png' | relative_url }}" alt="Grouped bar chart of combined error rate by technique for sitting and standing. When standing, non-preferred hand is about 11 percent and hard press about 13.5 percent." loading="lazy"><figcaption>Combined error rate by pose. The sit and stand colors are swapped relative to the left chart.</figcaption></figure>
+</div>
+</div></details>
 
-{% include figure.html path="assets/img/blog/two-fingers-beat-a-long-press/fig1-nonpref-button.png" class="img-fluid rounded z-depth-1" alt="Two illustrations of hands on a tablet. Sitting, the non-preferred hand presses a green button at the bottom-left corner. Standing, the hand holding the tablet presses a green button at the top-right corner." %}
-<div class="caption">The non-preferred hand button (green) is placed where the other hand can reach it: (a) at the bottom corner when sitting with the tablet on a desk; (b) at the top corner when standing with the tablet held on the forearm. Figure from the paper.</div>
+## What to use
 
-**Apparatus.** A Google Nexus 10 tablet (2560 × 1600 px, 300 PPI) with 100 ms end-to-end latency. Hard press, knuckle, and thumb-on-finger are not sensed natively by current tablets, so we simulated future sensors. Hard press used a MYO EMG armband with a per-user classifier (almost 99% accurate in a 5-person pilot). Knuckle used an accelerometer on the back of the hand, and thumb-on-finger used a force-sensitive resistor taped to the index finger.
+<div class="pp-use">
+<div class="pp-use-card is-yes"><p class="pp-use-k">Use on today's devices</p><ul><li><b>Two fingers</b> when speed matters more than precision.</li><li><b>A non-preferred hand button</b> when accuracy matters.</li></ul></div>
+<div class="pp-use-card is-next"><p class="pp-use-k">With new sensors</p><ul><li><b>Thumb-on-finger</b>: fast, and the fewest missed targets.</li><li><b>Knuckle</b>: accurate, but people found it tiring.</li></ul></div>
+<div class="pp-use-card is-no"><p class="pp-use-k">Avoid</p><ul><li><b>Long press</b>: over a second per switch.</li><li><b>Hard press</b>: rated least accurate, and among the most tiring.</li></ul></div>
+</div>
 
-{% include figure.html path="assets/img/blog/two-fingers-beat-a-long-press/fig2-hardware.png" class="img-fluid rounded z-depth-1" alt="Photos of a hand wearing sensors. Top: an accelerometer on the back of the hand, wired to a wrist-mounted board, detects knuckle touches. Bottom: a force sensor on the index finger detects the thumb pressing against it." %}
-<div class="caption">Hardware used to sense techniques that tablets cannot detect yet: (a) knuckle touches with an accelerometer; (b) thumb-on-finger with a pressure sensor on the index finger. Figure from the paper.</div>
-
-**Task.** Cross five 20 × 22 mm targets in a row in one of four directions. In the baseline task all five are grey and crossed with normal touch. In the compound task they alternate grey and red, and red targets must be crossed with the mode engaged (the trail turns red). Any error triggers a beep and the target must be crossed again.
-
-**Participants.** 36 people (8 women, all right-handed, mean age 24.1). Half sat with the tablet flat on a table, and half stood holding it on the non-dominant forearm.
-
-**Measures.** Mode-switch time (subtraction method), crossing time, and error rates: crossing errors, out-of-target errors, and mode errors split into mode-in and mode-out. Each participant made 1,080 crossings, then rated each technique.
-
-## What do we learn?
-
-### 1. Two fingers is fastest, long press is far slower
-
-Mean mode-switch times: two fingers 222 ms, non-preferred hand 311 ms, thumb-on-finger 408 ms, knuckle 500 ms and hard press 568 ms (not significantly different from each other), and long press 1,244 ms. All other pairs were significantly different. Long press was more than twice as slow as the next slowest technique and more than five times slower than two fingers.
-
-{% include figure.html path="assets/img/blog/two-fingers-beat-a-long-press/fig4-mode-switch-time.png" class="img-fluid rounded z-depth-1" alt="Grouped bar chart of mode-switch time by technique for sitting and standing. Long press is highest at over 1,100 ms in both poses, and two fingers is lowest at about 200 to 250 ms." %}
-<div class="caption">Mean mode-switch time by pose and technique, with 95% confidence intervals. The order of techniques is nearly the same sitting and standing. Figure from the paper.</div>
-
-### 2. Sitting or standing barely matters, except for hard press and the other hand
-
-Pose had no significant effect on mode-switch time. For errors, there was no significant difference between techniques when sitting (4.8% to 7.5% combined error). Standing, hard press (13.5%) and the non-preferred hand (10.8%) stood out, while the rest ranged from 3.3% to 7.1%. This suggests both are harder to perform when standing. Two participants with small hands sometimes had trouble reaching the button across the bezel with the hand holding the tablet.
-
-{% include figure.html path="assets/img/blog/two-fingers-beat-a-long-press/fig5-error-rate.png" class="img-fluid rounded z-depth-1" alt="Grouped bar chart of combined error rate by technique for sitting and standing. Most techniques are between about 5 and 7 percent; when standing, non-preferred hand is about 11 percent and hard press about 13.5 percent." %}
-<div class="caption">Combined error rate by technique and pose. Note that the colors for sit and stand are swapped relative to the previous chart. Figure from the paper.</div>
-
-### 3. When accuracy matters, use thumb-on-finger; avoid pressure
-
-Thumb-on-finger had the lowest out-of-target error rate (1.0%, against 5.9% for two fingers), and lower crossing errors than the non-preferred hand (1.5% vs. 3.9%). Hard press was rated the least accurate technique and harder to learn than long press and two fingers, and hard press and knuckle were rated more tiring and harder to use than the rest. One participant said it almost felt like breaking the tablet. Knuckle surprised us: despite the occlusion, its error rate was comparable to the best techniques, although people found it tiring.
-
-### 4. Touch is not pen
-
-Following Li et al.'s pen study let us compare directly. Our touch times were systematically higher: Li et al. report 139 ms for the non-preferred hand and 284 ms for pen pressure, roughly half of our values. With touch, the non-preferred hand was faster than pressure, whereas no significant difference had been found for pen. One possible reason: Li et al.'s participants could rest a finger on a physical button, while ours had to target an on-screen button.
-
-## Design implications
-
-1. **With current devices, use two fingers** when accuracy is not critical, and **a non-preferred hand button** when it is.
-2. **With future sensors, thumb-on-finger** is a good choice. **Knuckle** works surprisingly well, though many people find it inaccurate and uncomfortable.
-3. **Avoid long press** in most cases, and be cautious with **pressure** for touch mode switching.
-4. **Possible improvements:** show a cursor between two fingers before touch (with pre-touch sensing), allow the mode to be engaged shortly after touch down to reduce mode-in errors, and combine techniques, such as two fingers or knuckle together with the non-preferred hand, to support several modes.
+<div class="pp-note"><p><b>Ways to improve them.</b> Show a cursor between two fingers before they touch (with pre-touch sensing), let the mode engage shortly after touch down to cut mode-in errors, and combine techniques, such as two fingers or knuckle with the non-preferred hand, to support several modes.</p></div>
 
 ## Limitations
 
-Like Li et al., we used a synthetic, linear task with a single mode switched at a high and regular frequency. This allows fine-grained analysis, but results should be validated in more realistic tasks and with more than two modes. Knuckle, hard press, and thumb-on-finger required participants to wear extra sensors, and results could change with other sensing. The non-preferred hand button had a fixed size and position, and the 500 ms long press duration could be further optimized.
+<div class="pp-note"><p>Like Li et al., we used a synthetic, linear task with a single mode switched at a high, regular rate. That allows fine-grained timing, but the results should be checked in realistic tasks and with more than two modes. Knuckle, hard press and thumb-on-finger needed extra worn sensors, and other sensing could change their results. The non-preferred hand button had a fixed size and position, and the 500 ms long-press duration was not tuned.</p></div>
 
 ## Study blueprint
 
@@ -201,30 +250,10 @@ How we designed, ran and analysed the study, in enough detail to follow or repli
 
 {% include blueprints/two-fingers-beat-a-long-press.html %}
 
-## Publication
+## Cite this paper
 
-Hemant Bhaskar Surale, Fabrice Matulic, and Daniel Vogel. 2017. Experimental Analysis of Mode Switching Techniques in Touch-based User Interfaces. In *Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems (CHI '17)*, Denver, CO, USA. ACM, 3267-3280. [https://doi.org/10.1145/3025453.3025865](https://doi.org/10.1145/3025453.3025865)
+{% include pp/cite.html %}
 
-### BibTeX
+<p class="pp-contact">Questions? Email Hemant Bhaskar Surale at hemant.surale [at] gmail.com. We later ran the same kind of study with bare hands in VR: <a href="{{ '/blog/2019/switching-modes-with-bare-hands-in-vr/' | relative_url }}">switching modes with bare hands in VR</a>.</p>
 
-```bibtex
-@inproceedings{surale2017experimental,
-  title     = {Experimental Analysis of Mode Switching Techniques in Touch-based User Interfaces},
-  author    = {Surale, Hemant Bhaskar and Matulic, Fabrice and Vogel, Daniel},
-  booktitle = {Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems},
-  series    = {CHI '17},
-  location  = {Denver, Colorado, USA},
-  pages     = {3267--3280},
-  year      = {2017},
-  publisher = {ACM},
-  doi       = {10.1145/3025453.3025865}
-}
-```
-
-## Contact
-
-Questions? Feel free to contact:
-
-- **Hemant Bhaskar Surale**, University of Waterloo: hemant.surale [at] gmail.com
-
-<p class="caption">Figures are from the paper (© 2017 ACM) and are reproduced here by the authors.</p>
+<p class="caption">Figures from the paper © 2017 ACM, reproduced by the authors.</p>

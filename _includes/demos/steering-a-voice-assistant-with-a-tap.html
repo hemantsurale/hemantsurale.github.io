@@ -1,0 +1,165 @@
+<div class="pp-demo" id="gvd">
+<style>
+#gvd .gvd-wrap { background: var(--pp-faint); }
+#gvd .pp-demo-stage { max-width: 560px; margin: 0 auto; background: transparent; }
+#gvd .v-lane { stroke: var(--global-divider-color); stroke-width: 1; }
+#gvd .v-name { font-size: 14px; font-weight: 600; }
+#gvd .v-mod { font-size: 12px; fill: var(--pp-muted); }
+#gvd .v-sys { fill: color-mix(in srgb, var(--global-theme-color) 28%, var(--global-bg-color)); stroke: var(--global-theme-color); stroke-width: 1.5; }
+#gvd .v-you { fill: color-mix(in srgb, var(--pp-good) 28%, var(--global-bg-color)); stroke: var(--pp-good); stroke-width: 1.5; }
+#gvd .v-cut { stroke: var(--global-text-color); stroke-width: 3; stroke-linecap: round; }
+#gvd .v-int { stroke: var(--global-text-color); stroke-width: 1.5; stroke-dasharray: 3 3; }
+#gvd .v-ring { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2; }
+#gvd .v-ringdot { fill: var(--global-text-color); }
+#gvd .v-nudge { fill: var(--pp-mode); }
+#gvd .v-wave { fill: none; stroke: var(--pp-mode); stroke-width: 1.5; }
+#gvd .v-ok { fill: none; stroke: var(--pp-mode); stroke-width: 1.5; }
+#gvd .v-lab { font-size: 13px; font-weight: 600; }
+#gvd .v-note { font-size: 13px; fill: var(--pp-muted); }
+#gvd [data-s] { transition: opacity 0.35s; }
+#gvd .is-hid { opacity: 0; }
+#gvd .is-past { opacity: 0.55; }
+#gvd .pp-cost b { color: var(--global-theme-color); }
+#gvd .gvd-sub { display: block; font-size: 0.78rem; color: var(--pp-muted); }
+#gvd .gvd-ctl { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+#gvd .gvd-ctl button { margin-top: 0; }
+#gvd .gvd-ctl button:disabled { opacity: 0.4; cursor: default; }
+</style>
+<div class="pp-demo-tabs" role="group" aria-label="Choose a condition">
+<button type="button" data-t="voice" aria-pressed="false">Voice only (baseline)</button>
+<button type="button" data-t="gesture" aria-pressed="true">Gesture + haptics</button>
+</div>
+<div class="gvd-wrap"><svg class="pp-demo-stage" viewBox="0 0 400 196" role="img" aria-label="A conversation timeline in four lanes: assistant speech, your speech, wristband haptics and ring gestures. Each step adds the next turn of a recorded exchange; with voice only, turns alternate, while with gestures a single prompt is followed by taps that cut in and redirect the assistant.">
+<line class="v-lane" x1="92" y1="30" x2="394" y2="30"/>
+<line class="v-lane" x1="92" y1="70" x2="394" y2="70"/>
+<line class="v-lane" x1="92" y1="110" x2="394" y2="110"/>
+<line class="v-lane" x1="92" y1="150" x2="394" y2="150"/>
+<text class="v-name" x="6" y="28">Assistant</text><text class="v-mod" x="6" y="42">audio</text>
+<text class="v-name" x="6" y="68">You</text><text class="v-mod" x="6" y="82">voice</text>
+<text class="v-name" x="6" y="108">Wristband</text><text class="v-mod" x="6" y="122">haptics</text>
+<text class="v-name" x="6" y="148">Ring</text><text class="v-mod" x="6" y="162">gestures</text>
+<g id="gvd-ev"></g>
+</svg></div>
+<div class="pp-demo-readout">
+<div><span class="pp-k" id="gvd-step"></span><p class="pp-how" id="gvd-how"></p>
+<div class="gvd-ctl"><button type="button" class="pp-demo-play" id="gvd-back">Back</button><button type="button" class="pp-demo-play" id="gvd-next">Next</button><button type="button" class="pp-demo-play" id="gvd-play">Pause</button></div></div>
+<div class="pp-cost"><span class="pp-k">All 14 participants</span><b id="gvd-big"></b><span class="gvd-sub" id="gvd-s1"></span><span class="gvd-sub" id="gvd-s2"></span></div>
+</div>
+</div>
+<p class="pp-demo-note">Both exchanges are P6's Task 1 conversations as recreated in the paper's Figure 13, with the answers abridged. Where the haptic cues fall is illustrative (the figure does not show them), and spacing is not to time scale. The counts are totals over all 14 participants.</p>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("gvd");
+  if (!root) return;
+  var C = {
+    voice: {
+      big: "8", s1: "interruptions (58 with gestures)", s2: "137 interactions (248 with gestures)", foot: "No gestures: every turn starts with “Hey Roger”",
+      steps: [
+        { ev: [["say", 1, 0, 13]], t: "<b>You:</b> “Hey Roger, what are the rules of curling?” The wake word opens the mic." },
+        { ev: [["say", 0, 14, 34]], t: "<b>Assistant:</b> “In curling, teams slide stones on ice towards a target area. Points are scored based on the proximity of the stones to the center of the target…”" },
+        { ev: [["say", 1, 35, 48]], t: "<b>You:</b> “Hey Roger, tell me more about the target area in curling.” P6 let the answer finish first, as participants typically did with voice." },
+        { ev: [["say", 0, 49, 66]], t: "<b>Assistant:</b> “The target area in curling is called the house and it's made up of four concentric circles…”" },
+        { ev: [["say", 1, 67, 78]], t: "<b>You:</b> “Hey Roger, why is the center called a button?”" },
+        { ev: [["say", 0, 79, 93]], t: "<b>Assistant:</b> “The center of the target in curling is called the button because it's the smallest circle and resembles a button…”" },
+        { ev: [["say", 1, 94, 100]], t: "<b>You:</b> “Hey Roger, how many points do I need to win?” Every turn is spoken, turns alternate, and each answer plays to the end." }
+      ]
+    },
+    gesture: {
+      big: "58", s1: "interruptions (8 with voice only)", s2: "248 interactions (137 with voice only)", foot: "",
+      steps: [
+        { ev: [["tap", 1, "Wrist Roll: wake"], ["ok", 2.5], ["say", 1, 4, 14]], t: "<b>Wrist Roll (Wake):</b> the mic opens with an audio-haptic cue. <b>You:</b> “Tell me how mirrors are made.”" },
+        { ev: [["say", 0, 15, 27, 1], ["nudge", 23]], t: "<b>Assistant:</b> “Mirrors are made by applying a reflective coating, usually silver or aluminum, to the back of a piece of glass…” A haptic-only nudge marks a keyword as it is spoken." },
+        { ev: [["tap", 27, "Tap A: Select Keyword", 1], ["ok", 28.5], ["say", 0, 29, 40, 1], ["nudge", 36]], t: "<b>Tap A (Select Keyword):</b> cuts the answer short and goes deeper. <b>Assistant:</b> “The reflective coating in mirrors, often silver or aluminum, is applied to the back of the glass…”" },
+        { ev: [["tap", 40, "Tap A: Select Keyword", 1], ["ok", 41.5], ["say", 0, 42, 55]], t: "<b>Tap A again:</b> deeper still. <b>Assistant:</b> “The coating reflects light by bouncing it off the surface, which creates a clear image…”" },
+        { ev: [["tap", 56, "Tap B ×2: Tell me More"], ["ok", 57.5], ["say", 0, 57, 70]], t: "<b>Tap B twice (Tell me More):</b> adds detail without interrupting. <b>Assistant:</b> “These materials are chosen because they can reflect around ninety to ninety five percent of the light that hits them…”" },
+        { ev: [["tap", 68, "Tap B ×2: Tell me More"], ["ok", 69.5], ["say", 0, 70, 82, 1]], t: "<b>Tap B twice again:</b> more detail. <b>Assistant:</b> “This multilayer approach helps in achieving a broad spectrum of reflection…”" },
+        { ev: [["tap", 82, "Tap B: Play Follow-ups", 1], ["ok", 83.5], ["say", 0, 84, 94]], t: "<b>Tap B (Play Follow-up Topics):</b> stops the answer and reads topics. <b>Assistant:</b> “Ask me about: light reflection, reflective surfaces.”" },
+        { ev: [["tap", 96, "Tap A: Select Follow-up"], ["ok", 97.5]], t: "<b>Tap A (Select Follow-up):</b> picks a topic. One spoken prompt; everything else was a gesture." }
+      ]
+    }
+  };
+  var LY = [30, 70, 110, 150], g = document.getElementById("gvd-ev"), cond = "gesture", cur = 0, items = [], timer = null;
+  function X(u) { return 92 + 2.98 * u; }
+  function el(tag, cls, s, o) {
+    var e = document.createElementNS(NS, tag), k;
+    e.setAttribute("class", cls); e.setAttribute("data-s", s);
+    for (k in o) e.setAttribute(k, o[k]);
+    g.appendChild(e); items.push(e); return e;
+  }
+  function build() {
+    var c = C[cond];
+    g.innerHTML = ""; items = [];
+    c.steps.forEach(function (st, s) {
+      st.ev.forEach(function (e) {
+        var x;
+        if (e[0] === "say") {
+          el("rect", e[1] ? "v-you" : "v-sys", s, { x: X(e[2]).toFixed(1), y: LY[e[1]] - 9, width: (X(e[3]) - X(e[2])).toFixed(1), height: 18, rx: 4 });
+          if (e[4]) el("line", "v-cut", s + 1, { x1: X(e[3]).toFixed(1), y1: LY[0] - 13, x2: X(e[3]).toFixed(1), y2: LY[0] + 13 });
+        } else if (e[0] === "tap") {
+          x = X(e[1]).toFixed(1);
+          if (e[3]) el("line", "v-int", s, { x1: x, y1: LY[3] - 8, x2: x, y2: LY[0] + 10 });
+          el("circle", "v-ring", s, { cx: x, cy: LY[3], r: 7 });
+          el("circle", "v-ringdot", s, { cx: x, cy: LY[3], r: 2.5 });
+          var lx = Math.max(150, Math.min(328, X(e[1])));
+          el("text", "v-lab gvd-only", s, { x: lx.toFixed(1), y: 182, "text-anchor": "middle" }).textContent = e[2];
+        } else if (e[0] === "nudge") {
+          x = X(e[1]);
+          el("circle", "v-nudge", s, { cx: x.toFixed(1), cy: LY[2], r: 4.5 });
+          el("path", "v-wave", s, { d: "M" + (x - 9) + "," + (LY[2] - 7) + " Q" + (x - 13) + "," + LY[2] + " " + (x - 9) + "," + (LY[2] + 7) + " M" + (x + 9) + "," + (LY[2] - 7) + " Q" + (x + 13) + "," + LY[2] + " " + (x + 9) + "," + (LY[2] + 7) });
+        } else if (e[0] === "ok") {
+          el("circle", "v-ok", s, { cx: X(e[1]).toFixed(1), cy: LY[2], r: 3.5 });
+        }
+      });
+    });
+    if (c.foot) el("text", "v-note", -1, { x: 92, y: 182 }).textContent = c.foot;
+    document.getElementById("gvd-big").textContent = c.big;
+    document.getElementById("gvd-s1").textContent = c.s1;
+    document.getElementById("gvd-s2").textContent = c.s2;
+  }
+  function go(i) {
+    var n = C[cond].steps.length;
+    cur = Math.max(0, Math.min(n - 1, i));
+    items.forEach(function (e) {
+      var s = +e.getAttribute("data-s"), only = e.getAttribute("class").indexOf("gvd-only") >= 0, base = e.getAttribute("class").replace(/ ?is-(hid|past)/g, "");
+      if (s < 0) return;
+      e.setAttribute("class", base + (s > cur || (only && s < cur) ? " is-hid" : s < cur ? " is-past" : ""));
+    });
+    document.getElementById("gvd-step").textContent = "Step " + (cur + 1) + " of " + n;
+    document.getElementById("gvd-how").innerHTML = C[cond].steps[cur].t;
+    document.getElementById("gvd-back").disabled = cur === 0;
+    document.getElementById("gvd-next").disabled = cur === n - 1;
+  }
+  var playing = true, visible = true;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("gvd-play");
+  function schedule() {
+    clearTimeout(timer); timer = null;
+    if (!playing || !visible) return;
+    var last = cur === C[cond].steps.length - 1;
+    timer = setTimeout(function () { go(last ? 0 : cur + 1); schedule(); }, last ? 5000 : 3600);
+  }
+  function setPlaying(p) { playing = p; playBtn.textContent = p ? "Pause" : "Play"; schedule(); }
+  function select(name) {
+    cond = name; build();
+    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-t") === name ? "true" : "false");
+    });
+    go(playing ? 0 : C[cond].steps.length - 1); schedule();
+  }
+  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+    b.addEventListener("click", function () { select(b.getAttribute("data-t")); });
+  });
+  document.getElementById("gvd-back").addEventListener("click", function () { go(cur - 1); setPlaying(false); });
+  document.getElementById("gvd-next").addEventListener("click", function () { go(cur + 1); setPlaying(false); });
+  playBtn.addEventListener("click", function () {
+    if (!playing && cur === C[cond].steps.length - 1) go(0);
+    setPlaying(!playing);
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; schedule(); }).observe(root);
+  }
+  if (reduce) { playing = false; playBtn.textContent = "Play"; }
+  select(cond);
+})();
+</script>

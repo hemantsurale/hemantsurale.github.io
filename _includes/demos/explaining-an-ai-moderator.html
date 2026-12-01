@@ -1,0 +1,179 @@
+<div class="pp-demo" id="trm">
+<style>
+#trm .pp-demo-stage { max-height: 380px; }
+#trm .pp-demo-stage text { font-size: 13px; }
+#trm .pp-demo-stage text.d-w { font-size: 15px; }
+#trm .pp-demo-stage tspan.is-hl { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; }
+#trm .pp-demo-stage tspan.is-cut { text-decoration: line-through; fill-opacity: 0.3; }
+#trm .pp-demo-stage text.d-m { fill: var(--pp-muted); }
+#trm .pp-demo-stage text.d-b { font-weight: 600; font-size: 14px; }
+#trm .pp-demo-stage text.d-lab { fill: var(--pp-mode); font-weight: 600; font-size: 15px; }
+#trm .pp-demo-stage text.is-on { fill: var(--global-theme-color); font-weight: 600; }
+#trm .d-box { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 1.5; }
+#trm .d-btn { fill: none; stroke: var(--global-theme-color); stroke-width: 1.5; }
+#trm .d-btn.is-on { fill: color-mix(in srgb, var(--global-theme-color) 30%, transparent); }
+#trm .d-track { fill: var(--pp-faint); }
+#trm .d-fill { fill: color-mix(in srgb, var(--global-text-color) 38%, transparent); }
+#trm .d-fill.is-top { fill: var(--pp-mode); }
+#trm .d-rule { stroke: var(--global-divider-color); stroke-width: 1.5; }
+#trm .d-path { stroke: var(--pp-muted); stroke-width: 1.5; stroke-dasharray: 2 5; fill: none; }
+#trm .d-dot { fill: var(--global-theme-color); }
+#trm .d-open { fill: none; stroke: var(--global-theme-color); stroke-width: 2; }
+#trm .d-cell { fill: var(--pp-good); }
+#trm .pp-how + .pp-k { margin-top: 0.6rem; }
+</style>
+<div class="pp-demo-tabs" role="group" aria-label="Choose an explanation method">
+<button type="button" data-t="1" aria-pressed="false">Method 1: Integrated Gradients</button>
+<button type="button" data-t="2" aria-pressed="true">Method 2: LIME</button>
+<button type="button" data-t="3" aria-pressed="false">Method 3: Attention</button>
+</div>
+<svg class="pp-demo-stage" viewBox="0 2 360 302" role="img" aria-label="The study interface for one message. The participant selects the message, presses Predict, sees the label Judicial Threat with class scores No Threat 0.01, Judicial Threat 0.99, Non-Judicial Threat 0.00, and then opens an explanation method. For LIME, the word weights are lock 0.85, criminals 0.12, are 0.09 and them 0.07, and those words are highlighted in the message.">
+<text x="6" y="18" id="trm-s1">1 Select a message</text>
+<text x="146" y="18" id="trm-s2">2 Predict</text>
+<text x="230" y="18" id="trm-s3">3 Explain</text>
+<rect class="d-box" x="4" y="28" width="352" height="58" rx="8"/>
+<text class="d-w" x="14" y="51" id="trm-line0"></text>
+<text class="d-w" x="14" y="75" id="trm-line1"></text>
+<rect class="d-btn" id="trm-btn" x="4" y="96" width="74" height="26" rx="13"/>
+<text x="41" y="114" text-anchor="middle">Predict</text>
+<text class="d-m" x="90" y="114" id="trm-lk">Label:</text>
+<text class="d-lab" x="132" y="114" id="trm-lab">Judicial Threat</text>
+<g id="trm-probs"></g>
+<line class="d-rule" x1="4" y1="194" x2="356" y2="194"/>
+<text class="d-b" x="6" y="214" id="trm-title"></text>
+<g id="trm-lime"></g>
+<g id="trm-ig">
+<line class="d-path" x1="40" y1="246" x2="300" y2="246"/>
+<circle class="d-open" cx="40" cy="246" r="7"/>
+<circle class="d-dot" cx="300" cy="246" r="7"/>
+<circle class="d-dot" id="trm-mk" cy="246" r="5"/>
+<text class="d-m" x="40" y="272" text-anchor="middle">blank</text>
+<text class="d-m" x="300" y="272" text-anchor="middle">message</text>
+<text x="170" y="272" text-anchor="middle" id="trm-alpha"></text>
+</g>
+<g id="trm-att"></g>
+<text class="d-m" x="180" y="296" text-anchor="middle" id="trm-note"></text>
+</svg>
+<div class="pp-demo-readout">
+<div><span class="pp-k">How it works</span><p class="pp-how" id="trm-how"></p><span class="pp-k">What participants said</span><p class="pp-how" id="trm-said"></p></div>
+<div class="pp-cost"><span class="pp-k">Judicial Threat score</span><b>0.99</b><button type="button" class="pp-demo-play" id="trm-play">Pause</button></div>
+</div>
+</div>
+<p class="pp-demo-note">The message, the class scores and the LIME word weights are the example printed in the paper's Figure 1. The paper prints no Integrated Gradients or attention values for it, so those two tabs only sketch how each method works. The dropped-word samples in the LIME tab are illustrative.</p>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("trm");
+  if (!root) return;
+  function $(id) { return document.getElementById("trm-" + id); }
+  function el(tag, cls, parent, attrs) {
+    var e = document.createElementNS(NS, tag), k;
+    if (cls) e.setAttribute("class", cls);
+    for (k in attrs) if (attrs.hasOwnProperty(k)) e.setAttribute(k, attrs[k]);
+    parent.appendChild(e); return e;
+  }
+  var WORDS = ["Go", "figure", "they", "are", "criminals", "lock", "them", "away", "for", "a", "very", "long", "time."];
+  var LIME = [["lock", 0.85], ["criminals", 0.12], ["are", 0.09], ["them", 0.07]];
+  var PROBS = [["No Threat", 0.01], ["Judicial Threat", 0.99], ["Non-Judicial Threat", 0.00]];
+  var MASKS = [[1, 4, 8], [5, 7, 10], [0, 3, 6, 11]];
+  var M = {
+    "1": { title: "XAI Method 1 · Integrated Gradients", how: "Scales the message up from a blank input and adds up the model's gradients along the way, giving each token a score. The paper does not print the scores for this message, so this tab only sketches the idea.", said: "P13, on combining Methods 2 and 3: \"plots are always easy and quick to evaluate and compare, and it doesn't take a long time to read passages like what happens in method one.\"" },
+    "2": { title: "XAI Method 2 · LIME", how: "Drops words at random, watches how the score changes, and fits a simple local model. Its weights rank the words, and the top words are marked in the message: the stronger the color, the more important.", said: "18 of 31 (58%) preferred it. P23: \"Method 2 was the most helpful, as it clearly separated the words that were important for the label given.\" P10 asked for a faster version." },
+    "3": { title: "XAI Method 3 · Attention", how: "Shows the weights of the classifier's last attention layer over the tokens. The paper does not print them for this message, so this tab only sketches the idea.", said: "Rated least helpful. P19: \"XAI Method 3 was often giving higher attention to special tokens like inverted commas.\"" }
+  };
+  var words = [], pf = [], lf = [], lv = [], cells = [], i, j;
+  for (i = 0; i < WORDS.length; i++) {
+    if (i !== 0 && i !== 8) $(i < 8 ? "line0" : "line1").appendChild(document.createTextNode(" "));
+    words.push(el("tspan", "", $(i < 8 ? "line0" : "line1"), {}));
+    words[i].textContent = WORDS[i];
+  }
+  for (i = 0; i < 3; i++) {
+    el("text", "", $("probs"), { x: 136, y: 143 + i * 20, "text-anchor": "end" }).textContent = PROBS[i][0];
+    el("rect", "d-track", $("probs"), { x: 144, y: 133 + i * 20, width: 160, height: 12, rx: 2 });
+    pf.push(el("rect", "d-fill" + (i === 1 ? " is-top" : ""), $("probs"), { x: 144, y: 133 + i * 20, height: 12, rx: 2 }));
+    el("text", "d-m", $("probs"), { x: 310, y: 143 + i * 20 }).textContent = PROBS[i][1].toFixed(2);
+  }
+  for (i = 0; i < LIME.length; i++) {
+    el("text", "", $("lime"), { x: 136, y: 239 + i * 18, "text-anchor": "end" }).textContent = LIME[i][0];
+    lf.push(el("rect", "d-fill is-top", $("lime"), { x: 144, y: 229 + i * 18, height: 12, rx: 2 }));
+    lv.push(el("text", "d-m", $("lime"), { x: 150 + 160 * LIME[i][1], y: 239 + i * 18 }));
+    lv[i].textContent = LIME[i][1].toFixed(2);
+  }
+  for (j = 0; j < 4; j++) for (i = 0; i < 13; i++) cells.push(el("rect", "d-cell", $("att"), { x: 50 + i * 20, y: 226 + j * 13, width: 18, height: 11, rx: 2 }));
+  var meth = "2", total = 10000;
+  function clamp(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+  function weight(w) { for (var k = 0; k < LIME.length; k++) if (LIME[k][0] === w) return LIME[k][1]; return 0; }
+  function render(t) {
+    var grow = clamp((t - 1800) / 900), step = t < 1500 ? 1 : (t < 3000 ? 2 : 3), mask = -1, alpha = 1, hl = 0, g2 = 0;
+    $("s1").setAttribute("class", step === 1 ? "is-on" : "d-m");
+    $("s2").setAttribute("class", step === 2 ? "is-on" : "d-m");
+    $("s3").setAttribute("class", step === 3 ? "is-on" : "d-m");
+    $("btn").setAttribute("class", "d-btn" + (t > 1400 && t < 1900 ? " is-on" : ""));
+    $("lab").style.opacity = grow; $("lk").style.opacity = grow;
+    for (i = 0; i < 3; i++) pf[i].setAttribute("width", (160 * PROBS[i][1] * grow).toFixed(1));
+    var ex = t >= 3000;
+    $("title").textContent = ex ? M[meth].title : "";
+    $("lime").style.display = ex && meth === "2" ? "" : "none";
+    $("ig").style.display = ex && meth === "1" ? "" : "none";
+    $("att").style.display = ex && meth === "3" ? "" : "none";
+    $("note").textContent = "";
+    if (ex && meth === "2") {
+      if (t < 5400) { mask = Math.floor((t - 3000) / 800); $("note").textContent = "Dropping words and re-scoring the message"; }
+      g2 = clamp((t - 5400) / 900); hl = g2;
+      $("lime").style.opacity = t < 5400 ? 0.25 : 1;
+      for (i = 0; i < LIME.length; i++) { lf[i].setAttribute("width", (160 * LIME[i][1] * g2).toFixed(1)); lv[i].style.opacity = g2; }
+    } else if (ex && meth === "1") {
+      alpha = clamp((t - 3000) / 3000);
+      $("mk").setAttribute("cx", (40 + 260 * alpha).toFixed(1));
+      $("alpha").textContent = "α = " + alpha.toFixed(2);
+      $("note").textContent = "Token scores are not printed in the paper";
+    } else if (ex && meth === "3") {
+      for (i = 0; i < cells.length; i++) cells[i].style.opacity = clamp((t - 3000 - Math.floor(i / 13) * 500) / 500) * 0.3;
+      $("note").textContent = "Attention weights are not printed in the paper";
+    }
+    for (i = 0; i < WORDS.length; i++) {
+      var masked = mask >= 0 && MASKS[mask].indexOf(i) >= 0, wt = weight(WORDS[i]);
+      var on = wt && hl > 0;
+      words[i].setAttribute("class", masked ? "is-cut" : (on ? "is-hl" : ""));
+      words[i].style.fillOpacity = masked ? "" : (meth === "1" && ex ? Math.max(0.1, alpha) : 1);
+      words[i].style.fill = on ? "color-mix(in srgb, var(--pp-mode) " + Math.round(hl * (40 + 60 * wt / 0.85)) + "%, var(--global-text-color))" : "";
+    }
+  }
+  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = $("play");
+  function frame(now) {
+    if (t0 === null) t0 = now - tPaused;
+    render((now - t0) % total);
+    raf = requestAnimationFrame(frame);
+  }
+  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
+  function stop() {
+    if (raf === null) return;
+    cancelAnimationFrame(raf); raf = null;
+    if (t0 !== null) tPaused = (performance.now() - t0) % total;
+  }
+  function still() { tPaused = 8500; render(tPaused); }
+  function select(m) {
+    meth = m;
+    $("how").textContent = M[m].how; $("said").textContent = M[m].said;
+    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-t") === m ? "true" : "false");
+    });
+    stop(); tPaused = 2900;
+    if (playing) start(); else still();
+  }
+  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+    b.addEventListener("click", function () { select(b.getAttribute("data-t")); });
+  });
+  playBtn.addEventListener("click", function () {
+    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
+    if (playing) start(); else stop();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
+  }
+  $("how").textContent = M[meth].how; $("said").textContent = M[meth].said;
+  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { tPaused = 0; start(); }
+})();
+</script>

@@ -1,0 +1,182 @@
+<div class="pp-demo" id="st">
+<style>
+#st .pp-demo-stage { max-height: 420px; }
+#st .st-skin { fill: color-mix(in srgb, var(--global-text-color) 12%, var(--global-bg-color)); stroke: color-mix(in srgb, var(--global-text-color) 30%, transparent); stroke-width: 1.5; }
+#st .st-phone { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2; }
+#st .st-field { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 1.5; }
+#st .st-key { fill: color-mix(in srgb, var(--global-bg-color) 55%, transparent); stroke: color-mix(in srgb, var(--global-text-color) 45%, transparent); stroke-width: 1; }
+#st .st-key.is-hover { fill: color-mix(in srgb, var(--global-theme-color) 25%, var(--global-bg-color)); }
+#st .st-key.is-hit { fill: var(--global-theme-color); stroke: var(--global-theme-color); }
+#st .st-kl { font-size: 13px; pointer-events: none; }
+#st .st-txt { font-size: 15px; }
+#st .st-caret { fill: var(--global-theme-color); }
+#st .st-thumb { fill: none; stroke: var(--pp-good); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+#st .st-joint { fill: var(--pp-good); }
+#st .st-tip { fill: var(--global-bg-color); stroke: var(--pp-good); stroke-width: 3; }
+#st .st-tip.is-down { fill: var(--pp-good); }
+#st .st-s { font-size: 12px; fill: var(--pp-muted); }
+#st .st-n { font-size: 13px; }
+#st .st-n.is-on { font-weight: 700; }
+#st .st-track { fill: color-mix(in srgb, var(--global-text-color) 10%, transparent); }
+#st .st-fill { fill: var(--pp-default); }
+#st .st-fill.is-on { fill: var(--global-theme-color); }
+#st .st-sub { display: block; font-size: 0.8rem; color: var(--pp-muted); }
+</style>
+<div class="pp-demo-tabs" role="group" aria-label="Choose a typing condition">
+<button type="button" data-t="b1" aria-pressed="false">STAR, first block</button>
+<button type="button" data-t="b5" aria-pressed="true">STAR, last block</button>
+<button type="button" data-t="ph" aria-pressed="false">Smartphone</button>
+</div>
+<svg class="pp-demo-stage" viewBox="0 0 360 316" role="img" aria-label="Front view of two-thumb typing. With STAR, a QWERTY keyboard is overlaid on the sides of both index fingers and two thumbs, drawn as three tracked joints, tap the keys while a phrase appears in the text field. With the smartphone, the same keyboard is on a phone screen. Below, three bars race to type the same phrase at the measured pace of the first STAR block, the last STAR block and the smartphone.">
+<defs><clipPath id="st-clip"><rect x="0" y="0" width="360" height="204"/></clipPath></defs>
+<g clip-path="url(#st-clip)">
+<g id="st-skin"><rect class="st-skin" x="22" y="40" width="156" height="200" rx="40"/><rect class="st-skin" x="182" y="40" width="156" height="200" rx="40"/></g>
+<rect class="st-phone" id="st-phone" x="14" y="2" width="332" height="230" rx="20"/>
+<rect class="st-field" x="30" y="8" width="300" height="28" rx="5"/>
+<text class="st-txt" x="40" y="27"><tspan id="st-typed"></tspan><tspan class="st-caret">|</tspan></text>
+<g id="st-keys"></g>
+<g id="st-thumbs"></g>
+</g>
+<g id="st-race"></g>
+</svg>
+<div class="pp-demo-readout">
+<div><span class="pp-k">How it works</span><p class="pp-how" id="st-how"></p></div>
+<div class="pp-cost is-neutral"><span class="pp-k">Typing speed</span><b id="st-cost"></b><span class="st-sub" id="st-sub"></span><button type="button" class="pp-demo-play" id="st-play">Pause</button></div>
+</div>
+</div>
+<p class="pp-demo-note">The pace of each condition is set by its measured mean inter-key interval and key press duration, and the WPM values are measured means (10 participants). The phrase, key layout and thumb paths are illustrative; the three bars start together on the same phrase.</p>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("st");
+  if (!root) return;
+  function $(id) { return document.getElementById("st-" + id); }
+  function el(tag, a, parent) { var e = document.createElementNS(NS, tag), k; for (k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; }
+  var C = {
+    b1: { wpm: "17.4", iki: 805, kpd: 148, name: "STAR, first block", star: true, how: "Hands held as if gripping a phone, both thumbs tap a keyboard overlaid on the sides of the index fingers. This is the first of five blocks of ten phrases." },
+    b5: { wpm: "21.9", iki: 585, kpd: 132, name: "STAR, last block", star: true, how: "The fifth block, after about 30 minutes of practice: faster, with uncorrected errors still at 0.3%. The key under the hovering thumb lights up before the tap." },
+    ph: { wpm: "39.4", iki: 315, kpd: 84, name: "Smartphone", star: false, how: "The same people typing on a physical smartphone with its own keyboard layout: the skill STAR tries to reuse, and the speed it is compared against." }
+  };
+  var ORDER = ["b1", "b5", "ph"];
+  var P = "my watch fell in the water", N = P.length, LEAD = 600, TOTAL = LEAD + (N - 1) * 805 + 148 + 1800;
+  var ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"], X0 = [31, 46, 76], KEY = {}, keyList = [], kg = $("keys"), i, r;
+  for (r = 0; r < 3; r++) {
+    for (i = 0; i < ROWS[r].length; i++) {
+      var x = X0[r] + i * 30, y = 46 + r * 30;
+      var rc = el("rect", { "class": "st-key", x: x, y: y, width: 27, height: 26, rx: 4 }, kg);
+      el("text", { "class": "st-kl", x: x + 13.5, y: y + 18, "text-anchor": "middle" }, kg).textContent = ROWS[r].charAt(i);
+      KEY[ROWS[r].charAt(i)] = { x: x + 13.5, y: y + 13, el: rc };
+      keyList.push(KEY[ROWS[r].charAt(i)]);
+    }
+  }
+  KEY[" "] = { x: 181, y: 149, el: el("rect", { "class": "st-key", x: 106, y: 138, width: 150, height: 22, rx: 4 }, kg) };
+  keyList.push(KEY[" "]);
+  var EVH = { L: [], R: [] }, last = "R";
+  for (i = 0; i < N; i++) {
+    var ch = P.charAt(i), h = ch === " " ? (last === "L" ? "R" : "L") : (KEY[ch].x < 180 ? "L" : "R");
+    EVH[h].push({ i: i, k: KEY[ch] }); last = h;
+  }
+  var BASE = { L: [40, 228], R: [320, 228] }, REST = { L: [110, 184], R: [250, 184] }, TH = {};
+  ["L", "R"].forEach(function (s) {
+    var g = el("g", {}, $("thumbs"));
+    TH[s] = { line: el("polyline", { "class": "st-thumb" }, g), j0: el("circle", { "class": "st-joint", r: 5 }, g), j1: el("circle", { "class": "st-joint", r: 5 }, g), tip: el("circle", { "class": "st-tip", r: 6 }, g) };
+  });
+  var race = [];
+  ORDER.forEach(function (k, j) {
+    var y = 226 + j * 34, c = C[k];
+    var lab = el("text", { "class": "st-n", x: 10, y: y }, $("race"));
+    lab.textContent = c.name + " (" + c.iki + " ms per key)";
+    el("text", { "class": "st-n", x: 350, y: y, "text-anchor": "end" }, $("race")).textContent = c.wpm + " WPM";
+    el("rect", { "class": "st-track", x: 10, y: y + 6, width: 340, height: 10, rx: 3 }, $("race"));
+    race.push({ k: k, lab: lab, fill: el("rect", { "class": "st-fill", x: 10, y: y + 6, width: 0, height: 10, rx: 3 }, $("race")) });
+  });
+  function ease(q) { q = Math.max(0, Math.min(1, q)); return q * q * (3 - 2 * q); }
+  function count(c, t) { return t < LEAD ? 0 : Math.min(N, Math.floor((t - LEAD) / c.iki) + 1); }
+  function thumbAt(s, t, c) {
+    var list = EVH[s], e = -1, j, q;
+    for (j = 0; j < list.length; j++) if (LEAD + list[j].i * c.iki <= t) e = j;
+    if (e < 0) {
+      var k0 = list[0].k, tf = LEAD + list[0].i * c.iki;
+      q = ease((t - (tf - 0.6 * c.iki)) / (0.6 * c.iki));
+      return { x: REST[s][0] + (k0.x - REST[s][0]) * q, y: REST[s][1] + (k0.y - 10 - REST[s][1]) * q, press: null };
+    }
+    var te = LEAD + list[e].i * c.iki, ke = list[e].k;
+    if (t < te + c.kpd) return { x: ke.x, y: ke.y, press: ke };
+    if (e + 1 < list.length) {
+      var n = list[e + 1], tn = LEAD + n.i * c.iki;
+      q = ease((t - te - c.kpd) / (tn - te - c.kpd));
+      return { x: ke.x + (n.k.x - ke.x) * q, y: ke.y + (n.k.y - ke.y) * q - 10, press: null };
+    }
+    return { x: ke.x, y: ke.y - 10, press: null };
+  }
+  var cur = "b5";
+  function build() {
+    var c = C[cur];
+    $("how").textContent = c.how;
+    $("cost").textContent = c.wpm + " WPM";
+    $("sub").textContent = c.iki + " ms between keys, " + c.kpd + " ms per press";
+    $("skin").style.display = c.star ? "" : "none";
+    $("phone").style.display = c.star ? "none" : "";
+    race.forEach(function (rw) {
+      rw.lab.setAttribute("class", "st-n" + (rw.k === cur ? " is-on" : ""));
+      rw.fill.setAttribute("class", "st-fill" + (rw.k === cur ? " is-on" : ""));
+    });
+  }
+  function render(t) {
+    var c = C[cur];
+    $("typed").textContent = P.slice(0, count(c, t));
+    keyList.forEach(function (k) { k.el.setAttribute("class", "st-key"); });
+    ["L", "R"].forEach(function (s) {
+      var p = thumbAt(s, t, c), b = BASE[s], dx = p.x - b[0], dy = p.y - b[1], len = Math.sqrt(dx * dx + dy * dy) || 1, sg = s === "L" ? -1 : 1;
+      var mx = b[0] + dx * 0.5 - dy / len * 22 * sg, my = b[1] + dy * 0.5 + dx / len * 22 * sg, T = TH[s];
+      T.line.setAttribute("points", b[0] + "," + b[1] + " " + mx.toFixed(1) + "," + my.toFixed(1) + " " + p.x.toFixed(1) + "," + p.y.toFixed(1));
+      T.j0.setAttribute("cx", b[0]); T.j0.setAttribute("cy", b[1]);
+      T.j1.setAttribute("cx", mx.toFixed(1)); T.j1.setAttribute("cy", my.toFixed(1));
+      T.tip.setAttribute("cx", p.x.toFixed(1)); T.tip.setAttribute("cy", p.y.toFixed(1));
+      T.tip.setAttribute("class", "st-tip" + (p.press ? " is-down" : ""));
+      if (p.press) p.press.el.setAttribute("class", "st-key is-hit");
+      else if (c.star) {
+        var best = null, bd = 400;
+        keyList.forEach(function (k) { var d = (k.x - p.x) * (k.x - p.x) + (k.y - p.y - 10) * (k.y - p.y - 10); if (d < bd) { bd = d; best = k; } });
+        if (best) best.el.setAttribute("class", "st-key is-hover");
+      }
+    });
+    race.forEach(function (rw) { rw.fill.setAttribute("width", (340 * count(C[rw.k], t) / N).toFixed(1)); });
+  }
+  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = $("play");
+  function frame(now) {
+    if (t0 === null) t0 = now - tPaused;
+    render((now - t0) % TOTAL);
+    raf = requestAnimationFrame(frame);
+  }
+  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
+  function stop() {
+    if (raf === null) return;
+    cancelAnimationFrame(raf); raf = null;
+    if (t0 !== null) tPaused = (performance.now() - t0) % TOTAL;
+  }
+  function still() { tPaused = LEAD + 12 * C[cur].iki + 40; render(tPaused); }
+  function select(name) {
+    cur = name; build();
+    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-t") === name ? "true" : "false");
+    });
+    stop(); tPaused = 0;
+    if (playing) start(); else still();
+  }
+  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+    b.addEventListener("click", function () { select(b.getAttribute("data-t")); });
+  });
+  playBtn.addEventListener("click", function () {
+    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
+    if (playing) start(); else stop();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
+  }
+  build();
+  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { start(); }
+})();
+</script>

@@ -1,0 +1,210 @@
+<div class="pp-demo" id="tk">
+<style>
+#tk .tk-deck { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 2; }
+#tk .tk-key { fill: color-mix(in srgb, var(--global-text-color) 7%, var(--global-bg-color)); stroke: var(--global-divider-color); stroke-width: 1; }
+#tk .tk-key.is-hit { fill: var(--pp-mode); stroke: var(--pp-mode); }
+#tk .tk-pad { fill: color-mix(in srgb, var(--global-text-color) 5%, var(--global-bg-color)); stroke: var(--global-divider-color); stroke-width: 1.5; }
+#tk .tk-zone { fill: color-mix(in srgb, var(--global-theme-color) 10%, transparent); stroke: var(--global-theme-color); stroke-width: 1.5; stroke-dasharray: 5 4; }
+#tk .tk-hand rect, #tk .tk-hand circle { fill: color-mix(in srgb, var(--global-text-color) 16%, var(--global-bg-color)); stroke: var(--global-text-color); stroke-width: 1.6; }
+#tk .tk-hand.is-on rect, #tk .tk-hand.is-on circle { fill: color-mix(in srgb, var(--global-theme-color) 28%, var(--global-bg-color)); stroke: var(--global-theme-color); }
+#tk .tk-box { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 1.5; }
+#tk .tk-box.is-on { stroke: var(--global-theme-color); fill: color-mix(in srgb, var(--global-theme-color) 14%, var(--global-bg-color)); }
+#tk .tk-s { font-size: 12px; fill: var(--pp-muted); }
+#tk .tk-zl { font-size: 12px; fill: var(--global-theme-color); font-weight: 600; }
+#tk .tk-b { font-size: 14px; font-weight: 600; }
+#tk .tk-b.is-dim { fill: var(--pp-muted); font-weight: 400; }
+#tk .tk-track { fill: color-mix(in srgb, var(--global-text-color) 10%, transparent); }
+#tk .tk-fill { fill: var(--global-theme-color); }
+#tk .pp-demo-stage { max-height: 420px; }
+#tk .tk-sub { display: block; font-size: 0.8rem; color: var(--pp-muted); }
+</style>
+<div class="pp-demo-tabs" role="group" aria-label="Choose a posture or a keyboard shortcut">
+<button type="button" data-t="vdown" aria-pressed="true">Volume down</button>
+<button type="button" data-t="snip" aria-pressed="false">Snipping tool</button>
+<button type="button" data-t="car" aria-pressed="false">Turn car left</button>
+<button type="button" data-t="vup" aria-pressed="false">Volume up</button>
+<button type="button" data-t="key" aria-pressed="false">Keyboard shortcut</button>
+</div>
+<svg class="pp-demo-stage" viewBox="0 0 400 354" role="img" aria-label="Top view of a laptop keyboard and touchpad with two typing hands. With a posture selected, one hand leaves the keys and forms the posture on, beside or below the keyboard; boxes show what the recognizer sees and the command it triggers, and bars fill with the measured time into the command and back to typing. With the shortcut selected, the hands press a modifier and a letter key.">
+<rect class="tk-box" x="4" y="4" width="192" height="52" rx="8"/>
+<text class="tk-s" x="14" y="23">recognizer sees</text>
+<text class="tk-b" id="tk-cls" x="14" y="45"></text>
+<rect class="tk-box" id="tk-mbox" x="204" y="4" width="192" height="52" rx="8"/>
+<text class="tk-s" x="214" y="23">command</text>
+<text class="tk-b" id="tk-cmd" x="214" y="45"></text>
+<g transform="translate(0,58)">
+<rect class="tk-deck" x="10" y="10" width="380" height="252" rx="14"/>
+<text class="tk-s" x="22" y="26">webcam + mirror, 97.4% accurate</text>
+<g id="tk-keys"></g>
+<text class="tk-s" x="82" y="134" text-anchor="middle">ctrl</text>
+<rect class="tk-pad" x="150" y="170" width="100" height="76" rx="8"/>
+<rect class="tk-zone" id="tk-zone" x="0" y="0" width="0" height="0" rx="6"/>
+<text class="tk-zl" id="tk-zl"></text>
+<g id="tk-hands"></g>
+</g>
+<text class="tk-s" x="4" y="336">into the command</text>
+<text class="tk-b" id="tk-tin" x="196" y="336" text-anchor="end"></text>
+<rect class="tk-track" x="4" y="342" width="192" height="9" rx="3"/>
+<rect class="tk-fill" id="tk-fin" x="4" y="342" width="0" height="9" rx="3"/>
+<text class="tk-s" x="204" y="336">back to typing</text>
+<text class="tk-b" id="tk-tout" x="396" y="336" text-anchor="end"></text>
+<rect class="tk-track" x="204" y="342" width="192" height="9" rx="3"/>
+<rect class="tk-fill" id="tk-fout" x="204" y="342" width="0" height="9" rx="3"/>
+</svg>
+<div class="pp-demo-readout">
+<div><span class="pp-k">How it works</span><p class="pp-how" id="tk-how"></p></div>
+<div class="pp-cost"><span class="pp-k">Into the command</span><b id="tk-cost"></b><span class="tk-sub" id="tk-sub"></span><button type="button" class="pp-demo-play" id="tk-play">Pause</button></div>
+</div>
+</div>
+<p class="pp-demo-note">Times are the paper's measured means when coming from and returning to typing: "into the command" is the Transition-In time (prompt to the first recognized posture or first key press) and "back to typing" the Transition-Out time. The posture and command pairs are the paper's Figure 1 examples; hand shapes and the typing and hold phases are illustrative.</p>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("tk");
+  if (!root) return;
+  function el(tag, a, parent) {
+    var e = document.createElementNS(NS, tag), k;
+    for (k in a) e.setAttribute(k, a[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function $(id) { return document.getElementById("tk-" + id); }
+  var T = {
+    vdown: { side: "L", form: "open", sx: 0.45, surf: "beside", cmd: "Volume down", cls: "left, open, 90°, beside", how: "Turn the open left hand on its side (90°) beside the keyboard, thumb out. The webcam sees the posture through the mirror and lowers the volume. No key is pressed." },
+    snip: { side: "L", form: "open", sx: 1, surf: "on", cmd: "Snipping tool", cls: "left, open, 0°, on", how: "Lay the open left hand flat (0°) on the keys with the thumb out. The recognizer tells this posture apart from typing and opens a snipping tool." },
+    car: { side: "R", form: "fist", sx: 1, surf: "below", cmd: "Turn car left", cls: "right, closed, 0°, below", how: "Rest a closed right hand, thumb out, on the palm rest below the keyboard to steer the car in a racing game." },
+    vup: { side: "R", form: "open", sx: 0.45, surf: "beside", cmd: "Volume up", cls: "right, open, 90°, beside", how: "The mirror image of volume down: the open right hand on its side (90°) beside the keyboard raises the volume." },
+    key: { side: null, cmd: "Ctrl + letter", cls: "typing", how: "Press a modifier (Shift, Ctrl or Alt) and a letter, as prompted in the study. Getting started takes longer, but the hands are already home when it is done." }
+  };
+  var TIN = { p: 1165, k: 1803 }, TOUT = { p: 1148, k: 105 };
+  var HOME = { L: [126, 118], R: [274, 118] };
+  var POS = { beside: { L: [35, 96], R: [365, 96] }, on: { L: [146, 104], R: [254, 104] }, below: { L: [92, 208], R: [308, 208] } };
+  var ZONE = {
+    on: { L: [58, 30, 284, 116, 378, 26, "end", "on"], R: [58, 30, 284, 116, 378, 26, "end", "on"] },
+    beside: { L: [14, 30, 42, 116, 35, 160, "middle", "beside"], R: [344, 30, 42, 116, 365, 160, "middle", "beside"] },
+    below: { L: [16, 166, 128, 90, 22, 250, "start", "below"], R: [256, 166, 128, 90, 378, 250, "end", "below"] }
+  };
+  var kg = $("keys"), keys = [], i, r;
+  var rows = [[10, 62], [9, 76], [7, 90]];
+  for (r = 0; r < rows.length; r++) {
+    for (i = 0; i < rows[r][0]; i++) keys.push(el("rect", { "class": "tk-key", x: rows[r][1] + i * 28, y: 34 + r * 28, width: 24, height: 24, rx: 4 }, kg));
+  }
+  var ctrl = el("rect", { "class": "tk-key", x: 62, y: 118, width: 40, height: 24, rx: 4 }, kg);
+  [[106, 28], [138, 124], [266, 28], [298, 40]].forEach(function (b) { el("rect", { "class": "tk-key", x: b[0], y: 118, width: b[1], height: 24, rx: 4 }, kg); });
+  var letter = keys[21];
+  var hg = $("hands");
+  function makeHand() {
+    var g = el("g", { "class": "tk-hand" }, hg), f = [], j;
+    for (j = 0; j < 4; j++) f.push(el("rect", { x: -19 + j * 10.5, y: -36, width: 8, height: 24, rx: 4 }, g));
+    el("rect", { x: -22, y: -20, width: 44, height: 40, rx: 12 }, g);
+    var kn = el("g", {}, g);
+    for (j = 0; j < 4; j++) el("circle", { cx: -15 + j * 10, cy: -20, r: 5.5 }, kn);
+    var th = el("rect", { x: -4.5, y: -28, width: 9, height: 28, rx: 4.5 }, g);
+    return { g: g, f: f, kn: kn, th: th };
+  }
+  var H = { L: makeHand(), R: makeHand() };
+  function pose(h, xy, mirror, form, sx, on, tap) {
+    h.g.setAttribute("transform", "translate(" + xy[0].toFixed(1) + "," + xy[1].toFixed(1) + ") scale(" + (mirror ? -sx : sx).toFixed(2) + ",1)");
+    h.g.setAttribute("class", "tk-hand" + (on ? " is-on" : ""));
+    var fist = form === "fist";
+    h.kn.style.display = fist ? "" : "none";
+    h.f.forEach(function (rc, j) {
+      var len = form === "type" ? (tap === j ? 14 : 20) : 32;
+      rc.style.display = fist ? "none" : "";
+      rc.setAttribute("y", -16 - len); rc.setAttribute("height", len + 4);
+    });
+    h.th.setAttribute("transform", "translate(-18,6) rotate(" + (form === "type" ? -12 : -64) + ")");
+  }
+  function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+  function lerp(a, b, q) { return [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q]; }
+  function ease(q) { q = Math.max(0, Math.min(1, q)); return q * q * (3 - 2 * q); }
+  var cur = "vdown", steps = [], total = 0;
+  function build() {
+    var k = T[cur], s = k.side ? "p" : "k", z;
+    steps = [{ n: "type", d: 1500 }, { n: "in", d: TIN[s] }, { n: "hold", d: k.side ? 800 : 450 }, { n: "out", d: TOUT[s] }, { n: "type", d: 1000 }];
+    total = 0;
+    steps.forEach(function (st) { st.s = total; total += st.d; });
+    $("how").textContent = k.how;
+    $("cost").textContent = fmt(TIN[s]) + " ms";
+    $("sub").textContent = "back to typing: " + fmt(TOUT[s]) + " ms";
+    var zone = $("zone"), zl = $("zl");
+    zone.style.display = k.side ? "" : "none"; zl.textContent = "";
+    if (!k.side) return;
+    z = ZONE[k.surf][k.side];
+    zone.setAttribute("x", z[0]); zone.setAttribute("y", z[1]); zone.setAttribute("width", z[2]); zone.setAttribute("height", z[3]);
+    zl.setAttribute("x", z[4]); zl.setAttribute("y", z[5]); zl.setAttribute("text-anchor", z[6]); zl.textContent = z[7];
+  }
+  function render(t) {
+    var k = T[cur], idx = 0, j, p, s = k.side ? "p" : "k";
+    for (j = 0; j < steps.length; j++) if (t >= steps[j].s) idx = j;
+    p = Math.min(1, (t - steps[idx].s) / steps[idx].d);
+    var n = steps[idx].n, tick = Math.floor(t / 150), side = k.side;
+    var pos = { L: HOME.L, R: HOME.R }, form = { L: "type", R: "type" }, sx = { L: 1, R: 1 }, on = false, cls = "typing", q;
+    if (side) {
+      q = n === "in" ? p : n === "hold" ? 1 : n === "out" ? 1 - p : 0;
+      pos[side] = lerp(HOME[side], POS[k.surf][side], ease(q / 0.6));
+      if (q > 0.6) { form[side] = k.form; sx[side] = 1 + (k.sx - 1) * ease((q - 0.6) / 0.4); }
+      on = n === "hold";
+      if (n === "in") cls = p < 0.2 ? "typing" : "non-typing";
+      else if (n === "hold") cls = k.cls;
+      else if (n === "out") cls = p < 0.15 ? k.cls : p < 0.85 ? "non-typing" : "typing";
+    } else {
+      q = n === "in" ? ease((p - 0.65) / 0.35) : n === "hold" ? 1 : n === "out" ? 1 - p : 0;
+      pos.L = lerp(HOME.L, [114, 124], q);
+    }
+    var typing = n === "type";
+    pose(H.L, pos.L, true, form.L, sx.L, on && side === "L", typing && tick % 2 === 0 ? (tick >> 1) % 4 : -1);
+    pose(H.R, pos.R, false, form.R, sx.R, on && side === "R", typing && tick % 2 === 1 ? (tick >> 1) % 4 : -1);
+    keys.forEach(function (kk) { kk.setAttribute("class", "tk-key"); });
+    ctrl.setAttribute("class", "tk-key");
+    if (typing) keys[(tick * 7) % 26].setAttribute("class", "tk-key is-hit");
+    if (!side && n === "hold") { ctrl.setAttribute("class", "tk-key is-hit"); letter.setAttribute("class", "tk-key is-hit"); }
+    $("cls").textContent = cls;
+    var cmd = $("cmd");
+    cmd.textContent = idx >= 1 && idx <= 3 ? k.cmd : "";
+    cmd.setAttribute("class", "tk-b" + (idx === 1 ? " is-dim" : ""));
+    $("mbox").setAttribute("class", "tk-box" + (n === "hold" ? " is-on" : ""));
+    var tin = idx === 1 ? p * TIN[s] : idx > 1 ? TIN[s] : 0;
+    var tout = idx === 3 ? p * TOUT[s] : idx > 3 ? TOUT[s] : 0;
+    $("fin").setAttribute("width", (192 * tin / 2000).toFixed(1));
+    $("fout").setAttribute("width", (192 * tout / 2000).toFixed(1));
+    $("tin").textContent = tin > 0 ? fmt(tin) + " ms" : "";
+    $("tout").textContent = tout > 0 ? fmt(tout) + " ms" : "";
+  }
+  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = $("play");
+  function frame(now) {
+    if (t0 === null) t0 = now - tPaused;
+    render((now - t0) % total);
+    raf = requestAnimationFrame(frame);
+  }
+  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
+  function stop() {
+    if (raf === null) return;
+    cancelAnimationFrame(raf); raf = null;
+    if (t0 !== null) tPaused = (performance.now() - t0) % total;
+  }
+  function still() { tPaused = steps[2].s + 200; render(tPaused); }
+  function select(name) {
+    cur = name; build();
+    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-t") === name ? "true" : "false");
+    });
+    stop(); tPaused = 0;
+    if (playing) start(); else still();
+  }
+  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+    b.addEventListener("click", function () { select(b.getAttribute("data-t")); });
+  });
+  playBtn.addEventListener("click", function () {
+    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
+    if (playing) start(); else stop();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
+  }
+  build();
+  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { start(); render(0); }
+})();
+</script>

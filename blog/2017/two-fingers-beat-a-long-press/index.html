@@ -232,22 +232,26 @@
 
 <p class="pp-lede">Touch interfaces need modes: the same stroke might draw, pan, select or open a menu. We asked 36 people to switch modes on a tablet with six techniques, using the task from Li et al.'s pen study so that touch and pen could be compared directly.</p>
 
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="ppd">
 <style>
-#ppd .d-screen { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 2; }
 #ppd .d-tgt { fill: var(--pp-default); }
 #ppd .d-tgt.is-mode { fill: var(--pp-mode); }
 #ppd .d-arrow { stroke: #fff; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-#ppd .d-trail { stroke: color-mix(in srgb, var(--global-text-color) 65%, transparent); stroke-width: 4; stroke-linecap: round; }
-#ppd .d-trail.is-mode { stroke: var(--pp-mode); }
-#ppd .d-finger, #ppd .d-knuckle, #ppd .d-f2, #ppd .d-thumb, #ppd .d-hand { fill: color-mix(in srgb, var(--global-text-color) 18%, transparent); stroke: var(--global-text-color); stroke-width: 2; }
-#ppd .is-up .d-finger { fill: none; stroke-dasharray: 4 4; opacity: 0.55; }
-#ppd .is-mode .d-finger, #ppd .is-mode .d-knuckle, #ppd .is-mode .d-f2 { stroke: var(--pp-mode); }
-#ppd .d-ring { fill: none; stroke: var(--pp-mode); stroke-width: 4; }
-#ppd .d-tag { fill: var(--pp-mode); font-weight: 600; font-size: 15px; }
+#ppd .d-led { fill: none; stroke: var(--pp-muted); stroke-width: 1.5; }
+#ppd .d-led.is-on { fill: var(--pp-mode); stroke: var(--pp-mode); }
+#ppd .d-ink { fill: none; stroke: color-mix(in srgb, var(--global-text-color) 75%, transparent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+#ppd .d-ink.is-mode { stroke: color-mix(in srgb, var(--pp-mode) 72%, #000); }
+#ppd .d-ring { fill: none; stroke: var(--pp-mode); stroke-width: 4; stroke-linecap: round; }
+#ppd .d-halo { fill: var(--pp-mode); }
+#ppd .d-rip { fill: none; stroke: var(--global-text-color); stroke-width: 2; }
+#ppd .d-tag { fill: var(--pp-mode); font-weight: 600; font-size: 17px; }
 #ppd .d-btn { fill: color-mix(in srgb, var(--global-text-color) 8%, transparent); stroke: var(--global-divider-color); stroke-width: 2; }
 #ppd .d-btn.is-on { fill: var(--pp-mode); stroke: var(--pp-mode); }
-#ppd .d-small { font-size: 12px; fill: var(--pp-muted); }
+#ppd .d-small { font-size: 14px; fill: var(--pp-muted); }
+#ppd .d-btn.is-on + .d-small { fill: #fff; }
 </style>
 <div class="pp-demo-tabs" role="group" aria-label="Choose a technique">
 <button type="button" data-t="two" aria-pressed="true">Two fingers</button>
@@ -257,33 +261,19 @@
 <button type="button" data-t="hard" aria-pressed="false">Hard press</button>
 <button type="button" data-t="long" aria-pressed="false">Long press</button>
 </div>
-<svg class="pp-demo-stage" viewbox="40 30 640 176" role="img" aria-label="Animated compound task on a tablet: a finger crosses five targets left to right; grey targets with normal touch, red targets with the selected mode-switching technique.">
-<rect class="d-screen" x="50" y="40" width="620" height="156" rx="16"></rect>
-<g id="ppd-btn" style="display:none"><rect class="d-btn" x="60" y="150" width="62" height="36" rx="7"></rect><text class="d-small" x="91" y="173" text-anchor="middle">mode</text><circle class="d-hand" cx="91" cy="168" r="12" style="display:none"></circle></g>
-<g id="ppd-tgts"></g>
-<g id="ppd-trails"></g>
-<g id="ppd-tags"></g>
-<g id="ppd-f" class="is-up">
-<circle class="d-ring" r="25" style="display:none"></circle>
-<circle class="d-finger" r="15"></circle>
-<rect class="d-knuckle" x="-17" y="-13" width="34" height="26" rx="9" style="display:none"></rect>
-<circle class="d-f2" r="13" style="display:none"></circle>
-<circle class="d-thumb" r="8" style="display:none"></circle>
-</g>
-</svg>
+<svg class="pp-demo-stage" viewbox="0 0 720 336" role="img" aria-label="Animated compound task on a tablet, seen from above: a hand draws a stroke through five targets left to right; grey targets with a normal touch, red targets with the selected mode-switching technique. A small circle in the top-left corner turns red while the mode is engaged."></svg>
 <div class="pp-demo-readout">
 <div>
-<span class="pp-k">How it works</span><p class="pp-how" id="ppd-how"></p>
+<span class="pp-k">How it works</span><p class="pp-how"></p>
 </div>
 <div class="pp-cost">
-<span class="pp-k">Mode-switch time</span><b id="ppd-cost"></b><button type="button" class="pp-demo-play" id="ppd-play">Pause</button>
+<span class="pp-k">Mode-switch time</span><b></b><button type="button" class="pp-demo-play">Pause</button>
 </div>
 </div>
 </div>
 <p class="pp-demo-note">One compound trial, played in real time. The pause at each red target is the technique's measured mean mode-switch time; the rest of the motion is illustrative.</p>
 <script>
-(function () {
-  var NS = "http://www.w3.org/2000/svg";
+(window.PPDQ = window.PPDQ || []).push(function (P, d3) {
   var root = document.getElementById("ppd");
   if (!root) return;
   var T = {
@@ -294,138 +284,105 @@
     hard: { cost: 568, when: "touch", how: "Press harder than a per-user threshold right after touch down." },
     long: { cost: 1244, when: "touch", how: "Hold still for 500 ms after touch down, wait for the feedback, then move. People took another 238 ms to react." }
   };
-  var C = [140, 255, 370, 485, 600], Y = 106, HALF = 52, X0 = 70;
-  var tg = document.getElementById("ppd-tgts"), tr = document.getElementById("ppd-trails"), tagG = document.getElementById("ppd-tags");
-  var trails = [], tags = [];
-  C.forEach(function (cx, i) {
-    var red = i % 2 === 1;
-    var r = document.createElementNS(NS, "rect");
-    r.setAttribute("class", "d-tgt" + (red ? " is-mode" : ""));
-    r.setAttribute("x", cx - 29); r.setAttribute("y", Y - 32); r.setAttribute("width", 58); r.setAttribute("height", 64); r.setAttribute("rx", 4);
-    tg.appendChild(r);
-    var a = document.createElementNS(NS, "path");
-    a.setAttribute("class", "d-arrow");
-    a.setAttribute("d", "M" + (cx - 13) + "," + Y + " L" + (cx + 13) + "," + Y + " M" + (cx + 5) + "," + (Y - 8) + " L" + (cx + 13) + "," + Y + " L" + (cx + 5) + "," + (Y + 8));
-    tg.appendChild(a);
-    var l = document.createElementNS(NS, "line");
-    l.setAttribute("class", "d-trail" + (red ? " is-mode" : ""));
-    l.setAttribute("y1", Y); l.setAttribute("y2", Y);
-    tr.appendChild(l); trails.push(l);
-    var t = document.createElementNS(NS, "text");
-    t.setAttribute("class", "d-tag"); t.setAttribute("x", cx); t.setAttribute("y", Y - 46); t.setAttribute("text-anchor", "middle");
-    tagG.appendChild(t); tags.push(t);
-  });
-  var f = document.getElementById("ppd-f");
-  var finger = f.querySelector(".d-finger"), knuckle = f.querySelector(".d-knuckle"), f2 = f.querySelector(".d-f2"),
-      thumb = f.querySelector(".d-thumb"), ring = f.querySelector(".d-ring");
-  var btnG = document.getElementById("ppd-btn"), btn = btnG.querySelector(".d-btn"), hand = btnG.querySelector(".d-hand");
-  var RING = 2 * Math.PI * 25;
-  ring.setAttribute("stroke-dasharray", RING.toFixed(1));
+  var C = [150, 260, 370, 480, 590], Y = 104, HALF = 50, HOME = [70, 150], ELBOW = [560, 1050];
+  var svg = d3.select(root).select("svg"), D = P.defs(svg);
+  var app = P.tablet(svg, D, { x: 24, y: 14, w: 672, h: 300 }).g;
+  // A drawn stroke is never perfectly straight.
+  function wob(i, x) { return Y + 1.8 * Math.sin(x * 0.045 + i * 1.7) + 0.8 * Math.sin(x * 0.12 + i); }
+  function cls(base) { return function (c, i) { return base + (i % 2 ? " is-mode" : ""); }; }
+  var btnG = app.append("g");
+  var btn = btnG.append("rect").attr("class", "d-btn").attr("x", 46).attr("y", 250).attr("width", 104).attr("height", 40).attr("rx", 8);
+  btnG.append("text").attr("class", "d-small").attr("x", 118).attr("y", 275).attr("text-anchor", "middle").text("mode");
+  var tgt = app.append("g").selectAll("g").data(C).enter().append("g");
+  tgt.append("rect").attr("class", cls("d-tgt")).attr("x", function (c) { return c - 29; }).attr("y", Y - 32).attr("width", 58).attr("height", 64).attr("rx", 5);
+  tgt.append("path").attr("class", cls("d-arrow")).attr("d", function (c) { return "M" + (c - 13) + "," + Y + "h26m-8,-8l8,8l-8,8"; });
+  var ink = app.append("g").selectAll("path").data(C).enter().append("path").attr("class", cls("d-ink"));
+  var tags = app.append("g").selectAll("text").data(C).enter().append("text").attr("class", "d-tag").attr("text-anchor", "middle")
+    .attr("x", function (c) { return c; }).attr("y", Y - 46);
+  // The study display showed a small circle in the top-left corner that turned red while the mode was engaged.
+  var led = app.append("circle").attr("class", "d-led").attr("cx", 56).attr("cy", 46).attr("r", 6);
+  var RING = 2 * Math.PI * 27;
+  var halo = app.append("circle").attr("class", "d-halo"), rip = app.append("circle").attr("class", "d-rip"),
+      ring = app.append("circle").attr("class", "d-ring").attr("r", 27).attr("stroke-dasharray", RING.toFixed(1));
+  var hands = svg.append("g"), left = P.hand(hands, D, { left: true }), right = P.hand(hands, D);
+  var line = d3.line().curve(d3.curveCatmullRom);
   var tech = "two", steps = [], total = 0;
   function build() {
-    var k = T[tech], x = X0;
+    var k = T[tech], x = HOME[0], y = HOME[1];
     steps = []; total = 0;
     function add(s) { s.start = total; total += s.d; steps.push(s); }
     C.forEach(function (cx, i) {
       var red = i % 2 === 1, s = cx - HALF, e = cx + HALF;
-      add({ k: "hover", from: x, to: s, d: 380 });
+      add({ k: "hover", red: red, prevRed: i > 0 && !red, x0: x, y0: y, x1: s, y1: wob(i, s), d: i ? 380 : 600 });
       if (red && k.when === "air") add({ k: "engage", i: i, d: k.cost });
-      add({ k: "down", i: i, d: 80 });
+      add({ k: "down", d: 90 });
       if (red && k.when === "touch") add({ k: "engage", i: i, d: k.cost });
-      add({ k: "drag", i: i, from: s, to: e, d: 520 });
-      add({ k: "up", i: i, d: 80 });
-      x = e;
+      add({ k: "drag", i: i, red: red, from: s, to: e, d: 520 });
+      add({ k: "up", d: 90 });
+      x = e; y = wob(i, e);
     });
-    add({ k: "rest", d: 1300 });
-    document.getElementById("ppd-how").textContent = k.how;
-    document.getElementById("ppd-cost").textContent = k.cost.toLocaleString("en-US") + " ms";
-    tags.forEach(function (t, i) { t.textContent = i % 2 === 1 ? "+" + k.cost + " ms" : ""; });
+    add({ k: "rest", x0: x, y0: y, d: 1300 });
+    root.querySelector(".pp-how").textContent = k.how;
+    root.querySelector(".pp-cost b").textContent = k.cost.toLocaleString("en-US") + " ms";
+    tags.text(function (c, i) { return i % 2 ? "+" + k.cost + " ms" : ""; });
   }
   function render(t) {
-    var fx = X0, down = false, eng = -1, ef = 0, len = [0, 0, 0, 0, 0], tagOn = -1, j, s, p;
+    var k = T[tech], x = HOME[0], y = HOME[1], lift = 1, m = 0, f = 0, ef = 0, inEng = false, len = [0, 0, 0, 0, 0],
+        tagOn = -1, td = -1e9, tx = 0, ty = 0, engd = false, j, s, p, q;
     for (j = 0; j < steps.length; j++) {
       s = steps[j];
       if (t < s.start) break;
-      p = Math.min(1, (t - s.start) / s.d);
-      if (s.k === "hover") fx = s.from + (s.to - s.from) * p;
-      else if (s.k === "down") down = true;
-      else if (s.k === "engage") { eng = s.i; ef = p; tagOn = s.i; }
-      else if (s.k === "drag") { fx = s.from + (s.to - s.from) * p; len[s.i] = (s.to - s.from) * p; if (s.i % 2 === 1 && eng === s.i) tagOn = s.i; }
-      else if (s.k === "up") { if (p >= 0.5) { down = false; if (eng === s.i) eng = -1; tagOn = -1; } }
+      p = Math.min(1, (t - s.start) / s.d); q = P.minJerk(p); inEng = false;
+      if (s.k === "hover") {
+        x = P.lerp(s.x0, s.x1, q); y = P.lerp(s.y0, s.y1, q); lift = 1; f = 0; engd = false;
+        if (s.prevRed) m = 1 - q;
+        if (s.red && tech === "two") m = q;
+      } else if (s.k === "engage") {
+        ef = p; tagOn = s.i; inEng = p < 1; engd = k.when === "air" ? p > 0.7 : p >= 1;
+        m = tech === "two" ? 1 : P.minJerk(p * (k.when === "air" ? 1.6 : 1.3)); f = m;
+      } else if (s.k === "down") {
+        lift = 1 - q;
+        if (p >= 1) { td = s.start + s.d; tx = x; ty = y; }
+      } else if (s.k === "drag") {
+        x = P.lerp(s.from, s.to, q); y = wob(s.i, x); len[s.i] = x - s.from; lift = 0;
+        if (s.red) { tagOn = s.i; m = 1; f = 0.45; engd = true; }
+      } else if (s.k === "up") {
+        lift = q; f = 0.45 * (1 - q);
+        if (p > 0.5) { tagOn = -1; engd = false; }
+      } else { x = P.lerp(s.x0, HOME[0], q); y = P.lerp(s.y0, HOME[1], q); }
       if (p < 1) break;
     }
-    var fade = 1, last = steps[steps.length - 1];
-    if (t > last.start + last.d - 350) fade = Math.max(0, (last.start + last.d - t) / 350);
-    trails.forEach(function (l, i) {
-      var x1 = C[i] - HALF;
-      l.setAttribute("x1", x1); l.setAttribute("x2", x1 + len[i]);
-      l.style.opacity = len[i] > 0 ? fade : 0;
-    });
-    tags.forEach(function (tt, i) { tt.style.opacity = tagOn === i ? 1 : 0; });
-    var on = eng >= 0;
-    f.setAttribute("transform", "translate(" + fx.toFixed(1) + "," + Y + ")");
-    f.setAttribute("class", (down ? "is-down" : "is-up") + (on ? " is-mode" : ""));
-    finger.style.display = "";
-    knuckle.style.display = "none"; f2.style.display = "none"; thumb.style.display = "none"; ring.style.display = "none";
-    finger.setAttribute("r", 15); finger.setAttribute("cy", 0); finger.style.fill = "";
-    btnG.style.display = tech === "nonpref" ? "" : "none";
-    btn.setAttribute("class", "d-btn" + (on && tech === "nonpref" ? " is-on" : ""));
-    hand.style.display = on && tech === "nonpref" ? "" : "none";
-    if (!on) return;
-    if (tech === "two") {
-      var sep = 15 * Math.min(1, ef * 3);
-      finger.setAttribute("cy", -sep); f2.style.display = ""; f2.setAttribute("cy", sep); f2.setAttribute("r", 13);
-    } else if (tech === "thumb") {
-      thumb.style.display = ""; thumb.setAttribute("cx", -15); thumb.setAttribute("cy", -17);
-    } else if (tech === "knuckle") {
-      finger.style.display = "none"; knuckle.style.display = "";
-    } else if (tech === "hard") {
-      finger.setAttribute("r", 15 + 7 * Math.min(1, ef * 1.5)); finger.style.fill = "color-mix(in srgb, var(--pp-mode) 35%, transparent)";
-    } else if (tech === "long") {
-      ring.style.display = "";
-      var held = Math.min(1, (ef * T.long.cost) / 500);
-      ring.setAttribute("stroke-dashoffset", (RING * (1 - held)).toFixed(1));
-    }
+    var last = steps[steps.length - 1], fade = P.clamp((last.start + last.d - t) / 350);
+    ink.attr("d", function (c, i) {
+      if (len[i] <= 0) return null;
+      var pts = [], x0 = c - HALF, dx;
+      for (dx = 0; dx < len[i]; dx += 6) pts.push([x0 + dx, wob(i, x0 + dx)]);
+      pts.push([x0 + len[i], wob(i, x0 + len[i])]);
+      return line(pts);
+    }).style("opacity", fade);
+    tags.style("opacity", function (c, i) { return tagOn === i ? 1 : 0; });
+    led.classed("is-on", engd);
+    // A hovering hand is never perfectly still.
+    x += 0.6 * lift * Math.sin(t * 0.011); y += 0.6 * lift * Math.sin(t * 0.017 + 1);
+    right.set({ x: x, y: y, rot: Math.atan2(x - ELBOW[0], ELBOW[1] - y) * 180 / Math.PI, lift: lift,
+      mid: tech === "two" ? m : 0, curl: tech === "knuckle" ? m : 0, thumb: tech === "thumb" ? m : 0, press: tech === "hard" ? f : 0 });
+    var np = tech === "nonpref", lm = np ? m : 0, held = Math.min(1, ef * k.cost / 500), ra = (t - td) / 380;
+    btnG.style("display", np ? null : "none"); left.g.style("display", np ? null : "none");
+    btn.classed("is-on", lm > 0.9);
+    if (np) left.set({ x: P.lerp(66, 74, lm), y: P.lerp(288, 272, lm), rot: 12, lift: 1 - lm });
+    halo.attr("cx", x).attr("cy", y).attr("r", 14 + 16 * f).style("opacity", tech === "hard" ? 0.35 * f : 0);
+    rip.attr("cx", tx).attr("cy", ty).attr("r", 12 + 26 * P.clamp(ra)).style("opacity", ra >= 0 && ra < 1 ? 0.45 * (1 - ra) : 0);
+    ring.attr("transform", "translate(" + x + "," + y + ")rotate(-90)").attr("stroke-dashoffset", RING * (1 - held))
+      .style("opacity", tech === "long" && inEng ? 1 : 0)
+      .style("fill", held >= 1 ? "color-mix(in srgb, var(--pp-mode) 25%, transparent)" : null);
   }
-  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var playBtn = document.getElementById("ppd-play");
-  function frame(now) {
-    if (t0 === null) t0 = now - tPaused;
-    render((now - t0) % total);
-    raf = requestAnimationFrame(frame);
-  }
-  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
-  function stop() {
-    if (raf === null) return;
-    cancelAnimationFrame(raf); raf = null;
-    if (t0 !== null) tPaused = (performance.now() - t0) % total;
-  }
-  function still() {
-    var s, j; for (j = 0; j < steps.length; j++) { s = steps[j]; if (s.k === "drag" && s.i === 1) break; }
-    tPaused = s.start + s.d * 0.5; render(tPaused);
-  }
-  function select(name) {
-    tech = name; build();
-    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-t") === name ? "true" : "false");
-    });
-    stop(); tPaused = 0;
-    if (playing) start(); else still();
-  }
-  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-    b.addEventListener("click", function () { select(b.getAttribute("data-t")); });
-  });
-  playBtn.addEventListener("click", function () {
-    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
-    if (playing) start(); else stop();
-  });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
-  }
-  build();
-  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { start(); }
-})();
+  var L = P.loop(root, { btn: root.querySelector(".pp-demo-play"), total: function () { return total; }, render: render,
+    still: function () {
+      var j; for (j = 0; j < steps.length; j++) if (steps[j].k === "drag" && steps[j].i === 1) break;
+      return steps[j].start + 260;
+    } });
+  P.tabs(root, function (name) { tech = name; build(); L.restart(); });
+});
 </script>
 
 <p>Each participant made 1,080 crossings with every technique in turn. Half sat with the tablet flat on a desk; half stood and held it on the forearm.</p>

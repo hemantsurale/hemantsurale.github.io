@@ -236,11 +236,15 @@
 
 <p class="pp-lede">Sharing AR with a friend today often means sending a pre-recorded video with effects on top, without knowing where they are. ARcall instead lets a friend on a phone see a smartglasses wearer's view, place AR content directly into it and talk, in short sessions the wearer controls.</p>
 
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="arc">
 <style>
 #arc .pp-demo-stage { max-height: 380px; }
 #arc .a-send { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pp-muted); align-self: center; margin-right: 0.15rem; }
-#arc .a-phone { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2.5; }
+#arc .a-phone { fill: #17181c; stroke: #000; stroke-width: 1.5; }
+#arc .a-scr { fill: var(--global-bg-color); }
 #arc .a-view { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2; }
 #arc .a-sky { fill: color-mix(in srgb, var(--global-theme-color) 10%, var(--global-bg-color)); }
 #arc .a-ground { fill: color-mix(in srgb, var(--global-text-color) 10%, var(--global-bg-color)); }
@@ -279,13 +283,15 @@
 <button type="button" data-i="snow" aria-pressed="false">Snow</button>
 </div>
 <svg class="pp-demo-stage" viewbox="0 0 400 236" role="img" aria-label="Left: the Friend's phone, showing the Wearer's live view with a carousel of AR items below. Right: the Wearer's view through the smartglasses, with a smaller dashed area for the glasses display. AR content sent from the phone appears in the middle of the glasses display; snow fills the phone's view edge to edge but only the display area in the glasses.">
-<defs><clippath id="arc-cv"><rect x="138" y="8" width="254" height="200" rx="6"></rect></clippath></defs>
+<defs><clippath id="arc-cv"><rect x="138" y="8" width="254" height="200" rx="6"></rect></clippath><clippath id="arc-pc"><rect x="14" y="12" width="108" height="192" rx="10"></rect></clippath></defs>
 <rect class="a-phone" x="10" y="8" width="116" height="200" rx="14"></rect>
+<rect class="a-scr" x="14" y="12" width="108" height="192" rx="10"></rect>
 <text class="a-t" id="arc-timer" x="20" y="34"></text>
 <g id="arc-mic"><circle class="a-chip" cx="110" cy="29" r="9"></circle><rect class="a-ar" x="107.5" y="23" width="5" height="9" rx="2.5"></rect><path class="a-str" d="M105,29 Q110,37 115,29 M110,34 V37" fill="none"></path></g>
 <g id="arc-feed" transform="translate(16,44) scale(0.4094) translate(-138,-8)"></g>
 <g id="arc-inv"><rect class="a-card" x="18" y="56" width="100" height="70" rx="6"></rect><text class="a-t" id="arc-invt" x="68" y="78" text-anchor="middle"></text><rect class="a-btn" x="24" y="92" width="88" height="22" rx="11"></rect><text class="a-btnt" id="arc-invb" x="68" y="107"></text></g>
 <g id="arc-car"></g>
+<g id="arc-fg" clip-path="url(#arc-pc)"></g>
 <g id="arc-wear"></g>
 <rect class="a-view" x="138" y="8" width="254" height="200" rx="6" fill="none" style="fill:none"></rect>
 <g id="arc-bf"><rect class="a-bub" x="64" y="132" width="60" height="22" rx="11"></rect><text class="a-bubt" x="94" y="147">Hahaha!</text></g>
@@ -307,7 +313,7 @@
 </div>
 <p class="pp-demo-note">A walkthrough of one ARcall drop-in. The setting ranges, the one-minute drop-in and the 30-second extension are from the paper, as are the two kinds of AR content (3D objects in the middle of the display, particles over the whole display); the scene, the countdown between steps and the drawings are illustrative.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("arc");
   if (!root) return;
@@ -374,6 +380,7 @@
     { n: "Drop-In ends", t: "When the countdown ends, so do the video and the call. The Friend can drop in again at any time until the session expires." }
   ];
   var DUR = 6500, STILL = 2600, k = 0, tStep = 0, clock = 0, item = "dragon";
+  var finger = PP.hand(d3.select($("arc-fg")), PP.defs(d3.select(root).select("svg")));
   function draw() {
     var st = STEPS[k], live = k >= 1 && k <= 4, showIt = k >= 2 && k <= 4 && tStep > 500, i;
     var pan = 10 * Math.sin(clock / 1400), flap = 0.35 + 0.65 * Math.abs(Math.cos(clock / 170)), bob = 4 * Math.sin(clock / 450);
@@ -388,6 +395,10 @@
       if (showIt && item === "snow") for (i = 0; i < v.sn.d.length; i++) { var d = v.sn.d[i]; d.e.setAttribute("cy", (v.sn.y + (d.y0 + clock * d.s) % v.sn.h).toFixed(1)); }
     });
     chips.forEach(function (c, i) { c.setAttribute("class", "a-chip" + (showIt && KINDS[i] === item ? " is-on" : "")); });
+    // The Friend's finger taps the chosen item; the content appears as the tap lands.
+    var lf = Math.min(1, Math.abs(tStep - 500) / 450);
+    finger.g.style("display", (k === 2 || k === 3) && tStep < 1500 ? null : "none");
+    finger.set({ x: 30 + KINDS.indexOf(item) * 27, y: 178 + 12 * lf, s: 0.3, lift: lf, rot: -10 });
     $("arc-feed").style.display = live ? "" : "none";
     $("arc-inv").style.display = live ? "none" : "";
     $("arc-invt").textContent = k === 0 ? "ARcall invite" : "Drop-in ended";
@@ -415,10 +426,9 @@
     tStep += dt; clock += dt;
     if (tStep >= DUR) go(k + 1, false);
     draw();
-    raf = requestAnimationFrame(loop);
   }
-  function kick() { if (raf === null && visible && playing) { last = null; raf = requestAnimationFrame(loop); } }
-  function halt() { if (raf !== null) { cancelAnimationFrame(raf); raf = null; last = null; } }
+  function kick() { if (raf === null && visible && playing) { last = null; raf = d3.timer(loop); } }
+  function halt() { if (raf !== null) { raf.stop(); raf = null; last = null; } }
   function go(n, user) {
     k = (n + STEPS.length) % STEPS.length;
     if (STEPS[k].it) item = STEPS[k].it;
@@ -442,8 +452,11 @@
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) kick(); else halt(); }).observe(root);
   }
-  if (reduce) { playBtn.textContent = "Play"; go(2, false); } else { go(0, false); kick(); }
-})();
+  // ?step=N opens a given step, paused.
+  var qs = /[?&]step=(\d+)/.exec(location.search);
+  if (qs) { go(+qs[1], true); tStep = 560; draw(); }
+  else if (reduce) { playBtn.textContent = "Play"; go(2, false); } else { go(0, false); kick(); }
+});
 </script>
 
 <p>We built ARcall on Snap’s 4th generation AR Spectacles (2021) and tried it with 14 people who came as 7 pairs of friends: the Wearer walked outside while the Friend stayed in a conference room.</p>

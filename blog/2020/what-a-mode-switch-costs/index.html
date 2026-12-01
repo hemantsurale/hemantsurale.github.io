@@ -223,6 +223,9 @@
 
 <p class="pp-lede">Most interfaces have modes: the same touch or hand movement can draw, pan or select depending on the current mode, and anyone who has typed a password with CAPS LOCK on knows what a mode error feels like. My thesis measures how much a mode switch costs on touchscreens and with bare hands in VR, combines the two kinds of input in one VR application, and then asks what a mode is.</p>
 
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="tmap">
 <style>
 #tmap .pp-demo-stage { max-height: 380px; }
@@ -236,10 +239,10 @@
 #tmap .m-ic { fill: none; stroke: var(--pp-muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #tmap .m-node.is-on .m-ic { stroke: var(--global-text-color); }
 #tmap .m-dot { fill: var(--pp-muted); }
-#tmap .m-hand rect { fill: var(--pp-muted); }
-#tmap .m-hand polyline { fill: none; stroke: var(--pp-muted); stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; }
-#tmap .m-node.is-on .m-hand rect { fill: var(--global-text-color); }
-#tmap .m-node.is-on .m-hand polyline { stroke: var(--global-text-color); }
+#tmap .m-hand rect { fill: #c9a084; }
+#tmap .m-hand polyline { fill: none; stroke: #c9a084; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; }
+#tmap .m-node.is-on .m-hand rect { fill: #e1ad89; }
+#tmap .m-node.is-on .m-hand polyline { stroke: #e1ad89; }
 #tmap .m-node.is-on .m-dot { fill: var(--global-theme-color); }
 #tmap .m-mode { stroke: var(--pp-mode); }
 #tmap .m-node.is-on .m-mode { stroke: var(--pp-mode); }
@@ -322,7 +325,7 @@
 </div>
 <p class="pp-demo-note">Click a study, or let the tour step through them. All numbers are from the thesis; chapters 3 to 5 each have their own post with an interactive demo of the task.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var root = document.getElementById("tmap");
   if (!root) return;
   var C = {
@@ -336,25 +339,28 @@
   var playBtn = document.getElementById("tmap-play");
   function each(sel, fn) { Array.prototype.forEach.call(root.querySelectorAll(sel), fn); }
   function txt(id, v) { document.getElementById("tmap-" + id).textContent = v; }
+  var nodes = d3.select(root).selectAll(".m-node"), arrows = d3.select(root).selectAll(".m-arr"), tabsel = d3.select(root).selectAll(".pp-demo-tabs button");
   function show(id) {
-    var c = C[id], url = "#";
+    var c = C[id], was = cur;
     cur = id;
-    each(".pp-demo-tabs button", function (b) {
-      var on = b.getAttribute("data-t") === id;
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-      if (on) url = b.getAttribute("data-url");
-    });
-    each(".m-node", function (n) { n.setAttribute("class", "m-node" + (n.getAttribute("data-t") === id ? " is-on" : "")); });
-    each(".m-arr", function (a) { a.setAttribute("class", "m-arr" + (a.getAttribute("data-from") === id ? " is-on" : "")); });
+    tabsel.attr("aria-pressed", function () { return this.getAttribute("data-t") === id ? "true" : "false"; });
+    nodes.classed("is-on", function () { return this.getAttribute("data-t") === id; });
+    arrows.classed("is-on", function () { return this.getAttribute("data-from") === id; });
+    // Pulse the chosen box so the eye follows the tour.
+    if (was !== id && !reduce) {
+      nodes.filter(function () { return this.getAttribute("data-t") === id; }).select(".m-box")
+        .interrupt().style("stroke-width", 7).transition().duration(700).ease(d3.easeCubicOut).style("stroke-width", 2.5).on("end", function () { this.style.strokeWidth = ""; });
+    }
     txt("k", c.k); txt("q", c.q); txt("s", c.s); txt("r", c.r); txt("vk", c.vk); txt("v", c.v);
     var a = document.getElementById("tmap-a");
-    a.textContent = c.go; a.setAttribute("href", url);
+    a.textContent = c.go; a.setAttribute("href", tabsel.filter(function () { return this.getAttribute("data-t") === id; }).attr("data-url"));
   }
   function schedule() {
-    clearTimeout(timer); timer = null;
-    root.className = root.className.replace(/ ?is-paused/g, "") + (playing && visible ? "" : " is-paused");
+    if (timer) timer.stop();
+    timer = null;
+    d3.select(root).classed("is-paused", !(playing && visible));
     if (!playing || !visible) return;
-    timer = setTimeout(function () { show(order[(order.indexOf(cur) + 1) % order.length]); schedule(); }, 7000);
+    timer = d3.timeout(function () { show(order[(order.indexOf(cur) + 1) % order.length]); schedule(); }, 7000);
   }
   function setPlaying(p) { playing = p; playBtn.textContent = p ? "Pause" : "Play"; schedule(); }
   function pick(id) { show(id); setPlaying(false); }
@@ -369,7 +375,7 @@
   }
   if (reduce) { playing = false; playBtn.textContent = "Play"; }
   show("ch3"); schedule();
-})();
+});
 </script>
 
 <p>Chapters 3 to 5 are based on three CHI papers written with Fabrice Matulic, Aakar Gupta, Mark Hancock and Daniel Vogel.</p>

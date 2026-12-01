@@ -229,6 +229,9 @@
 
 <p class="pp-lede">When two people work on the same physical task across XR, a block can be a real object for one of them and a virtual one for the other. Moving it is then not symmetric: only the person who has the real block can actually move it.</p>
 
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="cfm">
 <style>
 #cfm .c-title { font-size: 15px; font-weight: 600; }
@@ -237,13 +240,14 @@
 #cfm .c-sub.is-bad { fill: var(--pp-mode); font-weight: 600; }
 #cfm .c-sub.is-ok { fill: var(--pp-good); font-weight: 600; }
 #cfm .c-split { stroke: var(--global-divider-color); stroke-width: 1.5; }
-#cfm .c-table { stroke: var(--global-text-color); stroke-width: 3; stroke-linecap: round; }
-#cfm .c-table.is-virt { stroke: var(--global-theme-color); stroke-dasharray: 6 5; }
-#cfm .c-tab { fill: none; stroke: var(--global-text-color); stroke-width: 2; }
-#cfm .c-real { fill: color-mix(in srgb, var(--global-text-color) 22%, transparent); stroke: var(--global-text-color); stroke-width: 1.5; }
+#cfm .c-table { stroke: #8a6a4a; stroke-width: 6; stroke-linecap: round; }
+#cfm .c-table.is-virt { stroke: var(--global-theme-color); stroke-width: 3; stroke-dasharray: 6 5; }
+#cfm .c-tab { fill: var(--global-bg-color); stroke: #1b1d21; stroke-width: 5; }
+#cfm .c-real { fill: url(#cfm-wood); stroke: #6e4f33; stroke-width: 1.5; filter: drop-shadow(0 2px 1.5px rgba(0, 0, 0, 0.35)); }
+#cfm .c-real + .c-num { fill: #2b1d10; }
 #cfm .c-real.is-bad { stroke: var(--pp-mode); stroke-width: 3; }
 #cfm .c-real.is-own, #cfm .c-virt.is-own { stroke: var(--pp-good); stroke-width: 3; }
-#cfm .c-virt { fill: color-mix(in srgb, var(--global-theme-color) 14%, transparent); stroke: var(--global-theme-color); stroke-width: 1.5; stroke-dasharray: 4 3; }
+#cfm .c-virt { fill: color-mix(in srgb, var(--global-theme-color) 16%, transparent); stroke: var(--global-theme-color); stroke-width: 1.5; stroke-dasharray: 4 3; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--global-theme-color) 60%, transparent)); }
 #cfm .c-num { font-size: 13px; font-weight: 600; text-anchor: middle; }
 #cfm .c-gap { stroke: var(--pp-mode); stroke-width: 2; stroke-dasharray: 4 4; }
 #cfm .c-key { font-size: 12px; fill: var(--pp-muted); }
@@ -262,6 +266,7 @@
 <button type="button" data-s="ad" aria-pressed="false">A and D</button>
 </div>
 <svg class="pp-demo-stage" id="cfm-svg" viewbox="0 0 520 150" role="img" aria-label="Two remote collaborators, each with four numbered blocks on a table. Solid blocks have a real counterpart at that spot; dashed blocks are virtual only. When one person moves a block that is real for the other, the other person's real block is left behind and marked out of sync.">
+<defs><lineargradient id="cfm-wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3c093"></stop><stop offset="1" stop-color="#b98654"></stop></lineargradient></defs>
 <line class="c-split" id="cfm-split"></line>
 <g id="cfm-p0"></g>
 <g id="cfm-p1"></g>
@@ -281,7 +286,7 @@
 </div>
 <p class="pp-demo-note">An illustration of the paper's six scenarios, not measured data. The paper gives B and C two real and two virtual blocks each; which blocks are real, and where they move, is our choice (they differ between B and C so that the B and C scenario has owned, shared and unowned blocks).</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("cfm");
   if (!root) return;
@@ -438,10 +443,10 @@
     tStep += last === null ? 0 : now - last; last = now;
     if (playing && tStep >= DUR) go(k + 1, false);
     draw(prog());
-    if (playing || tStep < M1) raf = requestAnimationFrame(loop); else { raf = null; last = null; }
+    if (!playing && tStep >= M1) halt();
   }
-  function kick() { if (raf === null && visible) { last = null; raf = requestAnimationFrame(loop); } }
-  function halt() { if (raf !== null) { cancelAnimationFrame(raf); raf = null; last = null; } }
+  function kick() { if (raf === null && visible) { last = null; raf = d3.timer(loop); } }
+  function halt() { if (raf !== null) { raf.stop(); raf = null; last = null; } }
   function go(n, user) {
     var len = SC[sc].s.length;
     k = (n + len) % len; tStep = reduce ? M1 : 0;
@@ -474,7 +479,7 @@
   if (reduce) playBtn.textContent = "Play";
   layout();
   select("ab");
-})();
+});
 </script>
 
 <p>Each collaborator is in one of four usage contexts with four blocks on a table: A uses a tablet with real blocks nearby, B is in see-through AR, C is in VR that conforms to the real table and two real blocks, and D is in VR where everything is virtual. This four-page workshop paper reasons through the six pairings; it reports no study.</p>

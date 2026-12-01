@@ -232,11 +232,14 @@
 
 <p class="pp-lede">The things we work with, such as a clipboard, a colour picker or a photo we still need, are usually tied to one device, one app, one person and the present moment. SurfaceFleet is a working Windows system that loosens all four ties at once, through a few small floating Applets.</p>
 
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="sfl">
 <style>
-#sfl .s-dev { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2; }
+#sfl .s-dev { fill: none; stroke: none; }
 #sfl .s-dev.is-on { stroke: var(--global-theme-color); stroke-width: 3; }
-#sfl .s-stand { stroke: var(--global-text-color); stroke-width: 2; stroke-linecap: round; fill: none; }
+#sfl .s-stand { fill: #2a2c31; }
 #sfl .s-lab { font-size: 13px; font-weight: 600; text-anchor: middle; }
 #sfl .s-sub { font-size: 12px; fill: var(--pp-muted); text-anchor: middle; }
 #sfl .s-logk { font-size: 13px; font-weight: 600; fill: var(--global-theme-color); }
@@ -289,7 +292,7 @@
 </div>
 <p class="pp-demo-note">A step-through of the usage scenario in the paper (S1 to S4, Figure 2). Devices, items and timing are illustrative; which of the four cornerstones each step crosses is our reading of the scenario.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("sfl");
   if (!root) return;
@@ -306,10 +309,14 @@
     { r: [204, 24, 42, 62, 6], c: 225, l: "Tablet", s: "John, on site" },
     { r: [258, 12, 94, 70, 3], c: 305, l: "Large display", s: "meeting room", stand: [305, 82, 92] }
   ];
-  var devs = document.getElementById("sfl-devs"), devR = [];
+  var devs = document.getElementById("sfl-devs"), devR = [], D = PP.defs(d3.select(root).select("svg")), dg = d3.select(devs);
   DEV.forEach(function (d) {
-    devR.push(el("rect", "s-dev", devs, { x: d.r[0], y: d.r[1], width: d.r[2], height: d.r[3], rx: d.r[4] }));
-    if (d.stand) el("path", "s-stand", devs, { d: "M" + d.stand[0] + "," + d.stand[1] + " V" + d.stand[2] + " M" + (d.stand[0] - 16) + "," + d.stand[2] + " H" + (d.stand[0] + 16) });
+    if (d.stand) {
+      dg.append("rect").attr("class", "s-stand").attr("x", d.stand[0] - 4).attr("y", d.stand[1] - 2).attr("width", 8).attr("height", d.stand[2] - d.stand[1]);
+      dg.append("rect").attr("class", "s-stand").attr("x", d.stand[0] - 18).attr("y", d.stand[2] - 2).attr("width", 36).attr("height", 4).attr("rx", 2);
+    }
+    PP.tablet(dg, D, { x: d.r[0], y: d.r[1], w: d.r[2], h: d.r[3], bezel: d.stand ? 3 : 4.5, r: d.r[4], cam: false });
+    devR.push(el("rect", "s-dev", devs, { x: d.r[0] - 2, y: d.r[1] - 2, width: d.r[2] + 4, height: d.r[3] + 4, rx: d.r[4] + 2 }));
     el("text", "s-lab", devs, { x: d.c, y: 110 }).textContent = d.l;
     el("text", "s-sub", devs, { x: d.c, y: 125 }).textContent = d.s;
   });
@@ -403,10 +410,10 @@
     tStep += last === null ? 0 : now - last; last = now;
     if (playing && tStep >= DUR) go(k + 1, false);
     draw(prog());
-    if (playing || tStep < M1) raf = requestAnimationFrame(loop); else { raf = null; last = null; }
+    if (!playing && tStep >= M1) halt();
   }
-  function kick() { if (raf === null && visible) { last = null; raf = requestAnimationFrame(loop); } }
-  function halt() { if (raf !== null) { cancelAnimationFrame(raf); raf = null; last = null; } }
+  function kick() { if (raf === null && visible) { last = null; raf = d3.timer(loop); } }
+  function halt() { if (raf !== null) { raf.stop(); raf = null; last = null; } }
   function go(n, user) {
     k = (n + STEPS.length) % STEPS.length; tStep = reduce ? M1 : 0;
     if (user) { playing = false; playBtn.textContent = "Play"; }
@@ -423,7 +430,7 @@
   }
   if (reduce) playBtn.textContent = "Play";
   go(0, false);
-})();
+});
 </script>
 
 <p>The scenario follows Alice, an architect writing a report on a building under construction at a far-flung site. SurfaceFleet was built at Microsoft Research, led by Frederik Brudy and David Ledo.</p>

@@ -240,15 +240,18 @@
 
 <p class="pp-lede">Keyboard shortcuts mean finding and pressing the right keys. Typealike recognizes simple hand postures made on, beside or below a laptop keyboard instead, using only the built-in webcam and a mirror reflector, so no key is pressed.</p>
 
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="tk">
 <style>
-#tk .tk-deck { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 2; }
-#tk .tk-key { fill: color-mix(in srgb, var(--global-text-color) 7%, var(--global-bg-color)); stroke: var(--global-divider-color); stroke-width: 1; }
+#tk .tk-deck { fill: #c5c8cd; stroke: #8f949c; stroke-width: 2; }
+#tk .tk-key { fill: #2d3036; stroke: #111317; stroke-width: 1; }
 #tk .tk-key.is-hit { fill: var(--pp-mode); stroke: var(--pp-mode); }
-#tk .tk-pad { fill: color-mix(in srgb, var(--global-text-color) 5%, var(--global-bg-color)); stroke: var(--global-divider-color); stroke-width: 1.5; }
+#tk .tk-pad { fill: #b4b8be; stroke: #8f949c; stroke-width: 1.5; }
 #tk .tk-zone { fill: color-mix(in srgb, var(--global-theme-color) 10%, transparent); stroke: var(--global-theme-color); stroke-width: 1.5; stroke-dasharray: 5 4; }
-#tk .tk-hand rect, #tk .tk-hand circle { fill: color-mix(in srgb, var(--global-text-color) 16%, var(--global-bg-color)); stroke: var(--global-text-color); stroke-width: 1.6; }
-#tk .tk-hand.is-on rect, #tk .tk-hand.is-on circle { fill: color-mix(in srgb, var(--global-theme-color) 28%, var(--global-bg-color)); stroke: var(--global-theme-color); }
+#tk .tk-glow { fill: var(--global-theme-color); opacity: 0; }
+#tk .tk-glow.is-on { opacity: 0.3; }
 #tk .tk-box { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 1.5; }
 #tk .tk-box.is-on { stroke: var(--global-theme-color); fill: color-mix(in srgb, var(--global-theme-color) 14%, var(--global-bg-color)); }
 #tk .tk-s { font-size: 12px; fill: var(--pp-muted); }
@@ -258,6 +261,8 @@
 #tk .tk-track { fill: color-mix(in srgb, var(--global-text-color) 10%, transparent); }
 #tk .tk-fill { fill: var(--global-theme-color); }
 #tk .pp-demo-stage { max-height: 420px; }
+#tk .tk-od { fill: #40444b; }
+#tk .tk-kl { fill: #d9dce1; }
 #tk .tk-sub { display: block; font-size: 0.8rem; color: var(--pp-muted); }
 </style>
 <div class="pp-demo-tabs" role="group" aria-label="Choose a posture or a keyboard shortcut">
@@ -276,13 +281,14 @@
 <text class="tk-b" id="tk-cmd" x="214" y="45"></text>
 <g transform="translate(0,58)">
 <rect class="tk-deck" x="10" y="10" width="380" height="252" rx="14"></rect>
-<text class="tk-s" x="22" y="26">webcam + mirror, 97.4% accurate</text>
+<text class="tk-s tk-od" x="22" y="26">webcam + mirror, 97.4% accurate</text>
 <g id="tk-keys"></g>
-<text class="tk-s" x="82" y="134" text-anchor="middle">ctrl</text>
+<text class="tk-s tk-kl" x="82" y="134" text-anchor="middle">ctrl</text>
 <rect class="tk-pad" x="150" y="170" width="100" height="76" rx="8"></rect>
 <rect class="tk-zone" id="tk-zone" x="0" y="0" width="0" height="0" rx="6"></rect>
+<clippath id="tk-clip"><rect x="-20" y="-60" width="440" height="322"></rect></clippath>
+<g id="tk-hands" clip-path="url(#tk-clip)"></g>
 <text class="tk-zl" id="tk-zl"></text>
-<g id="tk-hands"></g>
 </g>
 <text class="tk-s" x="4" y="336">into the command</text>
 <text class="tk-b" id="tk-tin" x="196" y="336" text-anchor="end"></text>
@@ -304,7 +310,7 @@
 </div>
 <p class="pp-demo-note">Times are the paper's measured means when coming from and returning to typing: "into the command" is the Transition-In time (prompt to the first recognized posture or first key press) and "back to typing" the Transition-Out time. The posture and command pairs are the paper's Figure 1 examples; hand shapes and the typing and hold phases are illustrative.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("tk");
   if (!root) return;
@@ -338,28 +344,16 @@
   var ctrl = el("rect", { "class": "tk-key", x: 62, y: 118, width: 40, height: 24, rx: 4 }, kg);
   [[106, 28], [138, 124], [266, 28], [298, 40]].forEach(function (b) { el("rect", { "class": "tk-key", x: b[0], y: 118, width: b[1], height: 24, rx: 4 }, kg); });
   var letter = keys[21];
-  var hg = $("hands");
-  function makeHand() {
-    var g = el("g", { "class": "tk-hand" }, hg), f = [], j;
-    for (j = 0; j < 4; j++) f.push(el("rect", { x: -19 + j * 10.5, y: -36, width: 8, height: 24, rx: 4 }, g));
-    el("rect", { x: -22, y: -20, width: 44, height: 40, rx: 12 }, g);
-    var kn = el("g", {}, g);
-    for (j = 0; j < 4; j++) el("circle", { cx: -15 + j * 10, cy: -20, r: 5.5 }, kn);
-    var th = el("rect", { x: -4.5, y: -28, width: 9, height: 28, rx: 4.5 }, g);
-    return { g: g, f: f, kn: kn, th: th };
-  }
-  var H = { L: makeHand(), R: makeHand() };
+  var D = PP.defs(d3.select(root).select("svg")), hg = d3.select($("hands")), H = {};
+  ["L", "R"].forEach(function (s) {
+    H[s] = { glow: hg.append("ellipse").attr("class", "tk-glow").attr("rx", 36).attr("ry", 44), hand: PP.hand(hg, D, { left: s === "L", arm: 700 }) };
+  });
+  // Hand centred on the palm at xy. type: fingers arched over the keys; open: flat; fist: closed.
   function pose(h, xy, mirror, form, sx, on, tap) {
-    h.g.setAttribute("transform", "translate(" + xy[0].toFixed(1) + "," + xy[1].toFixed(1) + ") scale(" + (mirror ? -sx : sx).toFixed(2) + ",1)");
-    h.g.setAttribute("class", "tk-hand" + (on ? " is-on" : ""));
-    var fist = form === "fist";
-    h.kn.style.display = fist ? "" : "none";
-    h.f.forEach(function (rc, j) {
-      var len = form === "type" ? (tap === j ? 14 : 20) : 32;
-      rc.style.display = fist ? "none" : "";
-      rc.setAttribute("y", -16 - len); rc.setAttribute("height", len + 4);
-    });
-    h.th.setAttribute("transform", "translate(-18,6) rotate(" + (form === "type" ? -12 : -64) + ")");
+    var e = form === "fist" ? 0 : form === "open" ? 1 : 0.62, ext = [e, e, e, e], S = 0.4, m = mirror ? -1 : 1;
+    if (form === "type" && tap >= 0) ext[tap] = 0.45;
+    h.glow.attr("cx", xy[0]).attr("cy", xy[1] - 12).attr("class", "tk-glow" + (on ? " is-on" : ""));
+    h.hand.set({ x: xy[0] - m * 37 * S * sx, y: xy[1] - 150 * S, s: S, sx: sx, lift: form === "type" ? 0.25 : 0.1, ext: ext, spread: form === "type" ? 0.15 : 0.9 });
   }
   function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
   function lerp(a, b, q) { return [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q]; }
@@ -417,42 +411,9 @@
     $("tin").textContent = tin > 0 ? fmt(tin) + " ms" : "";
     $("tout").textContent = tout > 0 ? fmt(tout) + " ms" : "";
   }
-  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var playBtn = $("play");
-  function frame(now) {
-    if (t0 === null) t0 = now - tPaused;
-    render((now - t0) % total);
-    raf = requestAnimationFrame(frame);
-  }
-  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
-  function stop() {
-    if (raf === null) return;
-    cancelAnimationFrame(raf); raf = null;
-    if (t0 !== null) tPaused = (performance.now() - t0) % total;
-  }
-  function still() { tPaused = steps[2].s + 200; render(tPaused); }
-  function select(name) {
-    cur = name; build();
-    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-t") === name ? "true" : "false");
-    });
-    stop(); tPaused = 0;
-    if (playing) start(); else still();
-  }
-  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-    b.addEventListener("click", function () { select(b.getAttribute("data-t")); });
-  });
-  playBtn.addEventListener("click", function () {
-    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
-    if (playing) start(); else stop();
-  });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
-  }
-  build();
-  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { start(); render(0); }
-})();
+  var L = PP.loop(root, { btn: $("play"), total: function () { return total; }, render: render, still: function () { return steps[2].s + 200; } });
+  PP.tabs(root, function (name) { cur = name; build(); L.restart(); });
+});
 </script>
 
 <p>We ran two studies on a 2018 15-inch MacBook Pro. First, 30 people performed and rated all 36 postures, which gave nearly 350K labeled images for training; then 20 new people used the live recognizer and compared postures with keyboard shortcuts. The work was led by Nalin Chhibber.</p>

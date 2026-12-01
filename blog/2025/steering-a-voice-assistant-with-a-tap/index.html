@@ -238,6 +238,9 @@
 
 <p class="pp-lede">LLM voice assistants can now hold long, open-ended conversations, but speech is linear: you sit through long answers, interrupt out loud, and time your pauses so the assistant does not drop the thread. We kept voice and audio for the content and added a ring for gestures and a wristband for haptics to steer the flow.</p>
 
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="gvd">
 <style>
 #gvd .gvd-wrap { background: var(--pp-faint); }
@@ -294,7 +297,7 @@
 </div>
 <p class="pp-demo-note">Both exchanges are P6's Task 1 conversations as recreated in the paper's Figure 13, with the answers abridged. Where the haptic cues fall is illustrative (the figure does not show them), and spacing is not to time scale. The counts are totals over all 14 participants.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("gvd");
   if (!root) return;
@@ -370,6 +373,11 @@
       var s = +e.getAttribute("data-s"), only = e.getAttribute("class").indexOf("gvd-only") >= 0, base = e.getAttribute("class").replace(/ ?is-(hid|past)/g, "");
       if (s < 0) return;
       e.setAttribute("class", base + (s > cur || (only && s < cur) ? " is-hid" : s < cur ? " is-past" : ""));
+      // Speech bars grow in as the turn is spoken.
+      if (s === cur && e.tagName === "rect") {
+        e.__w = e.__w || e.getAttribute("width");
+        d3.select(e).interrupt().attr("width", 0).transition().duration(reduce ? 0 : 900).ease(d3.easeCubicOut).attr("width", e.__w);
+      }
     });
     document.getElementById("gvd-step").textContent = "Step " + (cur + 1) + " of " + n;
     document.getElementById("gvd-how").innerHTML = C[cond].steps[cur].t;
@@ -380,10 +388,11 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var playBtn = document.getElementById("gvd-play");
   function schedule() {
-    clearTimeout(timer); timer = null;
+    if (timer) timer.stop();
+    timer = null;
     if (!playing || !visible) return;
     var last = cur === C[cond].steps.length - 1;
-    timer = setTimeout(function () { go(last ? 0 : cur + 1); schedule(); }, last ? 5000 : 3600);
+    timer = d3.timeout(function () { go(last ? 0 : cur + 1); schedule(); }, last ? 5000 : 3600);
   }
   function setPlaying(p) { playing = p; playBtn.textContent = p ? "Pause" : "Play"; schedule(); }
   function select(name) {
@@ -407,7 +416,7 @@
   }
   if (reduce) { playing = false; playBtn.textContent = "Play"; }
   select(cond);
-})();
+});
 </script>
 
 <p>14 participants (5 women, 7 men, 2 not reported; ages 21 to 61, 11 of them daily voice interface users) had one 2-minute conversation per condition in each of two tasks: learning about an unfamiliar topic, and preparing for a meeting while commuting. Shwetha Rajaram (University of Michigan) led the work during a research internship at Reality Labs Research, Meta.</p>

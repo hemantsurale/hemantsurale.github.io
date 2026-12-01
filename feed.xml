@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://hemantsurale.ca/feed.xml" rel="self" type="application/atom+xml" /><link href="https://hemantsurale.ca/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-01T07:28:41+00:00</updated><id>https://hemantsurale.ca/feed.xml</id><title type="html">blank</title><subtitle>Personal Website.
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://hemantsurale.ca/feed.xml" rel="self" type="application/atom+xml" /><link href="https://hemantsurale.ca/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-01T10:27:09+00:00</updated><id>https://hemantsurale.ca/feed.xml</id><title type="html">blank</title><subtitle>Personal Website.
 </subtitle><entry><title type="html">What happens inside a 3D click</title><link href="https://hemantsurale.ca/blog/2026/what-happens-inside-a-3d-click/" rel="alternate" type="text/html" title="What happens inside a 3D click" /><published>2026-10-05T14:00:00+00:00</published><updated>2026-10-05T14:00:00+00:00</updated><id>https://hemantsurale.ca/blog/2026/what-happens-inside-a-3d-click</id><content type="html" xml:base="https://hemantsurale.ca/blog/2026/what-happens-inside-a-3d-click/"><![CDATA[<section class="pp-hero">
 <p class="pp-eyebrow"><span class="pp-chip">Conference paper</span><span>ICMI '26</span></p>
 <p class="pp-tldr">A VR click lasts about 0.17 seconds, and the ray, eyes and hand keep moving during it. The steadiest technique had the lowest throughput, and scoring clicks where ray and gaze agreed most raised hits from 91.8% to 93.6%.</p>
@@ -39,12 +39,15 @@
 
 <p class="pp-lede">A VR selection is not a single instant: between press and release, the ray, the eyes, the head and the hand all keep moving. We recorded every sensor sample inside that window while 36 people selected targets with five pointing techniques.</p>
 
+<script defer="" src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer="" src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="q3d">
 <style>
 #q3d .pp-demo-stage { max-height: 340px; }
 #q3d .d-tgt { fill: color-mix(in srgb, var(--pp-default) 30%, transparent); stroke: var(--pp-default); stroke-width: 2; }
 #q3d .d-tgt.is-hover { fill: color-mix(in srgb, var(--pp-default) 58%, transparent); stroke: var(--global-text-color); }
-#q3d .d-ray { stroke: var(--pp-mode); stroke-width: 2; stroke-dasharray: 6 5; opacity: 0.6; }
+#q3d .d-ray { stroke: var(--pp-mode); stroke-width: 2.5; stroke-linecap: round; opacity: 0.75; filter: drop-shadow(0 0 3px var(--pp-mode)); }
 #q3d .d-pl { fill: none; stroke: var(--pp-mode); stroke-width: 1.6; opacity: 0.55; }
 #q3d .d-pd, #q3d .d-cur, #q3d .d-k-ray { fill: var(--pp-mode); }
 #q3d .d-gl { fill: none; stroke: var(--global-theme-color); stroke-width: 1.6; stroke-dasharray: 3 3; opacity: 0.7; }
@@ -72,6 +75,7 @@
 <svg class="pp-demo-stage" viewBox="0 6 400 232" role="img" aria-label="Front view of a spherical target. A pointer aims at it, then during the click, from press to release, its hit point leaves one dot per sensor sample. For techniques that do not point with gaze, the gaze hit points are shown too, and a green ring marks the sample where pointer and gaze were closest, the alignment-adjusted endpoint.">
 <line class="d-ray" id="q3d-ray" x1="215" y1="250" x2="120" y2="100" />
 <circle class="d-tgt" id="q3d-tgt" cx="120" cy="100" r="64" />
+<circle id="q3d-sh" cx="120" cy="100" r="64" />
 <g id="q3d-al"></g>
 <polyline class="d-gl" id="q3d-gl" />
 <g id="q3d-gd"></g>
@@ -101,7 +105,7 @@
 </div>
 <p class="pp-demo-note">Throughput is each technique's measured mean. The 0.17 s click and its 12 sensor samples are the study averages (about 10 for Handray, tracked at 60 Hz instead of 72 Hz), shown 20 times slower. The traces are illustrative: their lengths follow the paper's ranking of pointer movement during the click (Handray least, Controller and Ring most), and the near miss is one example, not a typical trial.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("q3d");
   if (!root) return;
@@ -202,44 +206,17 @@
     $("std").textContent = done ? std : ""; $("std").setAttribute("class", "d-r is-" + std.toLowerCase());
     $("adj").textContent = done ? adj : ""; $("adj").setAttribute("class", "d-r" + (adj === "Hit" ? " is-hit" : (adj === "Miss" ? " is-miss" : " d-m")));
   }
-  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var playBtn = $("play"), nearBtn = $("near");
-  function frame(now) {
-    if (t0 === null) t0 = now - tPaused;
-    render((now - t0) % total);
-    raf = requestAnimationFrame(frame);
-  }
-  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
-  function stop() {
-    if (raf === null) return;
-    cancelAnimationFrame(raf); raf = null;
-    if (t0 !== null) tPaused = (performance.now() - t0) % total;
-  }
-  function still() { tPaused = APP + CLK + 600; render(tPaused); }
-  function reset() { build(); stop(); tPaused = 0; if (playing) start(); else still(); }
-  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-    b.addEventListener("click", function () {
-      tech = b.getAttribute("data-t");
-      Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      reset();
-    });
-  });
+  // Light the target as the sphere it is.
+  d3.select($("sh")).attr("fill", PP.defs(d3.select(root).select("svg")).url("shade")).style("pointer-events", "none");
+  var nearBtn = $("near");
+  var L = PP.loop(root, { btn: $("play"), total: function () { return total; }, render: render, still: function () { return APP + CLK + 600; } });
+  PP.tabs(root, function (name) { tech = name; build(); L.restart(); });
   nearBtn.addEventListener("click", function () {
     near = !near; nearBtn.setAttribute("aria-pressed", near ? "true" : "false");
     nearBtn.textContent = near ? "Show a typical click" : "Show a near miss";
-    reset();
+    build(); L.restart();
   });
-  playBtn.addEventListener("click", function () {
-    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
-    if (playing) start(); else stop();
-  });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
-  }
-  build();
-  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { start(); }
-})();
+});
 </script>
 
 <p>Gray spheres, 5° or 10° wide, appeared one at a time at random positions within ±35° of the center of view, 2 m away, in a Meta Quest Pro. Each participant used all five techniques, with 5 practice and 40 test trials per technique and target size; 13,885 trials (98.4%) remained after removing outliers.</p>
@@ -454,6 +431,9 @@
 
 <p class="pp-lede">A threat classifier can be accurate and still hard to act on if moderators cannot see why it chose a label. We put a classifier's prediction next to three explanation methods and asked 31 people how far they trusted it.</p>
 
+<script defer="" src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer="" src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="trm">
 <style>
 #trm .pp-demo-stage { max-height: 380px; }
@@ -477,13 +457,20 @@
 #trm .d-open { fill: none; stroke: var(--global-theme-color); stroke-width: 2; }
 #trm .d-cell { fill: var(--pp-good); }
 #trm .pp-how + .pp-k { margin-top: 0.6rem; }
+#trm .d-win { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 1.5; }
+#trm .d-bar { fill: color-mix(in srgb, var(--global-text-color) 9%, var(--global-bg-color)); }
+#trm .d-clk { fill: none; stroke: var(--global-theme-color); stroke-width: 2; }
+#trm .d-dot3 { fill: color-mix(in srgb, var(--global-text-color) 28%, transparent); }
 </style>
 <div class="pp-demo-tabs" role="group" aria-label="Choose an explanation method">
 <button type="button" data-t="1" aria-pressed="false">Method 1: Integrated Gradients</button>
 <button type="button" data-t="2" aria-pressed="true">Method 2: LIME</button>
 <button type="button" data-t="3" aria-pressed="false">Method 3: Attention</button>
 </div>
-<svg class="pp-demo-stage" viewBox="0 2 360 302" role="img" aria-label="The study interface for one message. The participant selects the message, presses Predict, sees the label Judicial Threat with class scores No Threat 0.01, Judicial Threat 0.99, Non-Judicial Threat 0.00, and then opens an explanation method. For LIME, the word weights are lock 0.85, criminals 0.12, are 0.09 and them 0.07, and those words are highlighted in the message.">
+<svg class="pp-demo-stage" viewBox="-10 -24 380 334" role="img" aria-label="The study interface for one message. The participant selects the message, presses Predict, sees the label Judicial Threat, and then opens an explanation method. LIME shows the class scores No Threat 0.01, Judicial Threat 0.99, Non-Judicial Threat 0.00 and the word weights lock 0.85, criminals 0.12, are 0.09 and them 0.07, and those words are highlighted in the message.">
+<rect class="d-win" x="-6" y="-20" width="372" height="326" rx="9" />
+<path class="d-bar" d="M-6,-2 v-9 a9,9 0 0 1 9,-9 h354 a9,9 0 0 1 9,9 v9 z" />
+<circle class="d-dot3" cx="8" cy="-11" r="3.4" /><circle class="d-dot3" cx="20" cy="-11" r="3.4" /><circle class="d-dot3" cx="32" cy="-11" r="3.4" />
 <text x="6" y="18" id="trm-s1">1 Select a message</text>
 <text x="146" y="18" id="trm-s2">2 Predict</text>
 <text x="230" y="18" id="trm-s3">3 Explain</text>
@@ -509,6 +496,8 @@
 </g>
 <g id="trm-att"></g>
 <text class="d-m" x="180" y="296" text-anchor="middle" id="trm-note"></text>
+<circle class="d-clk" id="trm-clk" />
+<g id="trm-cur"><path d="M0,0 L0,16 L4.2,12.4 L7,18.6 L9.4,17.5 L6.7,11.4 L12,11.4 Z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round" /></g>
 </svg>
 <div class="pp-demo-readout">
 <div><span class="pp-k">How it works</span><p class="pp-how" id="trm-how"></p><span class="pp-k">What participants said</span><p class="pp-how" id="trm-said"></p></div>
@@ -517,7 +506,7 @@
 </div>
 <p class="pp-demo-note">The message, the class scores and the LIME word weights are the example printed in the paper's Figure 1. The paper prints no Integrated Gradients or attention values for it, so those two tabs only sketch how each method works. The dropped-word samples in the LIME tab are illustrative.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("trm");
   if (!root) return;
@@ -566,7 +555,6 @@
     $("s3").setAttribute("class", step === 3 ? "is-on" : "d-m");
     $("btn").setAttribute("class", "d-btn" + (t > 1400 && t < 1900 ? " is-on" : ""));
     $("lab").style.opacity = grow; $("lk").style.opacity = grow;
-    for (i = 0; i < 3; i++) pf[i].setAttribute("width", (160 * PROBS[i][1] * grow).toFixed(1));
     var ex = t >= 3000;
     $("title").textContent = ex ? M[meth].title : "";
     $("lime").style.display = ex && meth === "2" ? "" : "none";
@@ -587,6 +575,9 @@
       for (i = 0; i < cells.length; i++) cells[i].style.opacity = clamp((t - 3000 - Math.floor(i / 13) * 500) / 500) * 0.3;
       $("note").textContent = "Attention weights are not printed in the paper";
     }
+    // In the study interface the class scores are part of the LIME panel, not of the Predict step.
+    $("probs").style.opacity = g2;
+    for (i = 0; i < 3; i++) pf[i].setAttribute("width", (160 * PROBS[i][1] * g2).toFixed(1));
     for (i = 0; i < WORDS.length; i++) {
       var masked = mask >= 0 && MASKS[mask].indexOf(i) >= 0, wt = weight(WORDS[i]);
       var on = wt && hl > 0;
@@ -594,44 +585,19 @@
       words[i].style.fillOpacity = masked ? "" : (meth === "1" && ex ? Math.max(0.1, alpha) : 1);
       words[i].style.fill = on ? "color-mix(in srgb, var(--pp-mode) " + Math.round(hl * (40 + 60 * wt / 0.85)) + "%, var(--global-text-color))" : "";
     }
+    // The pointer selects the message, then presses Predict.
+    var cq = PP.minJerk((t - 500) / 800), cx = PP.lerp(236, 46, cq), cy = PP.lerp(60, 112, cq), ck = t < 700 ? (t - 150) / 350 : (t - 1400) / 350;
+    cur.attr("transform", "translate(" + cx.toFixed(1) + "," + cy.toFixed(1) + ")");
+    clk.attr("cx", cx).attr("cy", cy).attr("r", 4 + 12 * PP.clamp(ck)).style("opacity", ck > 0 && ck < 1 ? 1 - ck : 0);
   }
-  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var playBtn = $("play");
-  function frame(now) {
-    if (t0 === null) t0 = now - tPaused;
-    render((now - t0) % total);
-    raf = requestAnimationFrame(frame);
-  }
-  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
-  function stop() {
-    if (raf === null) return;
-    cancelAnimationFrame(raf); raf = null;
-    if (t0 !== null) tPaused = (performance.now() - t0) % total;
-  }
-  function still() { tPaused = 8500; render(tPaused); }
-  function select(m) {
+  var cur = d3.select($("cur")), clk = d3.select($("clk")), booted = false;
+  var L = PP.loop(root, { btn: $("play"), total: function () { return total; }, render: render, still: function () { return 8500; } });
+  PP.tabs(root, function (m) {
     meth = m;
     $("how").textContent = M[m].how; $("said").textContent = M[m].said;
-    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-t") === m ? "true" : "false");
-    });
-    stop(); tPaused = 2900;
-    if (playing) start(); else still();
-  }
-  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-    b.addEventListener("click", function () { select(b.getAttribute("data-t")); });
+    L.restart(booted ? 2900 : 0); booted = true;
   });
-  playBtn.addEventListener("click", function () {
-    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
-    if (playing) start(); else stop();
-  });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
-  }
-  $("how").textContent = M[meth].how; $("said").textContent = M[meth].said;
-  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { tPaused = 0; start(); }
-})();
+});
 </script>
 
 <p>Each participant reviewed six Telegram replies from the test set, two per class (one easy, one hard), and opened all three explanations for every message. The methods were labelled only XAI Method 1, 2 and 3, and a session took about 30 minutes.</p>
@@ -882,6 +848,9 @@
 
 <p class="pp-lede">Looking down at a phone while walking splits attention between the screen and the street. Viago lets you start browsing by looking, keep going by listening with the phone at your side, and pick up where you left off when you look again.</p>
 
+<script defer="" src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer="" src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="vgo">
 <style>
 #vgo .pp-demo-stage { max-height: 400px; }
@@ -897,7 +866,8 @@
 #vgo .d-seg.is-on.m3 { fill: color-mix(in srgb, var(--global-theme-color) 25%, transparent); stroke: var(--global-theme-color); }
 #vgo .d-ring { fill: var(--global-bg-color); stroke: var(--pp-muted); stroke-width: 1.5; }
 #vgo .d-ring.is-on { fill: var(--global-theme-color); stroke: var(--global-theme-color); }
-#vgo .d-phone { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2; }
+#vgo .d-phone { fill: #17181c; stroke: #000; stroke-width: 1.5; }
+#vgo .d-scr { fill: var(--global-bg-color); }
 #vgo .d-ui { fill: color-mix(in srgb, var(--global-text-color) 30%, transparent); }
 #vgo .d-pic { fill: color-mix(in srgb, var(--global-text-color) 14%, transparent); }
 #vgo .d-btn { fill: none; stroke: var(--pp-muted); stroke-width: 1.2; }
@@ -927,6 +897,7 @@
 <text class="d-m" x="4" y="66" id="vgo-st2"></text>
 <text class="d-chime" x="376" y="50" text-anchor="end" id="vgo-chime">&#9834; chime</text>
 <rect class="d-phone" x="132" y="36" width="116" height="226" rx="14" />
+<rect class="d-scr" x="136" y="40" width="108" height="218" rx="10" />
 <g id="vgo-e-name"><circle class="d-ui" cx="150" cy="66" r="7" /><text class="d-sm" x="161" y="64" font-weight="600">Judy Moore</text><text class="d-sm d-m" x="161" y="79">7 hours ago</text></g>
 <g id="vgo-e-text"><rect class="d-ui" x="144" y="91" width="92" height="4" rx="2" /><rect class="d-ui" x="144" y="99" width="74" height="4" rx="2" /></g>
 <g id="vgo-e-img"><rect class="d-pic" x="144" y="112" width="92" height="54" rx="3" /><path class="d-ui" d="M152,160 L170,138 L184,152 L196,142 L228,160 Z" /></g>
@@ -944,6 +915,7 @@
 <circle class="d-touch" id="vgo-tap" />
 <circle class="d-touch" id="vgo-tap2" />
 <path class="d-touch" id="vgo-swipe" d="M-16,0 L16,0 M8,-7 L16,0 L8,7" />
+<g id="vgo-fg"></g>
 <g id="vgo-bub"><rect class="d-bub" id="vgo-bubr" y="92" width="122" rx="8" /><text class="d-say" id="vgo-l0" y="113"></text><text class="d-say" id="vgo-l1" y="131"></text><text class="d-say" id="vgo-l2" y="149"></text><text class="d-sm d-m" id="vgo-tag"></text></g>
 </svg>
 <div class="pp-demo-readout">
@@ -953,7 +925,7 @@
 </div>
 <p class="pp-demo-note">The steps, spoken lines and gestures follow the paper's description of Viago and its Study 2 task; the timing is illustrative. The rating under each transition is the Study 2 mean on a 7-point scale. Colors follow this site's theme; in the app, V2A cues are orange and A2V cues are blue.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("vgo");
   if (!root) return;
@@ -987,6 +959,7 @@
   }
   var KEYS = ["post", "name", "text", "img", "like", "share"], EL = ["name", "text", "img", "like", "share", "next"];
   var step = 1, DUR = 3600;
+  var fg = PP.hand(d3.select($("fg")), PP.defs(d3.select(root).select("svg")));
   function has(list, k) { return list ? (" " + list + " ").indexOf(" " + k + " ") >= 0 : false; }
   function clamp(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
   function render(p) {
@@ -1016,6 +989,11 @@
       tap2.setAttribute("cx", s.gx); tap2.setAttribute("cy", s.gy); tap2.setAttribute("r", (4 + 14 * q2).toFixed(1)); tap2.style.opacity = q2 > 0 ? 1 - q2 : 0;
       sw.setAttribute("transform", "translate(" + (s.gx - 20 + 40 * q).toFixed(1) + "," + s.gy + ")"); sw.style.opacity = 1 - q * 0.8;
     }
+    // A finger performs the gesture: it lands as each ripple starts, and stays down for a swipe.
+    var u = 2 * p, lf = s.g === "swipe" ? (q < 1 ? 0 : 1) : s.g === "double" ? Math.min(Math.abs(u - 0.04), Math.abs(u - 0.39)) / 0.16 : Math.abs(u - 0.05) / 0.3;
+    lf = PP.clamp(lf);
+    fg.g.style("display", s.g ? null : "none");
+    if (s.g) fg.set({ x: s.gx + (s.g === "swipe" ? -20 + 40 * q : 0) + 2, y: s.gy + 3 + 9 * lf, s: 0.36, lift: lf, rot: -8 });
     $("bub").style.display = s.say ? "" : "none";
     if (s.say) {
       x0 = s.right ? 254 : 4;
@@ -1039,10 +1017,9 @@
     var e = now - t0;
     if (e >= DUR) { step = (step + 1) % S.length; t0 = now; e = 0; }
     tPaused = e; render(e / DUR);
-    raf = requestAnimationFrame(frame);
   }
-  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
-  function stop() { if (raf === null) return; cancelAnimationFrame(raf); raf = null; }
+  function start() { if (raf === null && playing && visible) { t0 = null; raf = d3.timer(frame); } }
+  function stop() { if (raf === null) return; raf.stop(); raf = null; }
   function setPlaying(v) { playing = v; playBtn.textContent = v ? "Pause" : "Play"; if (v) start(); else stop(); }
   function go(n) { step = (n + S.length) % S.length; tPaused = 0; stop(); if (playing) start(); else render(0.3); }
   Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
@@ -1054,9 +1031,11 @@
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
   }
-  step = 1;
-  if (reduce) { setPlaying(false); render(0.3); } else { step = 0; render(0); start(); }
-})();
+  // ?step=N opens a given step, paused.
+  var qs = /[?&]step=(\d+)/.exec(location.search);
+  step = qs ? +qs[1] % S.length : 1;
+  if (qs || reduce) { setPlaying(false); render(qs ? 0.06 : 0.3); } else { step = 0; render(0); start(); }
+});
 </script>
 
 <p>Viago runs as an Android background service on a Pixel 7 Pro. Thirteen people tried it while walking through a coffee shop with chairs, tables and hanging lamps in the way: among 50 posts they had to share Judy Moore’s six gardening posts and like her six others, while chimes at unplanned moments told them to switch modes.</p>
@@ -1335,6 +1314,9 @@
 
 <p class="pp-lede">LLM voice assistants can now hold long, open-ended conversations, but speech is linear: you sit through long answers, interrupt out loud, and time your pauses so the assistant does not drop the thread. We kept voice and audio for the content and added a ring for gestures and a wristband for haptics to steer the flow.</p>
 
+<script defer="" src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer="" src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="gvd">
 <style>
 #gvd .gvd-wrap { background: var(--pp-faint); }
@@ -1385,7 +1367,7 @@
 </div>
 <p class="pp-demo-note">Both exchanges are P6's Task 1 conversations as recreated in the paper's Figure 13, with the answers abridged. Where the haptic cues fall is illustrative (the figure does not show them), and spacing is not to time scale. The counts are totals over all 14 participants.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("gvd");
   if (!root) return;
@@ -1461,6 +1443,11 @@
       var s = +e.getAttribute("data-s"), only = e.getAttribute("class").indexOf("gvd-only") >= 0, base = e.getAttribute("class").replace(/ ?is-(hid|past)/g, "");
       if (s < 0) return;
       e.setAttribute("class", base + (s > cur || (only && s < cur) ? " is-hid" : s < cur ? " is-past" : ""));
+      // Speech bars grow in as the turn is spoken.
+      if (s === cur && e.tagName === "rect") {
+        e.__w = e.__w || e.getAttribute("width");
+        d3.select(e).interrupt().attr("width", 0).transition().duration(reduce ? 0 : 900).ease(d3.easeCubicOut).attr("width", e.__w);
+      }
     });
     document.getElementById("gvd-step").textContent = "Step " + (cur + 1) + " of " + n;
     document.getElementById("gvd-how").innerHTML = C[cond].steps[cur].t;
@@ -1471,10 +1458,11 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var playBtn = document.getElementById("gvd-play");
   function schedule() {
-    clearTimeout(timer); timer = null;
+    if (timer) timer.stop();
+    timer = null;
     if (!playing || !visible) return;
     var last = cur === C[cond].steps.length - 1;
-    timer = setTimeout(function () { go(last ? 0 : cur + 1); schedule(); }, last ? 5000 : 3600);
+    timer = d3.timeout(function () { go(last ? 0 : cur + 1); schedule(); }, last ? 5000 : 3600);
   }
   function setPlaying(p) { playing = p; playBtn.textContent = p ? "Pause" : "Play"; schedule(); }
   function select(name) {
@@ -1498,7 +1486,7 @@
   }
   if (reduce) { playing = false; playBtn.textContent = "Play"; }
   select(cond);
-})();
+});
 </script>
 
 <p>14 participants (5 women, 7 men, 2 not reported; ages 21 to 61, 11 of them daily voice interface users) had one 2-minute conversation per condition in each of two tasks: learning about an unfamiliar topic, and preparing for a meeting while commuting. Shwetha Rajaram (University of Michigan) led the work during a research internship at Reality Labs Research, Meta.</p>
@@ -1731,9 +1719,14 @@
 
 <p class="pp-lede">Swipe typing now shows up all over XR: poking a virtual keyboard, pinching to drag a cursor across it, or swiping on a surface. Each mode leaves differently shaped swipes, so a decoder trained on one rarely transfers; ours first snaps every swipe to coarse key regions, so one pre-trained model can read them all.</p>
 
+<script defer="" src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer="" src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="g2t">
 <style>
-#g2t .k-key { fill: color-mix(in srgb, var(--global-text-color) 5%, var(--global-bg-color)); stroke: var(--global-divider-color); stroke-width: 1; }
+#g2t .k-key { fill: color-mix(in srgb, var(--global-text-color) 9%, var(--global-bg-color)); stroke: color-mix(in srgb, var(--global-text-color) 28%, transparent); stroke-width: 1; }
+#g2t .is-ar .k-key { fill-opacity: 0.5; }
+#g2t #g2t-keys { filter: drop-shadow(0 2px 0 color-mix(in srgb, var(--global-text-color) 30%, transparent)); }
 #g2t .k-lab { font-size: 14px; fill: var(--pp-muted); text-anchor: middle; }
 #g2t .k-reg { fill: var(--global-theme-color); fill-opacity: 0.1; stroke: var(--global-theme-color); stroke-opacity: 0.4; stroke-width: 1; }
 #g2t .k-path { fill: none; stroke: var(--global-text-color); stroke-opacity: 0.75; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
@@ -1760,12 +1753,15 @@
 <button type="button" data-t="phone" aria-pressed="false">Phone (training data)</button>
 </div>
 <div class="g2t-wrap"><svg class="pp-demo-stage" viewBox="-6 0 412 228" role="img" aria-label="A swipe for the word quickly is drawn across a QWERTY keyboard. Sample points along it snap to coarse square regions around the nearest keys and fill a row of key cells; a BiLSTM and CTC decoder turns that row into the word.">
+<defs><clipPath id="g2t-clip"><rect x="-6" y="0" width="412" height="134" /></clipPath></defs>
+<g id="g2t-hu" clip-path="url(#g2t-clip)"></g>
 <g id="g2t-keys"></g>
 <g id="g2t-regs"></g>
 <g id="g2t-labs"></g>
 <path id="g2t-path" class="k-path" />
 <g id="g2t-dots"></g>
 <circle id="g2t-cur" class="k-cur" r="6" />
+<g id="g2t-ho" clip-path="url(#g2t-clip)"></g>
 <text class="k-small" x="18" y="146">snapped to key regions, one cell per sample</text>
 <g id="g2t-cells"></g>
 <g id="g2t-chs"></g>
@@ -1782,7 +1778,7 @@
 </div>
 <p class="pp-demo-note">Accuracies are measured (Table 2; Top-4 means the intended word is among the first four suggestions). Each swipe lasts one word at the dataset's mean entry rate and wobbles in proportion to its measured average distance from key centres (Table 1). The swipe shapes, the 14 samples and the decoded word are illustrative.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("g2t");
   if (!root) return;
@@ -1817,6 +1813,9 @@
     chs.push(at(el("text", "k-ch", gH), { x: 31 + 26 * n, y: 170 }));
   }
   var WORD = "quickly", pts = [], samp = [], tab = "ar", TD = 2000, total = 5600;
+  var DF = PP.defs(d3.select(root).select("svg")), HU = PP.hand(d3.select("#g2t-hu"), DF), HO = PP.hand(d3.select("#g2t-ho"), DF);
+  // AR draws the keyboard over the real hand; VR poke and the phone show a finger on the keys; the other two have no finger on the keyboard.
+  var HAND = { ar: HU, vrpoke: HO, phone: HO };
   function nearest(p) {
     var best = LIST[0], bd = 1e9;
     LIST.forEach(function (c) { var dx = KEY[c][0] - p[0], dy = KEY[c][1] - p[1]; if (dx * dx + dy * dy < bd) { bd = dx * dx + dy * dy; best = c; } });
@@ -1864,6 +1863,9 @@
     }
     path.setAttribute("d", s);
     at(cur, { cx: cx.toFixed(1), cy: cy.toFixed(1) }); cur.style.opacity = p < 1 ? 1 : 0;
+    [HU, HO].forEach(function (h) { h.g.style("display", h === HAND[tab] && p < 1 ? null : "none"); });
+    if (HAND[tab]) HAND[tab].set({ x: cx, y: cy, s: 0.5, rot: -12, lift: 0 });
+    root.querySelector(".g2t-wrap").className = "g2t-wrap" + (tab === "ar" ? " is-ar" : "");
     for (i = 0; i < N; i++) {
       on = samp[i] <= m + 0.001;
       regs[i].style.opacity = on ? 1 : 0; dots[i].style.opacity = on ? 1 : 0; chs[i].style.opacity = on ? 1 : 0;
@@ -1874,42 +1876,9 @@
     word.style.opacity = t > TD + 900 ? fade : 0;
     gR.style.opacity = fade; gD.style.opacity = fade; gH.style.opacity = fade; path.style.opacity = fade;
   }
-  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var playBtn = document.getElementById("g2t-play");
-  function frame(now) {
-    if (t0 === null) t0 = now - tPaused;
-    render((now - t0) % total);
-    raf = requestAnimationFrame(frame);
-  }
-  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
-  function stop() {
-    if (raf === null) return;
-    cancelAnimationFrame(raf); raf = null;
-    if (t0 !== null) tPaused = (performance.now() - t0) % total;
-  }
-  function still() { tPaused = TD + 1200; render(tPaused); }
-  function select(name) {
-    tab = name; build();
-    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-t") === name ? "true" : "false");
-    });
-    stop(); tPaused = 0;
-    if (playing) start(); else still();
-  }
-  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-    b.addEventListener("click", function () { select(b.getAttribute("data-t")); });
-  });
-  playBtn.addEventListener("click", function () {
-    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
-    if (playing) start(); else stop();
-  });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
-  }
-  build();
-  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { start(); render(0); }
-})();
+  var L = PP.loop(root, { btn: document.getElementById("g2t-play"), total: function () { return total; }, render: render, still: function () { return TD + 1200; } });
+  PP.tabs(root, function (name) { tab = name; build(); L.restart(); });
+});
 </script>
 
 <p>We pre-trained the decoder once on phone and synthetic swipes, then tested it with leave-one-subject-out evaluation on four XR keyboards it had never seen. We compared it with SHARK², the template-matching decoder most XR gesture keyboards use, and with a conventional neural decoder that has the same architecture but reads raw coordinates. Junxiao Shen (Reality Labs Research, Meta and University of Bristol) led the work.</p>
@@ -2193,12 +2162,18 @@
 
 <p class="pp-lede">Lightweight AR glasses, built for all-day wear, cannot fit the cameras that wide-field hand tracking needs, so typing on them needs another input device. RingGesture is a ring that tracks the hand with an IMU and senses pinches with electrodes, so you can gesture-type in mid-air with one hand.</p>
 
+<script defer="" src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer="" src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="rgd">
 <style>
 #rgd .r-field { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 1.5; }
 #rgd .r-ghost { font-size: 17px; fill: var(--pp-muted); opacity: 0.45; }
 #rgd .r-typed { font-size: 17px; font-weight: 600; fill: var(--global-text-color); }
-#rgd .r-key { fill: color-mix(in srgb, var(--global-text-color) 5%, var(--global-bg-color)); stroke: var(--global-divider-color); stroke-width: 1; }
+#rgd .r-key { fill: color-mix(in srgb, var(--global-text-color) 9%, var(--global-bg-color)); stroke: color-mix(in srgb, var(--global-text-color) 28%, transparent); stroke-width: 1; }
+#rgd #rgd-keys { filter: drop-shadow(0 2px 0 color-mix(in srgb, var(--global-text-color) 30%, transparent)); }
+#rgd .r-pad { fill: #c5c8cd; stroke: #8f949c; stroke-width: 1.5; }
+#rgd .r-band { fill: #d7dade; stroke: #5b6068; stroke-width: 1; }
 #rgd .r-lab { font-size: 14px; fill: var(--pp-muted); text-anchor: middle; }
 #rgd .r-ink { fill: none; stroke: var(--pp-mode); stroke-opacity: 0.8; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 #rgd .r-cur { fill: none; stroke: var(--global-text-color); stroke-width: 2; }
@@ -2213,7 +2188,7 @@
 #rgd .rgd-sub { display: block; font-size: 0.78rem; color: var(--pp-muted); }
 #rgd .pp-cost b { color: var(--global-theme-color); }
 #rgd .rgd-wrap { background: var(--pp-faint); }
-#rgd .pp-demo-stage { max-width: 500px; margin: 0 auto; background: transparent; }
+#rgd .pp-demo-stage { max-width: 610px; margin: 0 auto; background: transparent; }
 </style>
 <div class="pp-demo-tabs" role="group" aria-label="Choose a condition">
 <span class="rgd-grp">Study 1</span>
@@ -2223,7 +2198,7 @@
 <button type="button" data-t="naive" aria-pressed="false">Naive Correction</button>
 <button type="button" data-t="fusion" aria-pressed="true">Score Fusion</button>
 </div>
-<div class="rgd-wrap"><svg class="pp-demo-stage" viewBox="0 0 400 242" role="img" aria-label="A cursor gesture-types hello world on a floating QWERTY keyboard. A lane below shows when the finger or pinch is held for each stroke, and a row of model boxes lights up as each stroke is decoded into words.">
+<div class="rgd-wrap"><svg class="pp-demo-stage" viewBox="0 0 490 242" role="img" aria-label="A cursor gesture-types hello world on a floating QWERTY keyboard. A lane below shows when the finger or pinch is held for each stroke, and a row of model boxes lights up as each stroke is decoded into words.">
 <rect class="r-field" x="10" y="6" width="380" height="32" rx="6" />
 <text class="r-ghost" x="22" y="28">hello world</text>
 <text id="rgd-typed" class="r-typed" x="22" y="28"></text>
@@ -2236,6 +2211,7 @@
 <g id="rgd-bars"></g>
 <text class="r-small" x="10" y="225">model</text>
 <g id="rgd-boxes"></g>
+<g id="rgd-dev"></g>
 </svg></div>
 <div class="pp-demo-readout">
 <div><span class="pp-k" id="rgd-what"></span><p class="pp-how" id="rgd-how"></p></div>
@@ -2244,7 +2220,7 @@
 </div>
 <p class="pp-demo-note">Entry rates, error rates and preferences are measured (Study 1: 32 people on a touchpad; Study 2: 16 people with the ring over 16 blocks). Each loop types two words in the time the measured mean entry rate implies. The cursor paths, the split of time within a word and the ring's jitter are illustrative.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("rgd");
   if (!root) return;
@@ -2269,6 +2245,11 @@
   var ink = document.getElementById("rgd-ink"), cur = document.getElementById("rgd-cur"), typed = document.getElementById("rgd-typed"),
       gB = document.getElementById("rgd-bars"), gX = document.getElementById("rgd-boxes");
   var tab = "fusion", steps = [], strokes = [], total = 0, Ttype = 0, boxes = [], bars = [];
+  // Inset: the input device. Study 1 used a touchpad; Study 2 a ring worn on the index finger.
+  var vg = d3.select("#rgd-dev"), pad = vg.append("rect").attr("class", "r-pad").attr("x", 408).attr("y", 74).attr("width", 74).attr("height", 96).attr("rx", 8);
+  var vh = PP.poseHand(vg, PP.defs(d3.select(root).select("svg")));
+  var band = vh.over.append("ellipse").attr("class", "r-band").attr("cx", -15).attr("cy", -20).attr("rx", 5).attr("ry", 2.4).attr("transform", "rotate(-20 -15 -20)");
+  var vlab = vg.append("text").attr("class", "r-small").attr("x", 445).attr("y", 62).attr("text-anchor", "middle");
   function trace(letters, jit) {
     var pts = [], i, j, a, b, m, L, w, last = "", seq = [];
     for (i = 0; i < letters.length; i++) if (letters.charAt(i) !== last) { last = letters.charAt(i); seq.push(KEY[last]); }
@@ -2330,45 +2311,21 @@
     typed.textContent = txt;
     boxes.forEach(function (b, i) { b.setAttribute("class", "r-box" + ((litAll && lit >= 0) || (lit >= i && lit >= 0) ? " is-on" : "")); });
     bars.forEach(function (b) { var w = Math.max(0, Math.min(t, b.s.start + b.s.d) - b.s.start); b.r.setAttribute("width", (320 * w / Ttype).toFixed(1)); });
+    var isRing = k.lane === "pinch";
+    pad.style("display", isRing ? "none" : null); band.style("display", isRing ? null : "none"); vlab.text(isRing ? "ring" : "touchpad");
+    if (isRing) {
+      vh.set(held ? PP.POSE.pinch : PP.POSE.open);
+      vh.g.attr("transform", "translate(448,132) rotate(" + ((c[0] - 200) / 190 * 16).toFixed(1) + ") scale(1.35)");
+    } else {
+      vh.set(PP.POSE.point);
+      vh.g.attr("transform", "translate(" + (423.4 + 74 * (c[0] - 10) / 380).toFixed(1) + "," + (125.7 + 96 * (c[1] - 55) / 110 + (held ? 0 : 5)).toFixed(1) + ") scale(1.1)");
+    }
     var fade = t > total - 400 ? Math.max(0, (total - t) / 400) : 1;
     ink.style.opacity = fade; typed.style.opacity = fade; gB.style.opacity = fade;
   }
-  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var playBtn = document.getElementById("rgd-play");
-  function frame(now) {
-    if (t0 === null) t0 = now - tPaused;
-    render((now - t0) % total);
-    raf = requestAnimationFrame(frame);
-  }
-  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
-  function stop() {
-    if (raf === null) return;
-    cancelAnimationFrame(raf); raf = null;
-    if (t0 !== null) tPaused = (performance.now() - t0) % total;
-  }
-  function still() { tPaused = Ttype + 600; render(tPaused); }
-  function select(name) {
-    tab = name; build();
-    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-t") === name ? "true" : "false");
-    });
-    stop(); tPaused = 0;
-    if (playing) start(); else still();
-  }
-  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-    b.addEventListener("click", function () { select(b.getAttribute("data-t")); });
-  });
-  playBtn.addEventListener("click", function () {
-    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
-    if (playing) start(); else stop();
-  });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
-  }
-  build();
-  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { start(); render(0); }
-})();
+  var L = PP.loop(root, { btn: document.getElementById("rgd-play"), total: function () { return total; }, render: render, still: function () { return Ttype + 600; } });
+  PP.tabs(root, function (name) { tab = name; build(); L.restart(); });
+});
 </script>
 
 <p>We ran two studies. In Study 1, 32 people swiped 40 phrases per condition on a touchpad (a stand-in for perfect tracking) with a simulated ideal decoder, to decide between word-level and phrase-level gesture typing. In Study 2, 16 people wore the ring over four sessions on separate days and typed 16 blocks, each with 10 phrases per word predictor, in counterbalanced order. Junxiao Shen (Reality Labs Research, Meta and University of Bristol) led the work.</p>
@@ -2638,11 +2595,16 @@
 
 <p class="pp-lede">Two-thumb typing on a phone is a fast skill most people already have, while bare-hand text entry in AR usually asks for something new. STAR keeps what transfers from the phone: hold your hands as if gripping one, and tap with both thumbs on a keyboard overlaid on the sides of your index fingers.</p>
 
+<script defer="" src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer="" src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="st">
 <style>
 #st .pp-demo-stage { max-height: 420px; }
-#st .st-skin { fill: color-mix(in srgb, var(--global-text-color) 12%, var(--global-bg-color)); stroke: color-mix(in srgb, var(--global-text-color) 30%, transparent); stroke-width: 1.5; }
-#st .st-phone { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2; }
+#st .st-skin { fill: url(#st-sk); stroke: #7a4c34; stroke-opacity: 0.5; stroke-width: 1.5; }
+#st .st-crease { fill: none; stroke: #7a4c34; stroke-opacity: 0.28; stroke-width: 1.5; }
+#st .st-phone { fill: #17181c; stroke: #000; stroke-width: 1.5; }
+#st .st-scr { fill: var(--global-bg-color); }
 #st .st-field { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 1.5; }
 #st .st-key { fill: color-mix(in srgb, var(--global-bg-color) 55%, transparent); stroke: color-mix(in srgb, var(--global-text-color) 45%, transparent); stroke-width: 1; }
 #st .st-key.is-hover { fill: color-mix(in srgb, var(--global-theme-color) 25%, var(--global-bg-color)); }
@@ -2650,10 +2612,6 @@
 #st .st-kl { font-size: 13px; pointer-events: none; }
 #st .st-txt { font-size: 15px; }
 #st .st-caret { fill: var(--global-theme-color); }
-#st .st-thumb { fill: none; stroke: var(--pp-good); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-#st .st-joint { fill: var(--pp-good); }
-#st .st-tip { fill: var(--global-bg-color); stroke: var(--pp-good); stroke-width: 3; }
-#st .st-tip.is-down { fill: var(--pp-good); }
 #st .st-s { font-size: 12px; fill: var(--pp-muted); }
 #st .st-n { font-size: 13px; }
 #st .st-n.is-on { font-weight: 700; }
@@ -2667,11 +2625,11 @@
 <button type="button" data-t="b5" aria-pressed="true">STAR, last block</button>
 <button type="button" data-t="ph" aria-pressed="false">Smartphone</button>
 </div>
-<svg class="pp-demo-stage" viewBox="0 0 360 316" role="img" aria-label="Front view of two-thumb typing. With STAR, a QWERTY keyboard is overlaid on the sides of both index fingers and two thumbs, drawn as three tracked joints, tap the keys while a phrase appears in the text field. With the smartphone, the same keyboard is on a phone screen. Below, three bars race to type the same phrase at the measured pace of the first STAR block, the last STAR block and the smartphone.">
-<defs><clipPath id="st-clip"><rect x="0" y="0" width="360" height="204" /></clipPath></defs>
+<svg class="pp-demo-stage" viewBox="0 0 360 316" role="img" aria-label="Front view of two-thumb typing. With STAR, a QWERTY keyboard is overlaid on the sides of both index fingers and two thumbs tap the keys while a phrase appears in the text field. With the smartphone, the same keyboard is on a phone screen. Below, three bars race to type the same phrase at the measured pace of the first STAR block, the last STAR block and the smartphone.">
+<defs><clipPath id="st-clip"><rect x="0" y="0" width="360" height="204" /></clipPath><linearGradient id="st-sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eabb9a" /><stop offset="1" stop-color="#c9906d" /></linearGradient></defs>
 <g clip-path="url(#st-clip)">
-<g id="st-skin"><rect class="st-skin" x="22" y="40" width="156" height="200" rx="40" /><rect class="st-skin" x="182" y="40" width="156" height="200" rx="40" /></g>
-<rect class="st-phone" id="st-phone" x="14" y="2" width="332" height="230" rx="20" />
+<g id="st-skin"><rect class="st-skin" x="22" y="40" width="156" height="200" rx="40" /><rect class="st-skin" x="182" y="40" width="156" height="200" rx="40" /><path class="st-crease" d="M74,42 v160 M126,42 v160 M234,42 v160 M286,42 v160" /></g>
+<g id="st-phone"><rect class="st-phone" x="14" y="2" width="332" height="230" rx="20" /><rect class="st-scr" x="20" y="7" width="320" height="222" rx="15" /></g>
 <rect class="st-field" x="30" y="8" width="300" height="28" rx="5" />
 <text class="st-txt" x="40" y="27"><tspan id="st-typed"></tspan><tspan class="st-caret">|</tspan></text>
 <g id="st-keys"></g>
@@ -2686,7 +2644,7 @@
 </div>
 <p class="pp-demo-note">The pace of each condition is set by its measured mean inter-key interval and key press duration, and the WPM values are measured means (10 participants). The phrase, key layout and thumb paths are illustrative; the three bars start together on the same phrase.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("st");
   if (!root) return;
@@ -2717,10 +2675,8 @@
     EVH[h].push({ i: i, k: KEY[ch] }); last = h;
   }
   var BASE = { L: [40, 228], R: [320, 228] }, REST = { L: [110, 184], R: [250, 184] }, TH = {};
-  ["L", "R"].forEach(function (s) {
-    var g = el("g", {}, $("thumbs"));
-    TH[s] = { line: el("polyline", { "class": "st-thumb" }, g), j0: el("circle", { "class": "st-joint", r: 5 }, g), j1: el("circle", { "class": "st-joint", r: 5 }, g), tip: el("circle", { "class": "st-tip", r: 6 }, g) };
-  });
+  var DF = PP.defs(d3.select(root).select("svg"));
+  ["L", "R"].forEach(function (s) { TH[s] = PP.limb(d3.select($("thumbs")).append("g").attr("filter", DF.url("soft")), 24, { nail: true }); });
   var race = [];
   ORDER.forEach(function (k, j) {
     var y = 226 + j * 34, c = C[k];
@@ -2768,12 +2724,8 @@
     keyList.forEach(function (k) { k.el.setAttribute("class", "st-key"); });
     ["L", "R"].forEach(function (s) {
       var p = thumbAt(s, t, c), b = BASE[s], dx = p.x - b[0], dy = p.y - b[1], len = Math.sqrt(dx * dx + dy * dy) || 1, sg = s === "L" ? -1 : 1;
-      var mx = b[0] + dx * 0.5 - dy / len * 22 * sg, my = b[1] + dy * 0.5 + dx / len * 22 * sg, T = TH[s];
-      T.line.setAttribute("points", b[0] + "," + b[1] + " " + mx.toFixed(1) + "," + my.toFixed(1) + " " + p.x.toFixed(1) + "," + p.y.toFixed(1));
-      T.j0.setAttribute("cx", b[0]); T.j0.setAttribute("cy", b[1]);
-      T.j1.setAttribute("cx", mx.toFixed(1)); T.j1.setAttribute("cy", my.toFixed(1));
-      T.tip.setAttribute("cx", p.x.toFixed(1)); T.tip.setAttribute("cy", p.y.toFixed(1));
-      T.tip.setAttribute("class", "st-tip" + (p.press ? " is-down" : ""));
+      var mx = b[0] + dx * 0.5 - dy / len * 22 * sg, my = b[1] + dy * 0.5 + dx / len * 22 * sg;
+      TH[s]([b[0], b[1] + 40, b[0], b[1], mx, my, p.x, p.y + 9]);
       if (p.press) p.press.el.setAttribute("class", "st-key is-hit");
       else if (c.star) {
         var best = null, bd = 400;
@@ -2783,42 +2735,9 @@
     });
     race.forEach(function (rw) { rw.fill.setAttribute("width", (340 * count(C[rw.k], t) / N).toFixed(1)); });
   }
-  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var playBtn = $("play");
-  function frame(now) {
-    if (t0 === null) t0 = now - tPaused;
-    render((now - t0) % TOTAL);
-    raf = requestAnimationFrame(frame);
-  }
-  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
-  function stop() {
-    if (raf === null) return;
-    cancelAnimationFrame(raf); raf = null;
-    if (t0 !== null) tPaused = (performance.now() - t0) % TOTAL;
-  }
-  function still() { tPaused = LEAD + 12 * C[cur].iki + 40; render(tPaused); }
-  function select(name) {
-    cur = name; build();
-    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-t") === name ? "true" : "false");
-    });
-    stop(); tPaused = 0;
-    if (playing) start(); else still();
-  }
-  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-    b.addEventListener("click", function () { select(b.getAttribute("data-t")); });
-  });
-  playBtn.addEventListener("click", function () {
-    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
-    if (playing) start(); else stop();
-  });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
-  }
-  build();
-  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { start(); }
-})();
+  var L = PP.loop(root, { btn: $("play"), total: function () { return TOTAL; }, render: render, still: function () { return LEAD + 12 * C[cur].iki + 40; } });
+  PP.tabs(root, function (name) { cur = name; build(); L.restart(); });
+});
 </script>
 
 <p>Ten participants (2 women, 8 men, mean age 25) transcribed phrases from the MacKenzie and Soukoreff set, seated and facing a plain wall: one smartphone block, five STAR blocks of ten phrases, then a final smartphone block, about two hours in all. STAR ran on a HoloLens 2, with capacitive tape on the thumb tips to sense taps. The work was led by Taejun Kim as a research intern at Reality Labs Research, Meta.</p>
@@ -3103,9 +3022,13 @@
 
 <p class="pp-lede">Changing modes on a tablet usually means moving the pen or finger up to a menu and back. We let the eyes make that trip instead: look at the menu item, then confirm by dwelling on it or with a tap wherever the hand already is.</p>
 
+<script defer="" src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer="" src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="gz">
 <style>
-#gz .gz-screen { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 2; }
+#gz .gz-screen { fill: #17181c; stroke: #000; stroke-width: 1.5; }
+#gz .gz-scr { fill: var(--global-bg-color); }
 #gz .gz-item { stroke: none; }
 #gz .gz-item.is-sel { stroke: var(--global-text-color); stroke-width: 3; }
 #gz .m0 { fill: var(--pp-mode); }
@@ -3121,7 +3044,11 @@
 #gz .gz-dot { fill: var(--global-text-color); }
 #gz .gz-body { stroke: color-mix(in srgb, var(--global-text-color) 35%, transparent); stroke-width: 7; stroke-linecap: round; }
 #gz .gz-tip { fill: var(--global-text-color); }
-#gz .is-up { opacity: 0.45; }
+#gz #gz-pen { filter: drop-shadow(2px 3px 1.5px rgba(0, 0, 0, 0.4)); }
+#gz #gz-pen.is-up { filter: drop-shadow(8px 11px 4px rgba(0, 0, 0, 0.28)); }
+#gz .gz-barrel { fill: #d9dbe0; stroke: #8b8f97; stroke-width: 0.8; }
+#gz .gz-nib { fill: #3a3d44; }
+#gz .gz-band { fill: #9aa0a8; }
 #gz .gz-tap { fill: none; stroke: var(--global-text-color); stroke-width: 2; }
 #gz .gz-tag { font-size: 15px; font-weight: 600; fill: var(--pp-mode); }
 #gz .gz-s { font-size: 12px; fill: var(--pp-muted); }
@@ -3135,7 +3062,9 @@
 <button type="button" data-t="star" aria-pressed="false">GazeTap* (follow-up)</button>
 </div>
 <svg class="pp-demo-stage" viewBox="0 0 420 218" role="img" aria-label="Animated compound block on a tablet: three colored menu items at the top and five crossing targets below. Before crossings 2 and 4 the user switches to the mode of the outlined target, with the eyes or by moving the pen to the menu, depending on the selected technique.">
+<defs><radialGradient id="gz-spot"><stop offset="0" style="stop-color:var(--global-text-color);stop-opacity:0.4" /><stop offset="1" style="stop-color:var(--global-text-color);stop-opacity:0" /></radialGradient></defs>
 <rect class="gz-screen" x="6" y="6" width="408" height="206" rx="14" />
+<rect class="gz-scr" x="13" y="13" width="394" height="192" rx="8" />
 <rect class="gz-item m0" x="24" y="20" width="30" height="30" rx="3" />
 <rect class="gz-item m1" x="104" y="20" width="30" height="30" rx="3" />
 <rect class="gz-item m2" x="184" y="20" width="30" height="30" rx="3" />
@@ -3145,8 +3074,8 @@
 <g id="gz-tgts"></g>
 <g id="gz-trails"></g>
 <g id="gz-tags"></g>
-<g id="gz-gz"><circle class="gz-gaze" r="12" /><circle class="gz-dot" r="2.5" /></g>
-<g id="gz-pen"><circle class="gz-tap" r="12" style="display:none" /><line class="gz-body" x1="0" y1="0" x2="16" y2="32" /><circle class="gz-tip" r="4" /></g>
+<g id="gz-gz"><circle r="26" fill="url(#gz-spot)" /><circle class="gz-gaze" r="12" /><circle class="gz-dot" r="2.5" /></g>
+<g id="gz-pen"><circle class="gz-tap" r="12" style="display:none" /><g transform="rotate(-27)"><path class="gz-nib" d="M0,0 L-3.2,11 L3.2,11 Z" /><rect class="gz-barrel" x="-3.6" y="11" width="7.2" height="100" rx="2.5" /><rect class="gz-band" x="-3.6" y="25" width="7.2" height="3" /></g></g>
 <circle class="gz-gaze" cx="28" cy="190" r="8" /><circle class="gz-dot" cx="28" cy="190" r="2" />
 <text class="gz-s" x="42" y="194">gaze</text>
 <line class="gz-body" x1="86" y1="182" x2="93" y2="198" /><circle class="gz-tip" cx="86" cy="182" r="3" />
@@ -3159,7 +3088,7 @@
 </div>
 <p class="pp-demo-note">One compound block in real time, with a mode switch before crossings 2 and 4. Each switch lasts the technique's measured mean menu selection time (pen and touch averaged; GazeTap* from the 6-person follow-up), and the dwell ring fills in the study's 500 ms. Crossing motion and gaze paths are illustrative.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("gz");
   if (!root) return;
@@ -3249,7 +3178,8 @@
     Array.prototype.forEach.call(items, function (it, i) { it.setAttribute("class", "gz-item m" + i + (sel === i ? " is-sel" : "")); });
     if (G === null) G = [P[0] + 12, Y - 2];
     gz.style.display = gazeOn ? "" : "none";
-    gz.setAttribute("transform", "translate(" + G[0].toFixed(1) + "," + G[1].toFixed(1) + ")");
+    // Eyes never hold perfectly still: add a small fixation jitter.
+    gz.setAttribute("transform", "translate(" + (G[0] + 1.6 * Math.sin(t * 0.045) * Math.sin(t * 0.013)).toFixed(1) + "," + (G[1] + 1.4 * Math.sin(t * 0.037 + 1) * Math.sin(t * 0.011)).toFixed(1) + ")");
     hl.style.display = hlOn >= 0 && tech !== "dwell" ? "" : "none";
     if (hlOn >= 0) hl.setAttribute("x", ITEM[hlOn] - 20);
     ring.style.display = dwell >= 0 ? "" : "none";
@@ -3258,45 +3188,10 @@
     pen.setAttribute("class", down ? "" : "is-up");
     tap.style.display = tapOn ? "" : "none";
   }
-  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var playBtn = $("play");
-  function frame(now) {
-    if (t0 === null) t0 = now - tPaused;
-    render((now - t0) % total);
-    raf = requestAnimationFrame(frame);
-  }
-  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
-  function stop() {
-    if (raf === null) return;
-    cancelAnimationFrame(raf); raf = null;
-    if (t0 !== null) tPaused = (performance.now() - t0) % total;
-  }
-  function still() {
-    var s, j; for (j = 0; j < steps.length; j++) { s = steps[j]; if (s.k === "switch") break; }
-    tPaused = s.start + s.d * (tech === "star" ? 0.95 : 0.5); render(tPaused);
-  }
-  function select(name) {
-    tech = name; build();
-    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-t") === name ? "true" : "false");
-    });
-    stop(); tPaused = 0;
-    if (playing) start(); else still();
-  }
-  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-    b.addEventListener("click", function () { select(b.getAttribute("data-t")); });
-  });
-  playBtn.addEventListener("click", function () {
-    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
-    if (playing) start(); else stop();
-  });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
-  }
-  build();
-  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { start(); }
-})();
+  var L = PP.loop(root, { btn: $("play"), total: function () { return total; }, render: render,
+    still: function () { var s, j; for (j = 0; j < steps.length; j++) { s = steps[j]; if (s.k === "switch") break; } return s.start + s.d * (tech === "star" ? 0.95 : 0.5); } });
+  PP.tabs(root, function (name) { tech = name; build(); L.restart(); });
+});
 </script>
 
 <p>18 participants (9 female, 9 male, all right-handed) used a Microsoft Surface Pro 4 tilted at 60°, with a Tobii 4c eye tracker below the screen, and did every technique with the pen and with finger touch. A follow-up with 6 participants tested GazeTap*. The work was led by Yanfei Hu Fleischhauer.</p>
@@ -3550,11 +3445,15 @@
 
 <p class="pp-lede">Sharing AR with a friend today often means sending a pre-recorded video with effects on top, without knowing where they are. ARcall instead lets a friend on a phone see a smartglasses wearer's view, place AR content directly into it and talk, in short sessions the wearer controls.</p>
 
+<script defer="" src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer="" src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="arc">
 <style>
 #arc .pp-demo-stage { max-height: 380px; }
 #arc .a-send { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pp-muted); align-self: center; margin-right: 0.15rem; }
-#arc .a-phone { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2.5; }
+#arc .a-phone { fill: #17181c; stroke: #000; stroke-width: 1.5; }
+#arc .a-scr { fill: var(--global-bg-color); }
 #arc .a-view { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2; }
 #arc .a-sky { fill: color-mix(in srgb, var(--global-theme-color) 10%, var(--global-bg-color)); }
 #arc .a-ground { fill: color-mix(in srgb, var(--global-text-color) 10%, var(--global-bg-color)); }
@@ -3592,13 +3491,15 @@
 <button type="button" data-i="snow" aria-pressed="false">Snow</button>
 </div>
 <svg class="pp-demo-stage" viewBox="0 0 400 236" role="img" aria-label="Left: the Friend's phone, showing the Wearer's live view with a carousel of AR items below. Right: the Wearer's view through the smartglasses, with a smaller dashed area for the glasses display. AR content sent from the phone appears in the middle of the glasses display; snow fills the phone's view edge to edge but only the display area in the glasses.">
-<defs><clipPath id="arc-cv"><rect x="138" y="8" width="254" height="200" rx="6" /></clipPath></defs>
+<defs><clipPath id="arc-cv"><rect x="138" y="8" width="254" height="200" rx="6" /></clipPath><clipPath id="arc-pc"><rect x="14" y="12" width="108" height="192" rx="10" /></clipPath></defs>
 <rect class="a-phone" x="10" y="8" width="116" height="200" rx="14" />
+<rect class="a-scr" x="14" y="12" width="108" height="192" rx="10" />
 <text class="a-t" id="arc-timer" x="20" y="34"></text>
 <g id="arc-mic"><circle class="a-chip" cx="110" cy="29" r="9" /><rect class="a-ar" x="107.5" y="23" width="5" height="9" rx="2.5" /><path class="a-str" d="M105,29 Q110,37 115,29 M110,34 V37" fill="none" /></g>
 <g id="arc-feed" transform="translate(16,44) scale(0.4094) translate(-138,-8)"></g>
 <g id="arc-inv"><rect class="a-card" x="18" y="56" width="100" height="70" rx="6" /><text class="a-t" id="arc-invt" x="68" y="78" text-anchor="middle"></text><rect class="a-btn" x="24" y="92" width="88" height="22" rx="11" /><text class="a-btnt" id="arc-invb" x="68" y="107"></text></g>
 <g id="arc-car"></g>
+<g id="arc-fg" clip-path="url(#arc-pc)"></g>
 <g id="arc-wear"></g>
 <rect class="a-view" x="138" y="8" width="254" height="200" rx="6" fill="none" style="fill:none" />
 <g id="arc-bf"><rect class="a-bub" x="64" y="132" width="60" height="22" rx="11" /><text class="a-bubt" x="94" y="147">Hahaha!</text></g>
@@ -3614,7 +3515,7 @@
 </div>
 <p class="pp-demo-note">A walkthrough of one ARcall drop-in. The setting ranges, the one-minute drop-in and the 30-second extension are from the paper, as are the two kinds of AR content (3D objects in the middle of the display, particles over the whole display); the scene, the countdown between steps and the drawings are illustrative.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("arc");
   if (!root) return;
@@ -3681,6 +3582,7 @@
     { n: "Drop-In ends", t: "When the countdown ends, so do the video and the call. The Friend can drop in again at any time until the session expires." }
   ];
   var DUR = 6500, STILL = 2600, k = 0, tStep = 0, clock = 0, item = "dragon";
+  var finger = PP.hand(d3.select($("arc-fg")), PP.defs(d3.select(root).select("svg")));
   function draw() {
     var st = STEPS[k], live = k >= 1 && k <= 4, showIt = k >= 2 && k <= 4 && tStep > 500, i;
     var pan = 10 * Math.sin(clock / 1400), flap = 0.35 + 0.65 * Math.abs(Math.cos(clock / 170)), bob = 4 * Math.sin(clock / 450);
@@ -3695,6 +3597,10 @@
       if (showIt && item === "snow") for (i = 0; i < v.sn.d.length; i++) { var d = v.sn.d[i]; d.e.setAttribute("cy", (v.sn.y + (d.y0 + clock * d.s) % v.sn.h).toFixed(1)); }
     });
     chips.forEach(function (c, i) { c.setAttribute("class", "a-chip" + (showIt && KINDS[i] === item ? " is-on" : "")); });
+    // The Friend's finger taps the chosen item; the content appears as the tap lands.
+    var lf = Math.min(1, Math.abs(tStep - 500) / 450);
+    finger.g.style("display", (k === 2 || k === 3) && tStep < 1500 ? null : "none");
+    finger.set({ x: 30 + KINDS.indexOf(item) * 27, y: 178 + 12 * lf, s: 0.3, lift: lf, rot: -10 });
     $("arc-feed").style.display = live ? "" : "none";
     $("arc-inv").style.display = live ? "none" : "";
     $("arc-invt").textContent = k === 0 ? "ARcall invite" : "Drop-in ended";
@@ -3722,10 +3628,9 @@
     tStep += dt; clock += dt;
     if (tStep >= DUR) go(k + 1, false);
     draw();
-    raf = requestAnimationFrame(loop);
   }
-  function kick() { if (raf === null && visible && playing) { last = null; raf = requestAnimationFrame(loop); } }
-  function halt() { if (raf !== null) { cancelAnimationFrame(raf); raf = null; last = null; } }
+  function kick() { if (raf === null && visible && playing) { last = null; raf = d3.timer(loop); } }
+  function halt() { if (raf !== null) { raf.stop(); raf = null; last = null; } }
   function go(n, user) {
     k = (n + STEPS.length) % STEPS.length;
     if (STEPS[k].it) item = STEPS[k].it;
@@ -3749,8 +3654,11 @@
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) kick(); else halt(); }).observe(root);
   }
-  if (reduce) { playBtn.textContent = "Play"; go(2, false); } else { go(0, false); kick(); }
-})();
+  // ?step=N opens a given step, paused.
+  var qs = /[?&]step=(\d+)/.exec(location.search);
+  if (qs) { go(+qs[1], true); tStep = 560; draw(); }
+  else if (reduce) { playBtn.textContent = "Play"; go(2, false); } else { go(0, false); kick(); }
+});
 </script>
 
 <p>We built ARcall on Snap’s 4th generation AR Spectacles (2021) and tried it with 14 people who came as 7 pairs of friends: the Wearer walked outside while the Friend stayed in a conference room.</p>
@@ -3972,15 +3880,18 @@
 
 <p class="pp-lede">Keyboard shortcuts mean finding and pressing the right keys. Typealike recognizes simple hand postures made on, beside or below a laptop keyboard instead, using only the built-in webcam and a mirror reflector, so no key is pressed.</p>
 
+<script defer="" src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer="" src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="tk">
 <style>
-#tk .tk-deck { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 2; }
-#tk .tk-key { fill: color-mix(in srgb, var(--global-text-color) 7%, var(--global-bg-color)); stroke: var(--global-divider-color); stroke-width: 1; }
+#tk .tk-deck { fill: #c5c8cd; stroke: #8f949c; stroke-width: 2; }
+#tk .tk-key { fill: #2d3036; stroke: #111317; stroke-width: 1; }
 #tk .tk-key.is-hit { fill: var(--pp-mode); stroke: var(--pp-mode); }
-#tk .tk-pad { fill: color-mix(in srgb, var(--global-text-color) 5%, var(--global-bg-color)); stroke: var(--global-divider-color); stroke-width: 1.5; }
+#tk .tk-pad { fill: #b4b8be; stroke: #8f949c; stroke-width: 1.5; }
 #tk .tk-zone { fill: color-mix(in srgb, var(--global-theme-color) 10%, transparent); stroke: var(--global-theme-color); stroke-width: 1.5; stroke-dasharray: 5 4; }
-#tk .tk-hand rect, #tk .tk-hand circle { fill: color-mix(in srgb, var(--global-text-color) 16%, var(--global-bg-color)); stroke: var(--global-text-color); stroke-width: 1.6; }
-#tk .tk-hand.is-on rect, #tk .tk-hand.is-on circle { fill: color-mix(in srgb, var(--global-theme-color) 28%, var(--global-bg-color)); stroke: var(--global-theme-color); }
+#tk .tk-glow { fill: var(--global-theme-color); opacity: 0; }
+#tk .tk-glow.is-on { opacity: 0.3; }
 #tk .tk-box { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 1.5; }
 #tk .tk-box.is-on { stroke: var(--global-theme-color); fill: color-mix(in srgb, var(--global-theme-color) 14%, var(--global-bg-color)); }
 #tk .tk-s { font-size: 12px; fill: var(--pp-muted); }
@@ -3990,6 +3901,8 @@
 #tk .tk-track { fill: color-mix(in srgb, var(--global-text-color) 10%, transparent); }
 #tk .tk-fill { fill: var(--global-theme-color); }
 #tk .pp-demo-stage { max-height: 420px; }
+#tk .tk-od { fill: #40444b; }
+#tk .tk-kl { fill: #d9dce1; }
 #tk .tk-sub { display: block; font-size: 0.8rem; color: var(--pp-muted); }
 </style>
 <div class="pp-demo-tabs" role="group" aria-label="Choose a posture or a keyboard shortcut">
@@ -4008,13 +3921,14 @@
 <text class="tk-b" id="tk-cmd" x="214" y="45"></text>
 <g transform="translate(0,58)">
 <rect class="tk-deck" x="10" y="10" width="380" height="252" rx="14" />
-<text class="tk-s" x="22" y="26">webcam + mirror, 97.4% accurate</text>
+<text class="tk-s tk-od" x="22" y="26">webcam + mirror, 97.4% accurate</text>
 <g id="tk-keys"></g>
-<text class="tk-s" x="82" y="134" text-anchor="middle">ctrl</text>
+<text class="tk-s tk-kl" x="82" y="134" text-anchor="middle">ctrl</text>
 <rect class="tk-pad" x="150" y="170" width="100" height="76" rx="8" />
 <rect class="tk-zone" id="tk-zone" x="0" y="0" width="0" height="0" rx="6" />
+<clipPath id="tk-clip"><rect x="-20" y="-60" width="440" height="322" /></clipPath>
+<g id="tk-hands" clip-path="url(#tk-clip)"></g>
 <text class="tk-zl" id="tk-zl"></text>
-<g id="tk-hands"></g>
 </g>
 <text class="tk-s" x="4" y="336">into the command</text>
 <text class="tk-b" id="tk-tin" x="196" y="336" text-anchor="end"></text>
@@ -4032,7 +3946,7 @@
 </div>
 <p class="pp-demo-note">Times are the paper's measured means when coming from and returning to typing: "into the command" is the Transition-In time (prompt to the first recognized posture or first key press) and "back to typing" the Transition-Out time. The posture and command pairs are the paper's Figure 1 examples; hand shapes and the typing and hold phases are illustrative.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("tk");
   if (!root) return;
@@ -4066,28 +3980,16 @@
   var ctrl = el("rect", { "class": "tk-key", x: 62, y: 118, width: 40, height: 24, rx: 4 }, kg);
   [[106, 28], [138, 124], [266, 28], [298, 40]].forEach(function (b) { el("rect", { "class": "tk-key", x: b[0], y: 118, width: b[1], height: 24, rx: 4 }, kg); });
   var letter = keys[21];
-  var hg = $("hands");
-  function makeHand() {
-    var g = el("g", { "class": "tk-hand" }, hg), f = [], j;
-    for (j = 0; j < 4; j++) f.push(el("rect", { x: -19 + j * 10.5, y: -36, width: 8, height: 24, rx: 4 }, g));
-    el("rect", { x: -22, y: -20, width: 44, height: 40, rx: 12 }, g);
-    var kn = el("g", {}, g);
-    for (j = 0; j < 4; j++) el("circle", { cx: -15 + j * 10, cy: -20, r: 5.5 }, kn);
-    var th = el("rect", { x: -4.5, y: -28, width: 9, height: 28, rx: 4.5 }, g);
-    return { g: g, f: f, kn: kn, th: th };
-  }
-  var H = { L: makeHand(), R: makeHand() };
+  var D = PP.defs(d3.select(root).select("svg")), hg = d3.select($("hands")), H = {};
+  ["L", "R"].forEach(function (s) {
+    H[s] = { glow: hg.append("ellipse").attr("class", "tk-glow").attr("rx", 36).attr("ry", 44), hand: PP.hand(hg, D, { left: s === "L", arm: 700 }) };
+  });
+  // Hand centred on the palm at xy. type: fingers arched over the keys; open: flat; fist: closed.
   function pose(h, xy, mirror, form, sx, on, tap) {
-    h.g.setAttribute("transform", "translate(" + xy[0].toFixed(1) + "," + xy[1].toFixed(1) + ") scale(" + (mirror ? -sx : sx).toFixed(2) + ",1)");
-    h.g.setAttribute("class", "tk-hand" + (on ? " is-on" : ""));
-    var fist = form === "fist";
-    h.kn.style.display = fist ? "" : "none";
-    h.f.forEach(function (rc, j) {
-      var len = form === "type" ? (tap === j ? 14 : 20) : 32;
-      rc.style.display = fist ? "none" : "";
-      rc.setAttribute("y", -16 - len); rc.setAttribute("height", len + 4);
-    });
-    h.th.setAttribute("transform", "translate(-18,6) rotate(" + (form === "type" ? -12 : -64) + ")");
+    var e = form === "fist" ? 0 : form === "open" ? 1 : 0.62, ext = [e, e, e, e], S = 0.4, m = mirror ? -1 : 1;
+    if (form === "type" && tap >= 0) ext[tap] = 0.45;
+    h.glow.attr("cx", xy[0]).attr("cy", xy[1] - 12).attr("class", "tk-glow" + (on ? " is-on" : ""));
+    h.hand.set({ x: xy[0] - m * 37 * S * sx, y: xy[1] - 150 * S, s: S, sx: sx, lift: form === "type" ? 0.25 : 0.1, ext: ext, spread: form === "type" ? 0.15 : 0.9 });
   }
   function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
   function lerp(a, b, q) { return [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q]; }
@@ -4145,42 +4047,9 @@
     $("tin").textContent = tin > 0 ? fmt(tin) + " ms" : "";
     $("tout").textContent = tout > 0 ? fmt(tout) + " ms" : "";
   }
-  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var playBtn = $("play");
-  function frame(now) {
-    if (t0 === null) t0 = now - tPaused;
-    render((now - t0) % total);
-    raf = requestAnimationFrame(frame);
-  }
-  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
-  function stop() {
-    if (raf === null) return;
-    cancelAnimationFrame(raf); raf = null;
-    if (t0 !== null) tPaused = (performance.now() - t0) % total;
-  }
-  function still() { tPaused = steps[2].s + 200; render(tPaused); }
-  function select(name) {
-    cur = name; build();
-    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-t") === name ? "true" : "false");
-    });
-    stop(); tPaused = 0;
-    if (playing) start(); else still();
-  }
-  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-    b.addEventListener("click", function () { select(b.getAttribute("data-t")); });
-  });
-  playBtn.addEventListener("click", function () {
-    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
-    if (playing) start(); else stop();
-  });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
-  }
-  build();
-  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { start(); render(0); }
-})();
+  var L = PP.loop(root, { btn: $("play"), total: function () { return total; }, render: render, still: function () { return steps[2].s + 200; } });
+  PP.tabs(root, function (name) { cur = name; build(); L.restart(); });
+});
 </script>
 
 <p>We ran two studies on a 2018 15-inch MacBook Pro. First, 30 people performed and rated all 36 postures, which gave nearly 350K labeled images for training; then 20 new people used the live recognizer and compared postures with keyboard shortcuts. The work was led by Nalin Chhibber.</p>

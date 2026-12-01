@@ -234,12 +234,18 @@
 
 <p class="pp-lede">Lightweight AR glasses, built for all-day wear, cannot fit the cameras that wide-field hand tracking needs, so typing on them needs another input device. RingGesture is a ring that tracks the hand with an IMU and senses pinches with electrodes, so you can gesture-type in mid-air with one hand.</p>
 
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="rgd">
 <style>
 #rgd .r-field { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 1.5; }
 #rgd .r-ghost { font-size: 17px; fill: var(--pp-muted); opacity: 0.45; }
 #rgd .r-typed { font-size: 17px; font-weight: 600; fill: var(--global-text-color); }
-#rgd .r-key { fill: color-mix(in srgb, var(--global-text-color) 5%, var(--global-bg-color)); stroke: var(--global-divider-color); stroke-width: 1; }
+#rgd .r-key { fill: color-mix(in srgb, var(--global-text-color) 9%, var(--global-bg-color)); stroke: color-mix(in srgb, var(--global-text-color) 28%, transparent); stroke-width: 1; }
+#rgd #rgd-keys { filter: drop-shadow(0 2px 0 color-mix(in srgb, var(--global-text-color) 30%, transparent)); }
+#rgd .r-pad { fill: #c5c8cd; stroke: #8f949c; stroke-width: 1.5; }
+#rgd .r-band { fill: #d7dade; stroke: #5b6068; stroke-width: 1; }
 #rgd .r-lab { font-size: 14px; fill: var(--pp-muted); text-anchor: middle; }
 #rgd .r-ink { fill: none; stroke: var(--pp-mode); stroke-opacity: 0.8; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 #rgd .r-cur { fill: none; stroke: var(--global-text-color); stroke-width: 2; }
@@ -254,7 +260,7 @@
 #rgd .rgd-sub { display: block; font-size: 0.78rem; color: var(--pp-muted); }
 #rgd .pp-cost b { color: var(--global-theme-color); }
 #rgd .rgd-wrap { background: var(--pp-faint); }
-#rgd .pp-demo-stage { max-width: 500px; margin: 0 auto; background: transparent; }
+#rgd .pp-demo-stage { max-width: 610px; margin: 0 auto; background: transparent; }
 </style>
 <div class="pp-demo-tabs" role="group" aria-label="Choose a condition">
 <span class="rgd-grp">Study 1</span>
@@ -264,7 +270,7 @@
 <button type="button" data-t="naive" aria-pressed="false">Naive Correction</button>
 <button type="button" data-t="fusion" aria-pressed="true">Score Fusion</button>
 </div>
-<div class="rgd-wrap"><svg class="pp-demo-stage" viewbox="0 0 400 242" role="img" aria-label="A cursor gesture-types hello world on a floating QWERTY keyboard. A lane below shows when the finger or pinch is held for each stroke, and a row of model boxes lights up as each stroke is decoded into words.">
+<div class="rgd-wrap"><svg class="pp-demo-stage" viewbox="0 0 490 242" role="img" aria-label="A cursor gesture-types hello world on a floating QWERTY keyboard. A lane below shows when the finger or pinch is held for each stroke, and a row of model boxes lights up as each stroke is decoded into words.">
 <rect class="r-field" x="10" y="6" width="380" height="32" rx="6"></rect>
 <text class="r-ghost" x="22" y="28">hello world</text>
 <text id="rgd-typed" class="r-typed" x="22" y="28"></text>
@@ -277,6 +283,7 @@
 <g id="rgd-bars"></g>
 <text class="r-small" x="10" y="225">model</text>
 <g id="rgd-boxes"></g>
+<g id="rgd-dev"></g>
 </svg></div>
 <div class="pp-demo-readout">
 <div>
@@ -289,7 +296,7 @@
 </div>
 <p class="pp-demo-note">Entry rates, error rates and preferences are measured (Study 1: 32 people on a touchpad; Study 2: 16 people with the ring over 16 blocks). Each loop types two words in the time the measured mean entry rate implies. The cursor paths, the split of time within a word and the ring's jitter are illustrative.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("rgd");
   if (!root) return;
@@ -314,6 +321,11 @@
   var ink = document.getElementById("rgd-ink"), cur = document.getElementById("rgd-cur"), typed = document.getElementById("rgd-typed"),
       gB = document.getElementById("rgd-bars"), gX = document.getElementById("rgd-boxes");
   var tab = "fusion", steps = [], strokes = [], total = 0, Ttype = 0, boxes = [], bars = [];
+  // Inset: the input device. Study 1 used a touchpad; Study 2 a ring worn on the index finger.
+  var vg = d3.select("#rgd-dev"), pad = vg.append("rect").attr("class", "r-pad").attr("x", 408).attr("y", 74).attr("width", 74).attr("height", 96).attr("rx", 8);
+  var vh = PP.poseHand(vg, PP.defs(d3.select(root).select("svg")));
+  var band = vh.over.append("ellipse").attr("class", "r-band").attr("cx", -15).attr("cy", -20).attr("rx", 5).attr("ry", 2.4).attr("transform", "rotate(-20 -15 -20)");
+  var vlab = vg.append("text").attr("class", "r-small").attr("x", 445).attr("y", 62).attr("text-anchor", "middle");
   function trace(letters, jit) {
     var pts = [], i, j, a, b, m, L, w, last = "", seq = [];
     for (i = 0; i < letters.length; i++) if (letters.charAt(i) !== last) { last = letters.charAt(i); seq.push(KEY[last]); }
@@ -375,45 +387,21 @@
     typed.textContent = txt;
     boxes.forEach(function (b, i) { b.setAttribute("class", "r-box" + ((litAll && lit >= 0) || (lit >= i && lit >= 0) ? " is-on" : "")); });
     bars.forEach(function (b) { var w = Math.max(0, Math.min(t, b.s.start + b.s.d) - b.s.start); b.r.setAttribute("width", (320 * w / Ttype).toFixed(1)); });
+    var isRing = k.lane === "pinch";
+    pad.style("display", isRing ? "none" : null); band.style("display", isRing ? null : "none"); vlab.text(isRing ? "ring" : "touchpad");
+    if (isRing) {
+      vh.set(held ? PP.POSE.pinch : PP.POSE.open);
+      vh.g.attr("transform", "translate(448,132) rotate(" + ((c[0] - 200) / 190 * 16).toFixed(1) + ") scale(1.35)");
+    } else {
+      vh.set(PP.POSE.point);
+      vh.g.attr("transform", "translate(" + (423.4 + 74 * (c[0] - 10) / 380).toFixed(1) + "," + (125.7 + 96 * (c[1] - 55) / 110 + (held ? 0 : 5)).toFixed(1) + ") scale(1.1)");
+    }
     var fade = t > total - 400 ? Math.max(0, (total - t) / 400) : 1;
     ink.style.opacity = fade; typed.style.opacity = fade; gB.style.opacity = fade;
   }
-  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var playBtn = document.getElementById("rgd-play");
-  function frame(now) {
-    if (t0 === null) t0 = now - tPaused;
-    render((now - t0) % total);
-    raf = requestAnimationFrame(frame);
-  }
-  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
-  function stop() {
-    if (raf === null) return;
-    cancelAnimationFrame(raf); raf = null;
-    if (t0 !== null) tPaused = (performance.now() - t0) % total;
-  }
-  function still() { tPaused = Ttype + 600; render(tPaused); }
-  function select(name) {
-    tab = name; build();
-    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-t") === name ? "true" : "false");
-    });
-    stop(); tPaused = 0;
-    if (playing) start(); else still();
-  }
-  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-    b.addEventListener("click", function () { select(b.getAttribute("data-t")); });
-  });
-  playBtn.addEventListener("click", function () {
-    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
-    if (playing) start(); else stop();
-  });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
-  }
-  build();
-  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { start(); render(0); }
-})();
+  var L = PP.loop(root, { btn: document.getElementById("rgd-play"), total: function () { return total; }, render: render, still: function () { return Ttype + 600; } });
+  PP.tabs(root, function (name) { tab = name; build(); L.restart(); });
+});
 </script>
 
 <p>We ran two studies. In Study 1, 32 people swiped 40 phrases per condition on a touchpad (a stand-in for perfect tracking) with a simulated ideal decoder, to decide between word-level and phrase-level gesture typing. In Study 2, 16 people wore the ring over four sessions on separate days and typed 16 blocks, each with 10 phrases per word predictor, in counterbalanced order. Junxiao Shen (Reality Labs Research, Meta and University of Bristol) led the work.</p>

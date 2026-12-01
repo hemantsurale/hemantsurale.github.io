@@ -236,26 +236,30 @@
 
 <p class="pp-lede">In VR, the same hand movement can draw, select or move things depending on the mode, so people switch modes constantly. With bare hands there is no button to press, so we measured how fast and how reliably eleven hand actions can do the job, using the method from our <a href="/blog/2017/two-fingers-beat-a-long-press/">touchscreen study</a> adapted to 3D.</p>
 
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="vrm">
 <style>
 #vrm .vrm-exp { background: var(--pp-faint); }
 #vrm .pp-demo-stage { max-height: 330px; }
 #vrm .vrm-exp button { border-radius: 4px; }
-#vrm .v-body { fill: var(--global-bg-color); stroke: var(--pp-muted); stroke-width: 1.5; }
-#vrm .v-hmd { fill: var(--pp-muted); }
-#vrm .v-hmd.is-on { fill: var(--pp-mode); }
-#vrm .v-arm { stroke: color-mix(in srgb, var(--global-text-color) 20%, transparent); stroke-width: 8; stroke-linecap: round; }
+#vrm .v-shirt { fill: #46566b; stroke: #2c3644; stroke-width: 1.5; }
+#vrm .v-hair { fill: #5a4636; }
+#vrm .v-neck { fill: #c9976f; }
+#vrm .v-strap { fill: #1f2126; }
+#vrm .v-hmd { fill: #2a2c31; stroke: #000; stroke-width: 1; }
+#vrm .v-hmd.is-on { fill: var(--pp-mode); stroke: var(--pp-mode); }
+#vrm .v-arm { stroke: #46566b; stroke-width: 12; stroke-linecap: round; }
 #vrm .v-fov { fill: none; stroke: var(--pp-muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
 #vrm .v-sph { fill: var(--global-theme-color); }
 #vrm .v-sph.is-mode, #vrm .v-dot.is-mode, #vrm .v-btn.is-mode { fill: var(--pp-mode); }
 #vrm .v-ln { stroke: var(--global-theme-color); stroke-width: 5; stroke-linecap: round; }
 #vrm .v-ln.is-mode { stroke: var(--pp-mode); }
-#vrm .v-hand { color: color-mix(in srgb, var(--global-text-color) 70%, transparent); }
-#vrm .v-palm { fill: currentColor; }
-#vrm .v-f { fill: none; stroke: currentColor; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; }
+#vrm .v-ctlring { fill: none; stroke: #33363c; stroke-width: 4; }
 #vrm .v-dot { fill: var(--global-theme-color); stroke: var(--global-bg-color); stroke-width: 1.5; }
 #vrm .v-touch { fill: var(--pp-good); stroke: var(--global-bg-color); stroke-width: 1.5; }
-#vrm .v-ctl { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2; }
+#vrm .v-ctl { fill: #26282d; stroke: #000; stroke-width: 1.5; }
 #vrm .v-btn { fill: var(--pp-muted); }
 #vrm .v-btn.is-trig { fill: var(--global-theme-color); }
 #vrm .v-tag { fill: var(--pp-mode); font-weight: 600; font-size: 15px; }
@@ -284,10 +288,13 @@
 <svg class="pp-demo-stage" viewbox="0 0 480 250" role="img" aria-label="Animated compound task seen from behind a standing VR user: the dominant hand draws lines between five pairs of spheres, blue pairs with a plain pinch and red pairs while holding the selected mode-switching posture.">
 <rect class="v-fov" id="vrm-fov" x="34" y="4" width="444" height="186" rx="12"></rect>
 <text class="v-small" id="vrm-fovt" x="468" y="183" text-anchor="end">field of view</text>
-<path class="v-body" d="M102,90 C108,78 152,78 158,90 L160,124 L154,190 L106,190 L100,124 Z"></path>
-<circle class="v-body" cx="130" cy="42" r="18"></circle>
-<rect class="v-hmd" x="113" y="38" width="34" height="7" rx="3"></rect>
-<rect class="v-hmd" id="vrm-hmd" x="108" y="32" width="7" height="19" rx="3"></rect>
+<path class="v-shirt" d="M96,96 C100,80 118,76 130,76 C142,76 160,80 164,96 L162,128 L156,190 L104,190 L98,128 Z"></path>
+<rect class="v-neck" x="123" y="56" width="14" height="24" rx="5"></rect>
+<ellipse class="v-hair" cx="130" cy="42" rx="18" ry="20"></ellipse>
+<rect class="v-strap" x="111" y="37" width="38" height="8" rx="3"></rect>
+<rect class="v-strap" x="127" y="22" width="6" height="18" rx="2"></rect>
+<rect class="v-hmd" id="vrm-hmd" x="106" y="30" width="9" height="22" rx="3"></rect>
+<rect class="v-hmd" x="145" y="30" width="9" height="22" rx="3"></rect>
 <g id="vrm-sph"></g>
 <g id="vrm-lns"></g>
 <line class="v-arm" id="vrm-al" x1="103" y1="90"></line>
@@ -308,7 +315,7 @@
 </div>
 <p class="pp-demo-note">One compound trial (left-to-right direction), played in real time. The pause before each red pair is the technique's measured mean mode-switch time; hand shapes and the rest of the motion are illustrative. ND = non-dominant hand, D = dominant hand; * = drawn with a controller trigger instead of a pinch.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("vrm");
   if (!root) return;
@@ -352,31 +359,26 @@
     dOri: { e: 2, h: "D", cost: 669, mD: "open", dD: "pinch", rot: 50, how: "Rotate the dominant wrist clockwise by more than 45 degrees, then pinch with thumb and index to draw." }
   };
   var ROW = [38, 66, 94, 122, 150], XS = 290, XE = 380, RL = [62, 226];
+  var D = PP.defs(d3.select(root).select("svg"));
   var sphG = document.getElementById("vrm-sph"), lnG = document.getElementById("vrm-lns"), sph = [], lns = [];
   ROW.forEach(function (y, i) {
     var cls = "v-sph" + (i % 2 ? " is-mode" : "");
-    sph.push([el("circle", { "class": cls, cx: XS, cy: y, r: 21 }, sphG), el("circle", { "class": cls, cx: XE, cy: y, r: 21 }, sphG)]);
+    function ball(x) { return [el("circle", { "class": cls, cx: x, cy: y, r: 21 }, sphG), el("circle", { cx: x, cy: y, r: 21, fill: D.url("shade") }, sphG)]; }
+    sph.push(ball(XS).concat(ball(XE)));
     lns.push(el("line", { "class": "v-ln" + (i % 2 ? " is-mode" : ""), x1: XS, y1: y, y2: y }, lnG));
   });
   function makeHand(g, dom) {
-    var h = { g: g, fs: [] };
-    h.c = el("g", {}, g);
+    var ph = PP.poseHand(d3.select(g), D), h = { g: g, set: ph.set };
+    h.c = el("g", {}, ph.under.node());
+    el("ellipse", { "class": "v-ctlring", cx: 0, cy: -50, rx: 13, ry: 8 }, h.c);
     el("rect", { "class": "v-ctl", x: -8, y: -46, width: 16, height: 70, rx: 7 }, h.c);
     h.btn = el("circle", { "class": "v-btn", cx: 0, cy: -35, r: 5 }, h.c);
-    el("rect", { "class": "v-palm", x: -17, y: -13, width: 34, height: 30, rx: 9 }, g);
-    for (var f = 0; f < 5; f++) h.fs.push(el("polyline", { "class": "v-f" }, g));
-    h.touch = el("circle", { "class": "v-touch", r: 4 }, g);
-    if (dom) h.dot = el("circle", { "class": "v-dot", cx: 0, cy: 2, r: 4.5 }, g);
-    g.setAttribute("class", "v-hand");
+    h.touch = el("circle", { "class": "v-touch", r: 4 }, ph.over.node());
+    if (dom) h.dot = el("circle", { "class": "v-dot", cx: 0, cy: 2, r: 4.5 }, ph.over.node());
     return h;
   }
   var HL = makeHand(document.getElementById("vrm-hl"), false), HD = makeHand(document.getElementById("vrm-hd"), true);
-  function pose(h, a) {
-    for (var f = 0; f < 5; f++) {
-      var o = f * 6;
-      h.fs[f].setAttribute("points", a[o] + "," + a[o + 1] + " " + a[o + 2] + "," + a[o + 3] + " " + a[o + 4] + "," + a[o + 5]);
-    }
-  }
+  function pose(h, a) { h.set(a); }
   function mix(a, b, k) { var r = [], i; for (i = 0; i < a.length; i++) r.push(a[i] + (b[i] - a[i]) * k); return r; }
   function ease(p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
   var tagEl = document.getElementById("vrm-tag"), armL = document.getElementById("vrm-al"), armR = document.getElementById("vrm-ar");
@@ -412,7 +414,7 @@
       if (s.k === "move") { q = ease(p); dx = s.fx + (s.tx - s.fx) * q; dy = s.fy + (s.ty - s.fy) * q; rel = s.i % 2 === 0 && s.i > 0 ? Math.max(0, 1 - p * 2.5) : 0; }
       else if (s.k === "eng") { eng = s.i; ef = Math.min(1, (p * k.cost) / morph); }
       else if (s.k === "down") down = p >= 0.5;
-      else if (s.k === "drag") { down = true; dx = XS + (XE - XS) * p; len[s.i] = p; }
+      else if (s.k === "drag") { q = PP.minJerk(p); down = true; dx = XS + (XE - XS) * q; len[s.i] = q; }
       else if (s.k === "up") { if (p >= 0.5) { down = false; if (eng === s.i) { eng = -1; rel = 1; } } }
       else if (s.k === "rest") fade = p < 0.75 ? 1 : (1 - p) * 4;
       if (p < 1) break;
@@ -429,7 +431,7 @@
     if (ct) { HD.touch.setAttribute("cx", ct[0]); HD.touch.setAttribute("cy", ct[1]); }
     HD.btn.setAttribute("class", "v-btn" + (k.cD && down ? " is-trig" : ""));
     HD.dot.setAttribute("class", "v-dot" + (on ? " is-mode" : ""));
-    HD.g.setAttribute("transform", "translate(" + dx.toFixed(1) + "," + (dy - 1.6).toFixed(1) + ") rotate(" + rot.toFixed(1) + ") scale(0.8)");
+    HD.g.setAttribute("transform", "translate(" + (dx + 0.7 * Math.sin(t * 0.012)).toFixed(1) + "," + (dy - 1.6 + 0.7 * Math.sin(t * 0.017)).toFixed(1) + ") rotate(" + rot.toFixed(1) + ") scale(0.8)");
     var lb = k.cL ? "grip" : "open", lx = RL[0], ly = RL[1], lpose = P[lb];
     if (k.h === "L" && act) {
       lpose = mix(P[lb], P[k.mL], m);
@@ -442,55 +444,27 @@
     armL.setAttribute("x2", lx.toFixed(1)); armL.setAttribute("y2", (ly + 13).toFixed(1));
     armR.setAttribute("x2", dx.toFixed(1)); armR.setAttribute("y2", (dy + 12).toFixed(1));
     sph.forEach(function (pr, i) {
-      pr[0].style.fillOpacity = i === cur ? 0.9 : 0.15;
-      pr[1].style.fillOpacity = i === cur ? 0.45 : 0.12;
+      pr[0].style.fillOpacity = i === cur ? 0.95 : 0.15; pr[1].style.opacity = i === cur ? 1 : 0.2;
+      pr[2].style.fillOpacity = i === cur ? 0.5 : 0.12; pr[3].style.opacity = i === cur ? 0.6 : 0.2;
       lns[i].setAttribute("x2", (XS + (XE - XS) * len[i]).toFixed(1));
       lns[i].style.opacity = len[i] > 0 ? fade : 0;
     });
     tagEl.style.opacity = on ? 1 : 0;
     tagEl.setAttribute("y", ROW[cur] + 5);
   }
-  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var playBtn = document.getElementById("vrm-play");
-  function frame(now) {
-    if (t0 === null) t0 = now - tPaused;
-    render((now - t0) % total);
-    raf = requestAnimationFrame(frame);
-  }
-  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
-  function stop() {
-    if (raf === null) return;
-    cancelAnimationFrame(raf); raf = null;
-    if (t0 !== null) tPaused = (performance.now() - t0) % total;
-  }
-  function still() {
-    var s, j; for (j = 0; j < steps.length; j++) { s = steps[j]; if (s.k === "drag" && s.i === 1) break; }
-    tPaused = s.start + s.d * 0.5; render(tPaused);
-  }
+  var L = PP.loop(root, { btn: document.getElementById("vrm-play"), total: function () { return total; }, render: render,
+    still: function () { var s, j; for (j = 0; j < steps.length; j++) { s = steps[j]; if (s.k === "drag" && s.i === 1) break; } return s.start + s.d * 0.5; } });
   function each(sel, fn) { Array.prototype.forEach.call(root.querySelectorAll(sel), fn); }
-  function select(name) {
+  var pick = PP.tabs(root, function (name) {
     var e = T[name].e;
     tech = name; build();
-    each("[data-t]", function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === name ? "true" : "false"); });
     each("[data-e]", function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-e") === String(e) ? "true" : "false"); });
     document.getElementById("vrm-t1").style.display = e === 1 ? "" : "none";
     document.getElementById("vrm-t2").style.display = e === 2 ? "" : "none";
-    stop(); tPaused = 0;
-    if (playing) start(); else still();
-  }
-  each("[data-t]", function (b) { b.addEventListener("click", function () { select(b.getAttribute("data-t")); }); });
-  each("[data-e]", function (b) { b.addEventListener("click", function () { select(b.getAttribute("data-e") === "1" ? "ndDev" : "dMid"); }); });
-  playBtn.addEventListener("click", function () {
-    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
-    if (playing) start(); else stop();
+    L.restart();
   });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
-  }
-  build();
-  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { start(); }
-})();
+  each("[data-e]", function (b) { b.addEventListener("click", function () { pick(b.getAttribute("data-e") === "1" ? "ndDev" : "dMid"); }); });
+});
 </script>
 
 <p>Participants stood in an HTC Vive and connected five pairs of spheres, pinching to start and end each line; red pairs had to be drawn in the other mode. 16 people tried eight techniques in Experiment 1 (720 lines each), and 12 more tried four in Experiment 2 (360 lines each).</p>

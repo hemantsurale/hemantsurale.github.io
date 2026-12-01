@@ -240,6 +240,9 @@
 
 <p class="pp-lede">Looking down at a phone while walking splits attention between the screen and the street. Viago lets you start browsing by looking, keep going by listening with the phone at your side, and pick up where you left off when you look again.</p>
 
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script defer src="/assets/js/ppd3.js"></script>
+
 <div class="pp-demo" id="vgo">
 <style>
 #vgo .pp-demo-stage { max-height: 400px; }
@@ -255,7 +258,8 @@
 #vgo .d-seg.is-on.m3 { fill: color-mix(in srgb, var(--global-theme-color) 25%, transparent); stroke: var(--global-theme-color); }
 #vgo .d-ring { fill: var(--global-bg-color); stroke: var(--pp-muted); stroke-width: 1.5; }
 #vgo .d-ring.is-on { fill: var(--global-theme-color); stroke: var(--global-theme-color); }
-#vgo .d-phone { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2; }
+#vgo .d-phone { fill: #17181c; stroke: #000; stroke-width: 1.5; }
+#vgo .d-scr { fill: var(--global-bg-color); }
 #vgo .d-ui { fill: color-mix(in srgb, var(--global-text-color) 30%, transparent); }
 #vgo .d-pic { fill: color-mix(in srgb, var(--global-text-color) 14%, transparent); }
 #vgo .d-btn { fill: none; stroke: var(--pp-muted); stroke-width: 1.2; }
@@ -285,6 +289,7 @@
 <text class="d-m" x="4" y="66" id="vgo-st2"></text>
 <text class="d-chime" x="376" y="50" text-anchor="end" id="vgo-chime">♪ chime</text>
 <rect class="d-phone" x="132" y="36" width="116" height="226" rx="14"></rect>
+<rect class="d-scr" x="136" y="40" width="108" height="218" rx="10"></rect>
 <g id="vgo-e-name"><circle class="d-ui" cx="150" cy="66" r="7"></circle><text class="d-sm" x="161" y="64" font-weight="600">Judy Moore</text><text class="d-sm d-m" x="161" y="79">7 hours ago</text></g>
 <g id="vgo-e-text"><rect class="d-ui" x="144" y="91" width="92" height="4" rx="2"></rect><rect class="d-ui" x="144" y="99" width="74" height="4" rx="2"></rect></g>
 <g id="vgo-e-img"><rect class="d-pic" x="144" y="112" width="92" height="54" rx="3"></rect><path class="d-ui" d="M152,160 L170,138 L184,152 L196,142 L228,160 Z"></path></g>
@@ -302,6 +307,7 @@
 <circle class="d-touch" id="vgo-tap"></circle>
 <circle class="d-touch" id="vgo-tap2"></circle>
 <path class="d-touch" id="vgo-swipe" d="M-16,0 L16,0 M8,-7 L16,0 L8,7"></path>
+<g id="vgo-fg"></g>
 <g id="vgo-bub"><rect class="d-bub" id="vgo-bubr" y="92" width="122" rx="8"></rect><text class="d-say" id="vgo-l0" y="113"></text><text class="d-say" id="vgo-l1" y="131"></text><text class="d-say" id="vgo-l2" y="149"></text><text class="d-sm d-m" id="vgo-tag"></text></g>
 </svg>
 <div class="pp-demo-readout">
@@ -315,7 +321,7 @@
 </div>
 <p class="pp-demo-note">The steps, spoken lines and gestures follow the paper's description of Viago and its Study 2 task; the timing is illustrative. The rating under each transition is the Study 2 mean on a 7-point scale. Colors follow this site's theme; in the app, V2A cues are orange and A2V cues are blue.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("vgo");
   if (!root) return;
@@ -349,6 +355,7 @@
   }
   var KEYS = ["post", "name", "text", "img", "like", "share"], EL = ["name", "text", "img", "like", "share", "next"];
   var step = 1, DUR = 3600;
+  var fg = PP.hand(d3.select($("fg")), PP.defs(d3.select(root).select("svg")));
   function has(list, k) { return list ? (" " + list + " ").indexOf(" " + k + " ") >= 0 : false; }
   function clamp(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
   function render(p) {
@@ -378,6 +385,11 @@
       tap2.setAttribute("cx", s.gx); tap2.setAttribute("cy", s.gy); tap2.setAttribute("r", (4 + 14 * q2).toFixed(1)); tap2.style.opacity = q2 > 0 ? 1 - q2 : 0;
       sw.setAttribute("transform", "translate(" + (s.gx - 20 + 40 * q).toFixed(1) + "," + s.gy + ")"); sw.style.opacity = 1 - q * 0.8;
     }
+    // A finger performs the gesture: it lands as each ripple starts, and stays down for a swipe.
+    var u = 2 * p, lf = s.g === "swipe" ? (q < 1 ? 0 : 1) : s.g === "double" ? Math.min(Math.abs(u - 0.04), Math.abs(u - 0.39)) / 0.16 : Math.abs(u - 0.05) / 0.3;
+    lf = PP.clamp(lf);
+    fg.g.style("display", s.g ? null : "none");
+    if (s.g) fg.set({ x: s.gx + (s.g === "swipe" ? -20 + 40 * q : 0) + 2, y: s.gy + 3 + 9 * lf, s: 0.36, lift: lf, rot: -8 });
     $("bub").style.display = s.say ? "" : "none";
     if (s.say) {
       x0 = s.right ? 254 : 4;
@@ -401,10 +413,9 @@
     var e = now - t0;
     if (e >= DUR) { step = (step + 1) % S.length; t0 = now; e = 0; }
     tPaused = e; render(e / DUR);
-    raf = requestAnimationFrame(frame);
   }
-  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
-  function stop() { if (raf === null) return; cancelAnimationFrame(raf); raf = null; }
+  function start() { if (raf === null && playing && visible) { t0 = null; raf = d3.timer(frame); } }
+  function stop() { if (raf === null) return; raf.stop(); raf = null; }
   function setPlaying(v) { playing = v; playBtn.textContent = v ? "Pause" : "Play"; if (v) start(); else stop(); }
   function go(n) { step = (n + S.length) % S.length; tPaused = 0; stop(); if (playing) start(); else render(0.3); }
   Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
@@ -416,9 +427,11 @@
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
   }
-  step = 1;
-  if (reduce) { setPlaying(false); render(0.3); } else { step = 0; render(0); start(); }
-})();
+  // ?step=N opens a given step, paused.
+  var qs = /[?&]step=(\d+)/.exec(location.search);
+  step = qs ? +qs[1] % S.length : 1;
+  if (qs || reduce) { setPlaying(false); render(qs ? 0.06 : 0.3); } else { step = 0; render(0); start(); }
+});
 </script>
 
 <p>Viago runs as an Android background service on a Pixel 7 Pro. Thirteen people tried it while walking through a coffee shop with chairs, tables and hanging lamps in the way: among 50 posts they had to share Judy Moore’s six gardening posts and like her six others, while chimes at unplanned moments told them to switch modes.</p>

@@ -418,6 +418,126 @@ Hemant Bhaskar Surale<sup>1</sup>, Fabrice Matulic<sup>1</sup>, Daniel Vogel<sup
 
 <p>Like Li et al., we used a synthetic, linear task with a single mode switched at a high and regular frequency. This allows fine-grained analysis, but results should be validated in more realistic tasks and with more than two modes. Knuckle, hard press, and thumb-on-finger required participants to wear extra sensors, and results could change with other sensing. The non-preferred hand button had a fixed size and position, and the 500 ms long press duration could be further optimized.</p>
 
+<h2 id="study-blueprint">Study blueprint</h2>
+
+<p>How we designed, ran and analysed the study, in enough detail to follow or replicate it. The reference under each label points to the section and page of the paper. Hypotheses tagged <em>Inferred</em> are not stated in the paper; they follow from its goals and design.</p>
+
+<div class="bp-list"><details class="bp"><summary><span class="bp-meta"><span>Study 1</span><span class="bp-kind">Quantitative</span></span><span class="bp-name">Experiment: Six touch mode-switching techniques, sitting vs standing</span><span class="bp-core"><b>Core finding:</b> twofinger was fastest (222ms mean mode-switch time) and longpress slowest (1244ms, more than five times slower); pose had no significant effect on mode-switch time.</span><span class="bp-toggle"><span class="bp-show">Show full blueprint</span><span class="bp-hide">Hide blueprint</span></span></summary><div class="bp-grp">Question</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Research question</span><span class="bp-src">Experiment, p. 3270</span>
+</div>
+<div class="bp-val"><p>How do six touch mode-switching techniques compare in mode-switch time, errors, and subjective ratings on a tablet, seated and standing?</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Hypotheses</span><span class="bp-inf" title="Not stated in the paper; follows from its stated goals and design">Inferred</span><span class="bp-src">Introduction, p. 3267; Background and Related Work, p. 3268; Results: Mode-Switching Time, p. 3272</span>
+</div>
+<div class="bp-val"><ul>
+<li>H1: Technique affects mode-switch time; longpress, with its 500ms hold, is slowest.</li>
+<li>H2: Standing with the tablet on the forearm changes mode-switch time and error rate relative to sitting, differently per technique.</li>
+<li>H3: Touch mode switching is slower and more error-prone than Li et al.'s pen results for analogous techniques.</li>
+</ul></div>
+</div>
+<div class="bp-grp">Design</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Participants</span><span class="bp-src">Experiment: Participants, p. 3270</span>
+</div>
+<div class="bp-val"><p>N = 36 (mean age 24.1 sd = 2.4, 8 women, all right-handed); 24 had multi-touch tablet experience; $10 remuneration.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Design</span><span class="bp-src">Experiment: Design and Procedure, p. 3271; Mode-switching Time, p. 3271</span>
+</div>
+<div class="bp-val"><p>Mixed: pose between-subjects (18 each, random assignment) x technique within-subjects (6). Per technique: 9 alternating blocks (5 baseline, 4 compound) x 4 directions (N, E, S, W, random order) x 5 crossings; 1,080 crossings per participant, 38,880 in total.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Independent variables</span><span class="bp-src">Experiment: Design and Procedure, p. 3271</span>
+</div>
+<div class="bp-val"><ul>
+<li>Technique (within, 6 levels: longpress, twofinger, nonpref, hardpress, thumb, knuckle)</li>
+<li>Pose (between, 2 levels: sit, tablet flat on a table; stand, tablet held on the non-dominant forearm)</li>
+</ul></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Dependent variables</span><span class="bp-src">Experiment: Quantitative Measures, p. 3271; Results: Subjective Ratings, pp. 3273-3274</span>
+</div>
+<div class="bp-val"><ul>
+<li>Mode-switch time (ms): mean error-free full-cycle time (two crossings) of a compound block minus that of its two adjacent baseline blocks; 8 values per participant per technique</li>
+<li>Error rates (%): crossing (ends not crossed in order and direction), out-of-target (rectangle missed), mode-in (red crossed without the mode), mode-out (next grey crossed in the mode), combined</li>
+<li>Ratings (continuous 1 to 5, 5 best): ease-of-learning, ease-of-use, accuracy, speed, eye fatigue, hand fatigue</li>
+</ul></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Apparatus</span><span class="bp-src">Mode Switching Techniques, pp. 3268-3270; Experiment: Apparatus, p. 3270</span>
+</div>
+<div class="bp-val"><p>Google Nexus 10 (2560 x 1600 px, 300 PPI), Processing, 100 ms latency. longpress: 500ms hold within 3mm. twofinger: midpoint of two touches. nonpref: 45 x 25mm on-screen button. hardpress: MYO EMG armband, per-participant thresholds. thumb: index-finger FSR, 51 psi. knuckle: back-of-hand accelerometer.</p></div>
+</div>
+<div class="bp-grp">Procedure</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Task and procedure</span><span class="bp-src">Experiment: Tasks, pp. 3270-3271; Design and Procedure, p. 3271; Mode Switching Techniques: Hard Press, p. 3269</span>
+</div>
+<div class="bp-val"><p>Cross five 20 x 22 mm rectangles in a row through their 20 mm ends. Baseline: all grey, normal touch. Compound: alternating grey and red, red crossed in the mode. Errors beep and require re-crossing. Per technique: sensor calibration, 1 to 3 min training, 9 blocks; breaks allowed. Ratings at the end; under 1 hour.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Baseline</span><span class="bp-src">Experiment: Tasks, p. 3270; Mode-switching Time, p. 3271</span>
+</div>
+<div class="bp-val"><p>Baseline task (all grey, normal touch), subtracted from the compound task to remove shared movement overhead (subtraction method, as in Li et al.).</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Pilot</span><span class="bp-src">Mode Switching Techniques: Two-Finger Multi-touch and Hard Press, p. 3269; Limitations, p. 3276</span>
+</div>
+<div class="bp-val"><p>5-person pilot: EMG hard press classifier almost 99% accurate. Pilot tests set the two-finger midpoint input and the nonpref button size and position.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Confounds and controls</span><span class="bp-src">Mode Switching Techniques: Non-Preferred Hand, p. 3269; Experiment: Design and Procedure, p. 3271</span>
+</div>
+<div class="bp-val"><ul>
+<li>Order: 6 x 6 Latin square for technique</li>
+<li>Learning: 1 to 3 min training per technique</li>
+<li>Fatigue: 4 directions instead of Li et al.'s 8; breaks between blocks</li>
+<li>Reach: nonpref button placed in a corner reachable in each pose</li>
+</ul></div>
+</div>
+<div class="bp-grp">Analysis</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Statistical analysis</span><span class="bp-src">Results, p. 3271; Data Pre-Processing and Learning Effects, p. 3272; Subjective Ratings, p. 3273</span>
+</div>
+<div class="bp-val"><p>Repeated measures ANOVA; Bonferroni-corrected pairwise t-tests after significant effects. Greenhouse-Geisser (ϵ &lt; 0.75) or Huynh-Feldt (ϵ ≥ 0.75) for sphericity. Error-free crossing times &gt; 3 SD from the mean per task and pose removed (4.6%). Mode-switch time: 306ms added, then log transform (Shapiro-Wilk, Anderson-Darling). Ratings: Aligned Rank Transform. Effect size η<sup>2</sup><sub>p</sub>.</p></div>
+</div>
+<div class="bp-grp">Results</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Key results</span><span class="bp-src">Results: Mode-Switching Time and Error Analysis, pp. 3272-3273; Figs. 4-5, p. 3272; Subjective Ratings, pp. 3273-3274</span>
+</div>
+<div class="bp-val"><ul>
+<li>Technique effect on mode-switch time, F(5, 170) = 109.52, p &lt; .0001, η<sup>2</sup><sub>p</sub> = .76; no pose effect; no learning effect.</li>
+<li>twofinger 222ms, nonpref 311ms, thumb 408ms, knuckle 500ms and hardpress 568ms (not significantly different), longpress 1244ms; other pairs p &lt; .0001.</li>
+<li>Combined error, pose x technique, F(3.40, 115.66) = 3.02, p = .012, η<sup>2</sup><sub>p</sub> = .081: sit 4.8% to 7.5%, no differences; stand hardpress 13.5%, nonpref 10.8%.</li>
+<li>Out-of-target error, F(5, 170) = 5.41, p &lt; .0001, η<sup>2</sup><sub>p</sub> = .14: thumb lowest (1.0%), twofinger 5.9%.</li>
+<li>Ratings: hardpress least accurate (p &lt; .007); hardpress and knuckle more tiring and less easy to use than the others (all p &lt; .032).</li>
+</ul></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Limitations</span><span class="bp-src">Limitations, p. 3276</span>
+</div>
+<div class="bp-val"><ul>
+<li>Synthetic linear task with one mode switched at a high, regular frequency.</li>
+<li>Knuckle, hard press, and thumb-on-finger relied on worn sensors.</li>
+<li>Fixed nonpref button size and position; 500ms long press not optimized.</li>
+</ul></div>
+</div></details></div>
+
 <h2 id="publication">Publication</h2>
 
 <p>Hemant Bhaskar Surale, Fabrice Matulic, and Daniel Vogel. 2017. Experimental Analysis of Mode Switching Techniques in Touch-based User Interfaces. In <em>Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems (CHI ‘17)</em>, Denver, CO, USA. ACM, 3267-3280. <a href="https://doi.org/10.1145/3025453.3025865" rel="external nofollow noopener" target="_blank">https://doi.org/10.1145/3025453.3025865</a></p>

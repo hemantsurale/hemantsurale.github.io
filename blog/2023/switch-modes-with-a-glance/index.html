@@ -416,9 +416,228 @@ Yanfei Hu Fleischhauer<sup>1</sup>, Hemant Surale<sup>2</sup>, Florian Alt<sup>3
 
 <p>We ran both studies in a lab. On the move, hands may be less steady, which could make gaze shortcuts more useful, but eye tracking may be less precise. Participants were students and employees of the local university; other groups, such as older users, may benefit more from reduced physical effort. The follow-up study was small (N=6) and has limited statistical power. Finally, our menu targets were large by the standards of regular menus, though typical for gaze interfaces; nested menus could address this.</p>
 
+<h2 id="study-blueprints">Study blueprints</h2>
+
+<p>How we designed, ran and analysed each of the 2 studies, in enough detail to follow or replicate it. The reference under each label points to the section and page of the paper. Hypotheses tagged <em>Inferred</em> are not stated in the paper; they follow from its goals and design.</p>
+
+<div class="bp-list">
+<details class="bp"><summary><span class="bp-meta"><span>Study 1</span><span class="bp-kind">Quantitative</span></span><span class="bp-name">First experiment: Gaze-based mode-switching</span><span class="bp-core"><b>Core finding:</b> Dwell and gazetap removed the hand's trip to the menu and lowered hand fatigue but were slower than the manual baseline (1236 and 1246 ms vs 1003 ms); most participants still preferred gaze.</span><span class="bp-toggle"><span class="bp-show">Show full blueprint</span><span class="bp-hide">Hide blueprint</span></span></summary><div class="bp-grp">Question</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Research question</span><span class="bp-src">Sec. 1 Introduction, p. 1; Sec. 3 First Experiment, p. 3</span>
+</div>
+<div class="bp-val"><p>How does gaze-based menu selection, interleaved with pen or touch drawing on a tablet, compare with hand-based selection in mode-switching time, errors, effort, and preference?</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Hypotheses</span><span class="bp-inf" title="Not stated in the paper; follows from its stated goals and design">Inferred</span><span class="bp-src">Sec. 1 Introduction, p. 1; Sec. 2 Related Work, p. 2</span>
+</div>
+<div class="bp-val"><ul>
+<li>H1: Dwell and gazetap have shorter menu selection time than the manual baseline.</li>
+<li>H2: Dwell and gazetap cause less hand fatigue than the manual baseline.</li>
+<li>H3: Participants prefer dwell and gazetap over the manual baseline.</li>
+</ul></div>
+</div>
+<div class="bp-grp">Design</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Participants</span><span class="bp-src">Sec. 3.6 Participants, p. 4</span>
+</div>
+<div class="bp-val"><p>N = 18 paid participants (9 female, 9 male, all right-handed), aged 20 to 56 (M=27.97, SD=8.16), recruited via university mailing lists and within the institute. Self-rated experience, 1 to 5: tablets M=3.77 (SD=1.1), gaze M=2.37 (SD=1.45), pen M=1.9 (SD=1.18).</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Design</span><span class="bp-src">Sec. 3.1 Experimental Protocol and Task, p. 3; Sec. 3.2 Study Design and Independent Variables, p. 3</span>
+</div>
+<div class="bp-val"><p>Within-subjects, 3 techniques × 2 devices, Latin square order. Baseline blocks: 5 rectangle crossings. Compound blocks: a colour-coded menu selection before crossings 2 and 4. 3 techniques × 2 devices × 3 positions × 4 directions × 2 block types × 5 crossings = 720 crossings per participant.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Independent variables</span><span class="bp-src">Sec. 3.2 Study Design and Independent Variables, p. 3; Fig. 4 and Fig. 5, p. 4</span>
+</div>
+<div class="bp-val"><ul>
+<li>Technique: dwell (500 ms fixation), gazetap (look, then tap in place), manual baseline (move pen or finger to the item)</li>
+<li>Device: finger touch, pen</li>
+<li>Menu item position (3)</li>
+<li>Crossing direction (4: up, down, left, right)</li>
+<li>Block type: baseline, compound</li>
+</ul></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Dependent variables</span><span class="bp-src">Sec. 3.4 Evaluation Metrics, p. 4; Sec. 3.5 Procedure, p. 4; Fig. 8, p. 5</span>
+</div>
+<div class="bp-val"><ul>
+<li>Menu selection time (Subtraction Method): mean cycle time in compound minus baseline blocks; cycles span crossings 1 to 3 and 3 to 5</li>
+<li>Crossing error (wrong direction, or starts/ends inside the target), out of target error (misses the target), mode error (no mode selected)</li>
+<li>Usability, 1 to 5: easy to learn, easy to use, accurate, fast, comfortable for the eyes, comfortable for the hands</li>
+<li>Ranking of the 6 conditions</li>
+</ul></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Apparatus</span><span class="bp-src">Sec. 3.3 Setup and Apparatus, pp. 3-4; Fig. 1 and Fig. 2, p. 3</span>
+</div>
+<div class="bp-val"><p>Microsoft Surface Pro 4 (12.3", 2736×1824px, 267 ppi) at 60° tilt, Surface Pro Pen, Tobii 4c eye tracker below the screen, ~60cm viewing distance; Java with Processing (v3.0). Three 1.33 cm menu items, 8 cm apart, at the top, each with a 4×4cm invisible gaze area. Crossing rectangles 1.45 × 1.37 cm, 3.1 cm apart, on the right side. Gaze accuracy about 1 cm (≈0.954°).</p></div>
+</div>
+<div class="bp-grp">Procedure</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Task and procedure</span><span class="bp-src">Sec. 3.1 Experimental Protocol and Task, p. 3; Sec. 3.5 Procedure, p. 4</span>
+</div>
+<div class="bp-val"><p>Briefing, consent, demographics, calibration. About 30 seconds of training (three to five trials) before each technique. Breaks recommended between blocks. Usability questionnaire after each technique, final ranking, brief interview. 45 to 50 minutes.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Baseline</span><span class="bp-src">Sec. 3.2 Study Design and Independent Variables, p. 3; Sec. 3.1 Experimental Protocol and Task, p. 3</span>
+</div>
+<div class="bp-val"><p>Fully hand-based selection: move the finger or pen to the menu item, the default behaviour in contemporary applications.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Confounds and controls</span><span class="bp-src">Sec. 3.2 Study Design and Independent Variables, p. 3; Sec. 3.3 Setup and Apparatus, p. 4; Sec. 3.5 Procedure, p. 4</span>
+</div>
+<div class="bp-val"><ul>
+<li>Order: Latin square; block type counterbalanced; positions randomised</li>
+<li>Direction: fixed per block, randomized across blocks</li>
+<li>Tracker occlusion: crossing task on the right side</li>
+<li>Learning: no learning effect across blocks</li>
+</ul></div>
+</div>
+<div class="bp-grp">Analysis</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Statistical analysis</span><span class="bp-src">Sec. 3.7 Results, pp. 4-5</span>
+</div>
+<div class="bp-val"><p>Outliers more than 3SD from the condition and participant mean removed with their cycle (2.6% of crossings); error tasks and their cycle removed for time (5.2%). Time: repeated measures ANOVA, Greenhouse-Geisser corrections, Bonferroni-corrected post hoc; Shapiro-Wilk confirmed normality. Errors and Likert ratings: Friedman tests, Bonferroni-corrected Wilcoxon Signed Rank tests.</p></div>
+</div>
+<div class="bp-grp">Results</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Key results</span><span class="bp-src">Sec. 3.7 Results, p. 5; Fig. 6, Fig. 7, Table 1, and Fig. 8, p. 5</span>
+</div>
+<div class="bp-val"><ul>
+<li>Menu selection time, pen / touch (Fig. 6): dwell 1239 / 1233 ms, gazetap 1211 / 1281 ms, baseline 1013 / 993 ms. Technique F<sub>1.715,29.161</sub> = 12.032, p &lt; .001; baseline faster than dwell (p &lt; .001) and gazetap (p &lt; .006).</li>
+<li>Combined error, pen / touch (Fig. 7): dwell 1.23 / 1.18%, gazetap 2.61 / 2.86%, baseline 1.61 / 2.08%; χ<sup>2</sup>(2) = 18.657, p &lt; .001, dwell below gazetap (Z = -3.37, p &lt; .003). Crossing error (χ<sup>2</sup>(2) = 6.426, p &lt; .041): dwell below baseline (Z = -2.516, p = .036). Out of target error (χ<sup>2</sup>(2) = 10.531, p &lt; .006): dwell (Z = -3, p &lt; .009) and baseline (Z = -2.987, p &lt; .009) below gazetap.</li>
+<li>Ease of use (χ<sup>2</sup>(2) = 20.5, p &lt; .001) and speed (χ<sup>2</sup>(2) = 20.48, p &lt; .001): dwell (p = .002) and baseline (p &lt; .001) above gazetap. Learning (χ<sup>2</sup>(2) = 11.9, p &lt; .003): baseline above gazetap (p &lt; .004).</li>
+<li>Eye fatigue (χ<sup>2</sup>(2) = 8.3, p &lt; .016) lower for baseline than dwell (p = .023); hand fatigue (χ<sup>2</sup>(2) = 18.2, p &lt; .001) lower for dwell (p &lt; .001) and gazetap (p = .039) than baseline.</li>
+<li>Ranked first: dwell &amp; pen (5), gazetap &amp; pen (5), dwell &amp; touch (4), gazetap &amp; touch (2), pen (2), touch (0).</li>
+</ul></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Limitations</span><span class="bp-src">Sec. 5 Limitations, p. 7</span>
+</div>
+<div class="bp-val"><ul>
+<li>Lab study only; mobile tablet use was not tested.</li>
+<li>Participants were students and employees of the local university.</li>
+<li>Menu targets were large compared with standard menus.</li>
+</ul></div>
+</div></details><details class="bp"><summary><span class="bp-meta"><span>Study 2</span><span class="bp-kind">Quantitative</span></span><span class="bp-name">Follow-up experiment: Unifying mode-switching and application</span><span class="bp-core"><b>Core finding:</b> gazetap* cut menu selection time by 46.6% relative to the manual baseline and 59.8% relative to dwell (F<sub>1.42,7.1</sub> = 47, p &lt; .001; 525 ms pen, 513 ms touch), with no significant post hoc error differences.</span><span class="bp-toggle"><span class="bp-show">Show full blueprint</span><span class="bp-hide">Hide blueprint</span></span></summary><div class="bp-grp">Question</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Research question</span><span class="bp-src">Sec. 4 Follow-up Experiment: Unifying Mode-Switching and Application, pp. 6-7</span>
+</div>
+<div class="bp-val"><p>Does gazetap*, which continues the gazetap touch-down straight into the drawing stroke, shorten menu selection time compared with dwell and the manual baseline?</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Hypotheses</span><span class="bp-inf" title="Not stated in the paper; follows from its stated goals and design">Inferred</span><span class="bp-src">Sec. 4 Follow-up Experiment, pp. 6-7</span>
+</div>
+<div class="bp-val"><ul>
+<li>H1: gazetap* has shorter menu selection time than the manual baseline and dwell.</li>
+<li>H2: With gazetap*, users start the crossing stroke while their gaze is still on the menu, unlike with gazetap.</li>
+</ul></div>
+</div>
+<div class="bp-grp">Design</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Participants</span><span class="bp-src">Sec. 4 Follow-up Experiment, p. 7</span>
+</div>
+<div class="bp-val"><p>N = 6.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Design</span><span class="bp-src">Sec. 4 Follow-up Experiment, p. 7; Sec. 3.2 Study Design and Independent Variables, p. 3</span>
+</div>
+<div class="bp-val"><p>Same within-subjects design as the first experiment (3 techniques × 2 devices; 3 positions × 4 directions × 2 block types × 5 crossings), with gazetap* replacing gazetap.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Independent variables</span><span class="bp-src">Sec. 4 Follow-up Experiment, pp. 6-7</span>
+</div>
+<div class="bp-val"><ul>
+<li>Technique: dwell; gazetap* (look at the menu item, touch down at the current location to switch the mode, then touch-drag to draw the line without lifting the pen or finger); manual baseline</li>
+<li>Device: pen, touch</li>
+<li>Menu position, crossing direction, block type as in the first experiment</li>
+</ul></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Dependent variables</span><span class="bp-src">Sec. 3.4 Evaluation Metrics, p. 4; Sec. 4 Follow-up Experiment, p. 7; Fig. 10, p. 6</span>
+</div>
+<div class="bp-val"><ul>
+<li>Menu selection time and error rates, defined as in the first experiment</li>
+<li>Gaze-to-switch-task distance (cm) between gaze and the crossing target, from -650 to 400 ms around the crossing touch-down (t=0); mean gaze point in a [-25 ms, 25 ms] window</li>
+</ul></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Apparatus</span><span class="bp-src">Sec. 4 Follow-up Experiment, p. 7; Sec. 3.3 Setup and Apparatus, pp. 3-4</span>
+</div>
+<div class="bp-val"><p>Reused from the first experiment (Sec. 3.3 Setup and Apparatus, pp. 3-4).</p></div>
+</div>
+<div class="bp-grp">Procedure</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Task and procedure</span><span class="bp-src">Sec. 4 Follow-up Experiment, p. 7; Sec. 3.5 Procedure, p. 4</span>
+</div>
+<div class="bp-val"><p>Reused from the first experiment (Sec. 3.5 Procedure, p. 4), with gazetap* in place of gazetap.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Baseline</span><span class="bp-src">Sec. 4 Follow-up Experiment, p. 6</span>
+</div>
+<div class="bp-val"><p>Manual baseline and dwell, as in the first experiment. gazetap* extends gazetap rather than dwell because dwell enhancements (lower time thresholds, time/error trade-offs) are already extensively studied.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Confounds and controls</span><span class="bp-src">Sec. 4 Follow-up Experiment, p. 7; Sec. 3.2 Study Design and Independent Variables, p. 3</span>
+</div>
+<div class="bp-val"><p>Order and randomisation reused from the first experiment</p></div>
+</div>
+<div class="bp-grp">Analysis</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Statistical analysis</span><span class="bp-src">Sec. 4 Follow-up Experiment, p. 7; Fig. 10, p. 6</span>
+</div>
+<div class="bp-val"><p>Menu selection time: repeated measures ANOVA (F1.42,7.1) with post hoc pairwise comparisons. Error rate: Friedman test (χ<sup>2</sup>(2)) with post hoc tests. Gaze: gaze-to-switch-task distance over time around touch-down, per condition, compared with the first experiment (Fig. 10).</p></div>
+</div>
+<div class="bp-grp">Results</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Key results</span><span class="bp-src">Sec. 4 Follow-up Experiment, p. 7; Fig. 9 and Fig. 10, p. 6</span>
+</div>
+<div class="bp-val"><ul>
+<li>Menu selection time (Fig. 9a): dwell pen 1319, dwell touch 1267, gazetap* pen 525, gazetap* touch 513, pen 999, touch 947 ms. F<sub>1.42,7.1</sub> = 47, p &lt; .001; gazetap* 46.6% faster than the manual baseline and 59.8% faster than dwell (both p &lt; .001).</li>
+<li>Combined error (Fig. 9b): dwell pen 4.47, dwell touch 4.17, gazetap* pen 6.94, gazetap* touch 10.28, pen 4.32, touch 4.14%. χ<sup>2</sup>(2) = 6.3, p &lt; .042; no significant post hoc differences.</li>
+<li>Gaze at stroke start: close to the crossing target for gazetap and the other techniques in the first experiment; far from it, on the menu, for gazetap*, so users drew the line eyes-free (Fig. 10).</li>
+</ul></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Limitations</span><span class="bp-src">Sec. 4 Follow-up Experiment, p. 7; Sec. 5 Limitations, p. 7</span>
+</div>
+<div class="bp-val"><ul>
+<li>Quick follow-up with a small sample and limited statistical power.</li>
+<li>Eyes-free stroke starts contribute to the speed/error trade-off; gazetap* fits rapid, short ink tasks.</li>
+</ul></div>
+</div></details>
+</div>
+
 <h2 id="publication">Publication</h2>
 
-<p>Yanfei Hu Fleischhauer, Hemant Surale, Florian Alt, and Ken Pfeuffer. 2023. Gaze-based Mode-Switching to Enhance Interaction with Menus on Tablets. In <em>2023 Symposium on Eye Tracking Research and Applications (ETRA ’23)</em>, Tübingen, Germany. ACM, Article 7, 8 pages. <a href="https://doi.org/10.1145/3588015.3588409" rel="external nofollow noopener" target="_blank">https://doi.org/10.1145/3588015.3588409</a></p>
+<p>Yanfei Hu Fleischhauer, Hemant Surale, Florian Alt, and Ken Pfeuffer. 2023. Gaze-based Mode-Switching to Enhance Interaction with Menus on Tablets. In <em>2023 Symposium on Eye Tracking Research and Applications (ETRA ’23)</em>, Tübingen, Germany. ACM, 8 pages. <a href="https://doi.org/10.1145/3588015.3588409" rel="external nofollow noopener" target="_blank">https://doi.org/10.1145/3588015.3588409</a></p>
 
 <h3 id="bibtex">BibTeX</h3>
 
@@ -428,7 +647,6 @@ Yanfei Hu Fleischhauer<sup>1</sup>, Hemant Surale<sup>2</sup>, Florian Alt<sup>3
   <span class="na">booktitle</span> <span class="p">=</span> <span class="s">{2023 Symposium on Eye Tracking Research and Applications}</span><span class="p">,</span>
   <span class="na">series</span>    <span class="p">=</span> <span class="s">{ETRA '23}</span><span class="p">,</span>
   <span class="na">location</span>  <span class="p">=</span> <span class="s">{Tübingen, Germany}</span><span class="p">,</span>
-  <span class="na">articleno</span> <span class="p">=</span> <span class="s">{7}</span><span class="p">,</span>
   <span class="na">numpages</span>  <span class="p">=</span> <span class="s">{8}</span><span class="p">,</span>
   <span class="na">pages</span>     <span class="p">=</span> <span class="s">{1--8}</span><span class="p">,</span>
   <span class="na">year</span>      <span class="p">=</span> <span class="s">{2023}</span><span class="p">,</span>

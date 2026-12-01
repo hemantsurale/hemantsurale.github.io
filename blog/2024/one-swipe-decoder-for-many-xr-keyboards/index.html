@@ -401,7 +401,7 @@ Junxiao Shen<sup>1,2</sup>, Khadija Khaldi<sup>1</sup>, Enmin Zhou<sup>1</sup>, 
 
 <h3 id="1-every-xr-keyboard-leaves-a-different-fingerprint">1. Every XR keyboard leaves a different fingerprint</h3>
 
-<p>On a unit-width keyboard, touch points for AR mid-air poking sat farther from key centers (0.042 on average) than for VR poking (0.030) or VR pinching (0.028). We attribute this to less accurate hand tracking on HoloLens 2 and to the lack of hand occlusion in optical see-through AR. Phone (0.15) and on-surface (0.12) swipes were spread even more widely, a “fat finger” effect of small touch surfaces. The shapes differ too: VR swipes were straighter and more varied, and on-surface swipes were the most curved.</p>
+<p>On a unit-width keyboard, touch points for AR mid-air poking sat farther from key centers (0.042 on average) than for VR poking (0.030) or VR pinching (0.028). We attribute this to less accurate hand tracking on HoloLens 2 and to the lack of hand occlusion in optical see-through AR. Phone and on-surface swipes landed farther from key centers still (0.15 and 0.12) and spread more widely (0.27 and 0.23), a “fat finger” effect of small touch surfaces. The shapes differ too: VR swipes were straighter and more varied, and on-surface swipes were the most curved.</p>
 
 <figure>
 
@@ -446,6 +446,221 @@ Junxiao Shen<sup>1,2</sup>, Khadija Khaldi<sup>1</sup>, Enmin Zhou<sup>1</sup>, 
 <h2 id="limitations">Limitations</h2>
 
 <p>The decoder is built for QWERTY and may not work out of the box on other layouts such as Metropolis, OPTI, or Dvorak, because discretization assumes the QWERTY key arrangement. We validated it on four keyboard systems but did not test less common designs, such as curved keyboards or eye-gaze-based gesture typing. A transformer-based decoder performed poorly, likely because of too little training data; training one on a larger combined dataset is future work.</p>
+
+<h2 id="study-blueprints">Study blueprints</h2>
+
+<p>How we designed, ran and analysed each of the 2 studies, in enough detail to follow or replicate it. The reference under each label points to the section and page of the paper. Hypotheses tagged <em>Inferred</em> are not stated in the paper; they follow from its goals and design.</p>
+
+<div class="bp-list">
+<details class="bp"><summary><span class="bp-meta"><span>Study 1</span><span class="bp-kind">Quantitative</span></span><span class="bp-name">Data collection: Mid-air WGK in VR (pinch and poke)</span><span class="bp-core"><b>Core finding:</b> 200 participants produced 51,413 poke and 51,433 pinch trajectories (26.9 and 27.4 WPM); without fine-tuning, the Pre-trained Neural Decoder reached 91.9% (poke) and 90.2% (pinch) Top-4 accuracy, vs. 55.9% and 54.7% for SHARK2.</span><span class="bp-toggle"><span class="bp-show">Show full blueprint</span><span class="bp-hide">Hide blueprint</span></span></summary><div class="bp-grp">Question</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Research question</span><span class="bp-src">Sec. 4 Validation Datasets, p. 4; Sec. 4.1 Mid-Air WGK in VR, p. 5</span>
+</div>
+<div class="bp-val"><p>Do VR mid-air pinch and poke keyboards produce distinct gesture data, and does a decoder pre-trained only on phone and synthetic data decode it accurately?</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Hypotheses</span><span class="bp-src">Sec. 4 Validation Datasets, p. 4; Sec. 6.2 Fine Tuning Improves Model Performance, but Marginally, p. 7</span>
+</div>
+<div class="bp-val"><ul>
+<li>H1: Distinct WGK systems (here, VR mid-air pinch and poke) exhibit unique data patterns.</li>
+<li>H2: Without fine-tuning, the Pre-trained Neural Decoder decodes these trajectories more accurately than SHARK2 and a conventional neural decoder.</li>
+<li>H3: Fine-tuning on the dataset markedly improves the Pre-trained Neural Decoder's accuracy.</li>
+</ul></div>
+</div>
+<div class="bp-grp">Design</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Participants</span><span class="bp-src">Sec. 4.1 Mid-Air WGK in VR, p. 5</span>
+</div>
+<div class="bp-val"><p>N = 200 volunteers via an internal mailing list; 100 males, 100 females; 46 in their 20s, 74 in their 30s, 51 in their 40s, 29 in their 50s. Mobile word-gesture typing: 20% rarely or never, 32% sometimes (monthly or more), 26% often (weekly or more), 22% always (daily).</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Design</span><span class="bp-src">Sec. 4.1, p. 5; Table 1, p. 5</span>
+</div>
+<div class="bp-val"><p>Within-subjects, 2 interaction modes; random assignment to a pinch-first or poke-first group. Unsupervised, at home, about 30 minutes per condition. Totals: 51,413 poke and 51,433 pinch trajectories, 3,000 unique words.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Independent variables</span><span class="bp-src">Sec. 4 Validation Datasets, p. 4; Fig. 3, p. 4</span>
+</div>
+<div class="bp-val"><p>Interaction mode (2 levels: Mid-Air Pinch (VR), raycasting; Mid-Air Poke (VR), pointing)</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Dependent variables</span><span class="bp-src">Table 1, p. 5; Sec. 5.1 Touch Point Distribution Analysis, p. 6; Sec. 5.2 Geometric Feature Analysis, p. 6; Sec. 6.1.2 Evaluation Measure, p. 7</span>
+</div>
+<div class="bp-val"><ul>
+<li>Text entry rate (WPM), mean (SD)</li>
+<li>ADKC: distance from each key's 95% touch-point confidence ellipse center to the key center, averaged over keys (unit-width keyboard)</li>
+<li>AMAL: major axis length of each key's 95% confidence ellipse, averaged over keys</li>
+<li>Trajectory curvature</li>
+<li>Top-k accuracy (k = 1, 4): share of trajectories whose true word is in the decoder's top k</li>
+</ul></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Apparatus</span><span class="bp-src">Sec. 4.1 Mid-Air WGK in VR, p. 5; Sec. 3.2 Training Dataset and Sec. 3.3 Implementation Details, p. 4</span>
+</div>
+<div class="bp-val"><p>Retail Quest 2; APK delivered via the Oculus Store experiment app; logs uploaded via the Dropbox API; 'Wizard of Oz' decoding following Shen et al. [51]. Decoder tested: Pre-trained Neural Decoder (BiLSTM, CTC beam search), pre-trained on phone and synthetic trajectories only.</p></div>
+</div>
+<div class="bp-grp">Procedure</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Task and procedure</span><span class="bp-src">Sec. 4.1, p. 5</span>
+</div>
+<div class="bp-val"><p>Step-by-step tutorial, then both conditions in the assigned order. Phrases from 2,700 unique phrases (3,000 unique words) drawn from GLUE, MacKenzie, and Enron. Only anonymized text entry data collected.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Baseline</span><span class="bp-src">Sec. 2.1 Word-Gesture Keyboards, p. 2; Sec. 6.1.1 Baselines, p. 7</span>
+</div>
+<div class="bp-val"><p>SHARK2 (Kristensson et al. [32] settings), the decoder most XR WGK studies use for its ease of configuration; and a conventional neural decoder (Alsharif et al. [7]) with the same backbone and Cartesian input.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Confounds and controls</span><span class="bp-src">Sec. 4.1, p. 5; Sec. 6.1.1 Baselines, p. 7</span>
+</div>
+<div class="bp-val"><ul>
+<li>Order: random pinch-first / poke-first groups</li>
+<li>Unfamiliarity: step-by-step tutorial</li>
+<li>Data integrity: 'Wizard of Oz' decoding</li>
+<li>Train/test leakage: Leave-One-Subject-Out; no XR data in pre-training</li>
+</ul></div>
+</div>
+<div class="bp-grp">Analysis</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Statistical analysis</span><span class="bp-src">Sec. 5.1, p. 6; Fig. 5, p. 6; Sec. 6.1 Baselines Comparison, p. 7; Sec. 6.2, p. 7</span>
+</div>
+<div class="bp-val"><p>Per-key 95% confidence ellipses (method of Chen et al. [35]); ADKC and AMAL on unit-width-normalized data; curvature box plots. Decoders under Leave-One-Subject-Out, compared by Top-1 and Top-4 accuracy (mean, SD) in percentage points. Fine-tuning on each dataset's training set, tested on its test set.</p></div>
+</div>
+<div class="bp-grp">Results</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Key results</span><span class="bp-src">Table 1, p. 5; Sec. 5, p. 6; Table 2, p. 7; Table 3, p. 7</span>
+</div>
+<div class="bp-val"><ul>
+<li>Mid-Air Poke (VR): 51,413 samples, 26.9 (SD=10.19) WPM; ADKC 0.030, AMAL 0.049.</li>
+<li>Mid-Air Pinch (VR): 51,433 samples, 27.4 (SD=9.88) WPM; ADKC 0.028, AMAL 0.045.</li>
+<li>VR curvature range broader and lower (more linear trajectories); Mid-Air Poke (AR) noisier (ADKC 0.042, AMAL 0.063).</li>
+<li>Poke, Top-1 / Top-4: SHARK2 50.3% / 55.9%, conventional 79.8% / 86.3%, Pre-trained 85.1% / 91.9%.</li>
+<li>Pinch, Top-1 / Top-4: SHARK2 48.9% / 54.7%, conventional 77.9% / 84.8%, Pre-trained 82.7% / 90.2%.</li>
+<li>Fine-tuning: 85.1% to 88.0% (poke), 82.7% to 86.7% (pinch).</li>
+</ul></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Limitations</span><span class="bp-src">Sec. 8 Limitations and Future Work, p. 9</span>
+</div>
+<div class="bp-val"><ul>
+<li>The decoder is optimized for QWERTY: its discretization assumes the QWERTY key arrangement, so other layouts such as Metropolis, Opti, or Dvorak are outside its design.</li>
+<li>Less common WGK designs, such as curved keyboards and eye-gaze word-gesture typing, were not tested.</li>
+</ul></div>
+</div></details><details class="bp"><summary><span class="bp-meta"><span>Study 2</span><span class="bp-kind">Quantitative</span></span><span class="bp-name">Data collection: On-surface WGK</span><span class="bp-core"><b>Core finding:</b> 100 participants produced 33,594 trajectories (24.7 WPM), the most curved dataset; without fine-tuning, the Pre-trained Neural Decoder reached 83.0% Top-1 / 89.5% Top-4, vs. 42.1% / 49.2% for SHARK2.</span><span class="bp-toggle"><span class="bp-show">Show full blueprint</span><span class="bp-hide">Hide blueprint</span></span></summary><div class="bp-grp">Question</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Research question</span><span class="bp-src">Sec. 4 Validation Datasets, p. 4; Sec. 4.3 On-Surface WGK, p. 5</span>
+</div>
+<div class="bp-val"><p>Does on-surface word-gesture typing produce distinct gesture data, and does a decoder pre-trained only on phone and synthetic data decode it accurately?</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Hypotheses</span><span class="bp-src">Sec. 4 Validation Datasets, p. 4; Sec. 6.2 Fine Tuning Improves Model Performance, but Marginally, p. 7</span>
+</div>
+<div class="bp-val"><ul>
+<li>H1: Distinct WGK systems (here, on-surface WGK) exhibit unique data patterns.</li>
+<li>H2: Without fine-tuning, the Pre-trained Neural Decoder decodes on-surface trajectories more accurately than SHARK2 and a conventional neural decoder.</li>
+<li>H3: Fine-tuning on the dataset markedly improves the Pre-trained Neural Decoder's accuracy.</li>
+</ul></div>
+</div>
+<div class="bp-grp">Design</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Participants</span><span class="bp-src">Sec. 4.3 On-Surface WGK, p. 6</span>
+</div>
+<div class="bp-val"><p>N = 100 volunteers via an internal mailing list; 64 males, 33 females, 3 undisclosed; 19 in their 20s, 44 in their 30s, 24 in their 40s, 13 in their 50s. Mobile word-gesture typing: 12% rarely or never, 33% sometimes (monthly or more), 43% often (weekly or more), 12% always (daily).</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Design</span><span class="bp-src">Sec. 4.3, pp. 5-6; Table 1, p. 5</span>
+</div>
+<div class="bp-val"><p>Single condition, one session of about 1 hour; 160 randomly selected words per participant, in sets of 10. Totals: 33,594 trajectories, 2,123 unique words.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Dependent variables</span><span class="bp-src">Table 1, p. 5; Sec. 5.1 Touch Point Distribution Analysis, p. 6; Sec. 5.2 Geometric Feature Analysis, p. 6; Sec. 6.1.2 Evaluation Measure, p. 7</span>
+</div>
+<div class="bp-val"><ul>
+<li>Text entry rate (WPM), mean (SD)</li>
+<li>ADKC and AMAL, as in the VR data collection</li>
+<li>Trajectory curvature</li>
+<li>Top-k accuracy (k = 1, 4)</li>
+</ul></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Apparatus</span><span class="bp-src">Sec. 4.3, pp. 5-6; Fig. 4, p. 5</span>
+</div>
+<div class="bp-val"><p>Sensel haptic touchpad (capacitive touch and force) recording ground-truth trajectories: finger down starts, lift-off ends a trajectory. PC monitor showing the keyboard, cursor, and trace; Lab.js front end with random prompts; 'Wizard of Oz' decoder. Used instead of headset hand tracking, which cannot detect on-surface delimitation; simulates a touchpad on the palm or another surface in AR.</p></div>
+</div>
+<div class="bp-grp">Procedure</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Task and procedure</span><span class="bp-src">Sec. 4.3, p. 6</span>
+</div>
+<div class="bp-val"><p>Seated at the screen, gesture-typed prompted words on the touchpad; breaks of up to two minutes after each set of 10 words. Phrase set: 2,320 unique phrases, 2,123 unique words, from the Enron Mobile Corpus and the MacKenzie set.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Baseline</span><span class="bp-src">Sec. 6.1.1 Baselines, p. 7</span>
+</div>
+<div class="bp-val"><p>SHARK2 (Kristensson et al. [32] settings) and a conventional neural decoder (Alsharif et al. [7]) with the same backbone and Cartesian input.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Confounds and controls</span><span class="bp-src">Sec. 4.3, pp. 5-6; Sec. 6.1.1 Baselines, p. 7</span>
+</div>
+<div class="bp-val"><ul>
+<li>Fatigue: breaks after every 10 words</li>
+<li>Delimitation: touchpad instead of vision-based tracking</li>
+<li>Word coverage: random selection from a large phrase set</li>
+<li>Data integrity: 'Wizard of Oz' decoder</li>
+<li>Train/test leakage: Leave-One-Subject-Out; no XR data in pre-training</li>
+</ul></div>
+</div>
+<div class="bp-grp">Analysis</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Statistical analysis</span><span class="bp-src">Sec. 5.1, p. 6; Fig. 5, p. 6; Sec. 6.1 Baselines Comparison, p. 7; Sec. 6.2, p. 7</span>
+</div>
+<div class="bp-val"><p>As in the VR data collection: confidence ellipses, ADKC, AMAL, curvature box plots; Top-1 and Top-4 accuracy (mean, SD) under Leave-One-Subject-Out; fine-tuning on the training set, testing on the test set.</p></div>
+</div>
+<div class="bp-grp">Results</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Key results</span><span class="bp-src">Table 1, p. 5; Sec. 5, p. 6; Table 2, p. 7; Table 3, p. 7</span>
+</div>
+<div class="bp-val"><ul>
+<li>33,594 trajectories, 24.7 (SD=11.14) WPM; ADKC 0.12, AMAL 0.23.</li>
+<li>Most pronounced curvature of all datasets, attributed to less direct cursor control.</li>
+<li>Scattered touch points with large ADKC and AMAL ('fat finger' effect), as with phone data (0.15, 0.27).</li>
+<li>Top-1 / Top-4: SHARK2 42.1% / 49.2%, conventional 71.5% / 81.6%, Pre-trained 83.0% / 89.5%.</li>
+<li>Fine-tuning: 83.0% to 86.4%.</li>
+</ul></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Limitations</span><span class="bp-src">Sec. 8 Limitations and Future Work, p. 9</span>
+</div>
+<div class="bp-val"><ul>
+<li>The decoder is optimized for QWERTY: its discretization assumes the QWERTY key arrangement, so other layouts such as Metropolis, Opti, or Dvorak are outside its design.</li>
+<li>Less common WGK designs, such as curved keyboards and eye-gaze word-gesture typing, were not tested.</li>
+</ul></div>
+</div></details>
+</div>
 
 <h2 id="publication">Publication</h2>
 

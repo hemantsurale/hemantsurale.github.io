@@ -470,6 +470,203 @@ Ruei-Che Chang<sup>1</sup>, Tovi Grossman<sup>2</sup>, Carine Rognon<sup>1</sup>
 
 <p>The audio mode followed screen reader conventions, which may not match what sighted users expect; some participants wanted more conversational interaction with the screen. We tested only a simulated social media app, and apps with richer structure (such as Reddit) or tasks that need text input were out of scope. Study 2 was a preliminary first-use study with a small sample in a controlled setting, chosen for safety; field deployments with more people and apps are future work.</p>
 
+<h2 id="study-blueprints">Study blueprints</h2>
+
+<p>How we designed, ran and analysed each of the 2 studies, in enough detail to follow or replicate it. The reference under each label points to the section and page of the paper. Hypotheses tagged <em>Inferred</em> are not stated in the paper; they follow from its goals and design.</p>
+
+<div class="bp-list">
+<details class="bp"><summary><span class="bp-meta"><span>Study 1</span><span class="bp-kind">Qualitative</span></span><span class="bp-name">Study 1: Elicit Design Requirements (design probe)</span><span class="bp-core"><b>Core finding:</b> Five design insights (I1 to I5) yielded three design guidelines for the visual-to-audio transition (G1), audio consumption on the go (G2), and the audio-to-visual transition (G3); social media apps were the most common and most complex apps, so Viago targets them.</span><span class="bp-toggle"><span class="bp-show">Show full blueprint</span><span class="bp-hide">Hide blueprint</span></span></summary><div class="bp-grp">Question</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Research question</span><span class="bp-src">Sec. 3 Study 1: Elicit Design Requirements, p. 4</span>
+</div>
+<div class="bp-val"><p>What design elements are critical for supporting users in transitioning tasks across modality changes?</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Research questions</span><span class="bp-src">Sec. 1 Introduction, p. 2; Sec. 3, p. 4</span>
+</div>
+<div class="bp-val"><ul>
+<li>RQ1: What design elements are critical for supporting users in transitioning tasks across modality changes?</li>
+<li>RQ2: How can visual-to-audio transitions be designed to support interaction continuity and reduce cognitive load?</li>
+<li>RQ3: How can audio-to-visual transitions be designed to support quick resumption and decision making?</li>
+</ul></div>
+</div>
+<div class="bp-grp">Design</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Participants</span><span class="bp-src">Sec. 3.2 Participants; Table 1, p. 5</span>
+</div>
+<div class="bp-val"><p>N = 10 mobile users (6 male, 4 female), aged 22 to 50 (Mean = 33.8), with self-reported normal auditory and motor sensory ability. Each named three commonly used apps (e.g., Facebook, LinkedIn, Instagram, Spotify, Gmail). $50 for one hour; approved by the internal ethics board.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Design</span><span class="bp-src">Sec. 3.3 Tasks, Procedure, and Analysis, p. 5</span>
+</div>
+<div class="bp-val"><p>Single-session design probe study with no comparison conditions. Each participant ran a three-step on-the-go scenario with each of their three apps, each run followed by reflection and brainstorming.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Dependent variables</span><span class="bp-src">Sec. 3.3, p. 5</span>
+</div>
+<div class="bp-val"><ul>
+<li>Qualitative feedback and observations from video recordings</li>
+<li>Post-scenario reflections and design ideas</li>
+<li>Semi-structured exit interview on overall impressions and suggestions</li>
+</ul></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Apparatus</span><span class="bp-src">Sec. 3.1 Design Probe, pp. 4-5; Fig. 2, p. 4</span>
+</div>
+<div class="bp-val"><p>Design probe implemented as an Android background service. Audio interaction proxy: an information layer reads app content through Android's Accessibility Service, filters layout entities, and flattens the UI tree into a list; a gesture layer maps swipe left/right to the previous/next element with voice feedback and double tap to select. Engagement detection: visually engaged when a face is in the front camera view (Android ML Kit face detection) and the phone is nearly vertical (IMU); disengaged when no face is detected and the phone is nearly horizontal, which switches to audio mode.</p></div>
+</div>
+<div class="bp-grp">Procedure</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Task and procedure</span><span class="bp-src">Sec. 3.3 Tasks, Procedure, and Analysis, p. 5</span>
+</div>
+<div class="bp-val"><p>In person at a simulated coffee shop in the authors' corporation. Consent and video recording; participants described everyday mobile use and on-the-go challenges, then were introduced to the probe on their three apps. Scenario with routine actions (e.g., browsing, playing music): (i) seated, visual use while waiting for an order (30 seconds); (ii) walking to pick up the order in audio mode (60 seconds); (iii) back at the seat in visual mode (30 seconds). Chimes marked transitions at times participants did not know in advance. After each scenario participants reflected and brainstormed improvements; the process was repeated for each of the three apps. Semi-structured exit interview. One hour per participant.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Pilot</span><span class="bp-src">Sec. 3.1.1 Audio interaction proxy, p. 5</span>
+</div>
+<div class="bp-val"><p>Pilot study with two users: audio navigation starting from the top of the screen was undesirable, so the probe starts audio feedback from the largest element nearest the screen center.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Confounds and controls</span><span class="bp-src">Sec. 3.3, p. 5</span>
+</div>
+<div class="bp-val"><ul>
+<li>Anticipation of transitions: chime timing unknown to participants</li>
+<li>Ecological relevance: participants' own commonly used apps and routine actions</li>
+<li>Scope: participants told content authoring (e.g., typing) was out of scope</li>
+</ul></div>
+</div>
+<div class="bp-grp">Analysis</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Statistical analysis</span><span class="bp-src">Sec. 3.3, p. 5; Sec. 3.5 Design Guidelines, p. 7</span>
+</div>
+<div class="bp-val"><p>Video footage transcribed; all qualitative feedback and observations coded and grouped by affinity diagramming into design insights, then synthesized into design guidelines.</p></div>
+</div>
+<div class="bp-grp">Results</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Key results</span><span class="bp-src">Sec. 3.4 Results - Design Insights, pp. 5-6; Sec. 3.6 Summary, p. 7</span>
+</div>
+<div class="bp-val"><ul>
+<li>I1: Provide anchors that correspond to UI elements for visual imagery; P1, P2, P3, P9 reinforced visual memory of the screen before walking.</li>
+<li>I2: Provide hierarchical and distinct audio feedback; full access to on-screen content was overwhelming and all participants wanted less audio information.</li>
+<li>I3: Provide autonomy over actions on the go: control over mode switches and over which app functions are read in audio mode.</li>
+<li>I4: Provide visual cues and connected audio across a modality change; six participants suggested a visual marker for their last visual focus or starting with known high-level information.</li>
+<li>I5: Provide ways to review actions taken in audio mode, to revisit engaging posts and confirm actions visually.</li>
+<li>Social media apps were the most common across participants; high-stakes tasks in productivity apps were preferred in a focused workspace.</li>
+</ul></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Limitations</span><span class="bp-src">Sec. 6.2 Limitation of the Studies, p. 15</span>
+</div>
+<div class="bp-val"><p>The probe used screen reader-style interaction as the default audio mode; sighted users' mental models differ, and some participants wanted more conversational interaction with screen content.</p></div>
+</div></details><details class="bp"><summary><span class="bp-meta"><span>Study 2</span><span class="bp-kind">Mixed methods</span></span><span class="bp-name">Study 2: Preliminary Evaluation of Viago</span><span class="bp-core"><b>Core finding:</b> Participants completed LIKE (Mean = 91.67%) and SHARE (Mean = 93.06%) tasks while interleaving visual and audio modes on the go, and rated understanding and navigating audio content on the go at Mean = 6.38 (SD = 0.78) on a 7-point scale.</span><span class="bp-toggle"><span class="bp-show">Show full blueprint</span><span class="bp-hide">Hide blueprint</span></span></summary><div class="bp-grp">Question</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Research question</span><span class="bp-src">Sec. 5 Study 2: Preliminary Evaluation of Viago, p. 11</span>
+</div>
+<div class="bp-val"><p>How do participants perceive the usability of Viago for managing tasks on the go?</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Research questions</span><span class="bp-src">Sec. 5, p. 11</span>
+</div>
+<div class="bp-val"><ul>
+<li>RQ1: How do participants perceive the usability of Viago for managing tasks on the go?</li>
+<li>RQ2: How does Viago support content consumption and navigation with audio feedback?</li>
+<li>RQ3 to RQ5: How do users perceive Viago's interactions in V2A mode and in A2V mode, and how could its modality switching extend to other apps or real-world settings?</li>
+</ul></div>
+</div>
+<div class="bp-grp">Design</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Participants</span><span class="bp-src">Sec. 5.1 Participants and Apparatus, p. 11; Sec. 5.3 Procedure, p. 12</span>
+</div>
+<div class="bp-val"><p>N = 13 mobile users (10 male, 3 female), aged 24 to 48 (M = 35.7), varied occupations; all used social media apps daily and self-identified as having normal auditory and motor abilities; all visited the study location for the first time. $75/hour.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Design</span><span class="bp-src">Sec. 5.2 Tasks, p. 11; Fig. 8, p. 12</span>
+</div>
+<div class="bp-val"><p>First-use study, single condition (Viago). Simulated social media app with 50 posts: 12 by 'Judy Moore', 38 by other unique authors, each with distinct text, with or without images. Task: browse and comprehend the 50 posts, find Judy Moore's 12 posts, share her 6 posts about gardening and like her 6 other posts: 12 tasks per participant, about fifteen minutes. Eight chimes during the walk prompted immediate mode switches, alternating visual and audio mode from a visual start (Fig. 8).</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Dependent variables</span><span class="bp-src">Sec. 5.4 Data Collection, p. 12; Fig. 9, p. 13</span>
+</div>
+<div class="bp-val"><ul>
+<li>Task success rate, LIKE and SHARE separately: successful instances / total number of tasks</li>
+<li>7-point Likert ratings (Strongly Disagree to Strongly Agree) on 9 statements: easy to learn; easy to use; able to understand and navigate the audio content on the go; visual-to-audio transition clear and intuitive; audio-to-visual transition clear and intuitive; transition to audio mode cognitively effortless; resume visual mode cognitively effortless; willing to use for other apps; would use in daily commute or other on-the-go scenarios</li>
+<li>Video footage and semi-structured interview</li>
+</ul></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Apparatus</span><span class="bp-src">Sec. 5.1 Participants and Apparatus, p. 11; Sec. 4.2 to 4.5, pp. 8-11</span>
+</div>
+<div class="bp-val"><p>Google Pixel 7 Pro running Viago (Android app, Android built-in text-to-speech) and the simulated social media app; earphones. Viago: orange button starts V2A mode; an element clicked w = 3 times within t = 1 minute is added to audio mode; audio-mode gestures (swipe up/down: post; swipe left/right: element; single tap: enter/exit post; double tap: select); spatial audio; female voice for text, male voice for media descriptions; vibration cues; blue button and outlines in A2V mode; shares cached for visual confirmation. Setting: coffee shop within the organization with chairs, tables, and hanging lamps as obstacles.</p></div>
+</div>
+<div class="bp-grp">Procedure</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Task and procedure</span><span class="bp-src">Sec. 5.3 Procedure, p. 12</span>
+</div>
+<div class="bp-val"><p>Consent and study overview; participants described typical mobile use. Practice session: switching between visual and audio modes in response to chimes randomly triggered by the experimenter; participants were told they could press the orange button any time during visual browsing and glance at the screen in audio mode. Main tasks while walking; shares started in audio mode were confirmed and completed visually. Questionnaire and semi-structured interview. About 60 minutes in total.</p></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Confounds and controls</span><span class="bp-src">Sec. 5.1, p. 11; Sec. 5.2 Tasks, p. 11; Sec. 5.3, p. 12</span>
+</div>
+<div class="bp-val"><ul>
+<li>Task consistency: simulated app with identical posts for all participants</li>
+<li>Familiarization: practice session before the main tasks</li>
+<li>Safety and ecological validity: semi-controlled indoor coffee shop with obstacles instead of streets</li>
+<li>Unplanned interruptions: chimes prompting immediate mode switches</li>
+</ul></div>
+</div>
+<div class="bp-grp">Analysis</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Statistical analysis</span><span class="bp-src">Sec. 5.4 Data Collection, p. 12</span>
+</div>
+<div class="bp-val"><p>Descriptive statistics: success rate per task type (Mean, %) and Likert ratings (Mean, SD). Video footage and interviews coded through affinity diagramming and reported per research question.</p></div>
+</div>
+<div class="bp-grp">Results</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Key results</span><span class="bp-src">Sec. 5.5 Findings, pp. 12-14; Fig. 9, p. 13</span>
+</div>
+<div class="bp-val"><ul>
+<li>Success: LIKE Mean = 91.67%, SHARE Mean = 93.06%.</li>
+<li>Easy to learn (Mean = 5.85, SD = 1.07) and easy to use (Mean = 5.54, SD = 1.12); some gestures were unfamiliar ('single tap was excessive', P9).</li>
+<li>V2A previews clear (Mean = 5.85, SD = 1.07) and cognitively effortless (Mean = 5.46, SD = 1.51); pressing the orange button each time felt cumbersome, and many preferred automatic transitions.</li>
+<li>A2V review clear and intuitive (Mean = 5.69, SD = 1.03) and cognitively effortless (Mean = 6.15, SD = 1.06); audio headlines were often overlooked during review.</li>
+<li>Spatial audio helped picture the layout (P2, P4, P6, P9); distinct voices for text and image descriptions served as dividers (P3, P6, P9, P13).</li>
+<li>Willing to use with other apps (Mean = 6.3, SD = 0.75) and on the go (Mean = 5.77, SD = 1.01); concerns: ambient noise, bumping into people, busy places.</li>
+</ul></div>
+</div>
+<div class="bp-row">
+<div class="bp-lab">
+<span>Limitations</span><span class="bp-src">Sec. 5.5.3, p. 13; Sec. 6.2 Limitation of the Studies, p. 15</span>
+</div>
+<div class="bp-val"><ul>
+<li>Preliminary first-use study in a controlled setting with a relatively small sample, chosen for Viago's novelty and participant safety.</li>
+<li>Only a simulated social media app; structurally richer apps (e.g., Reddit) and content authoring (text input) were not covered.</li>
+<li>The short task session could not demonstrate semi-automatic element transfer, which models long-term user behavior.</li>
+</ul></div>
+</div></details>
+</div>
+
 <h2 id="publication">Publication</h2>
 
 <p>Ruei-Che Chang, Tovi Grossman, Carine Rognon, Michael Glueck, Christopher Collins, Amy Karlson, and Hemant Bhaskar Surale. 2025. Viago: Exploring Visual-Audio Modality Transitions for Social Media Consumption on the Go. In <em>Proceedings of the 38th Annual ACM Symposium on User Interface Software and Technology (UIST ‘25)</em>, Busan, Republic of Korea. ACM, 1-20. <a href="https://doi.org/10.1145/3746059.3747761" rel="external nofollow noopener" target="_blank">https://doi.org/10.1145/3746059.3747761</a></p>

@@ -224,6 +224,12 @@ Hard messages usually took longer: the easy No Threat message took 112.5 s on av
 
 The study had 31 participants and only two professional moderators, so the results may not hold for expert teams or large-scale operations. Message order and the mapping of method labels were fixed, which may have introduced order and framing effects. It was a single-session lab study, and LIME's latency was noted by participants but not quantified. The training data came mostly from far-right channels, which may skew predictions and increase false positives for some ideological groups. Future work includes cohorts of more than 50 moderators across platforms, randomized designs, and field deployments.
 
+## Study blueprint
+
+How we designed, ran and analysed the study, in enough detail to follow or replicate it. The reference under each label points to the section and page of the paper. Hypotheses tagged *Inferred* are not stated in the paper; they follow from its goals and design.
+
+{% include blueprints/explaining-an-ai-moderator.html %}
+
 ## Publication
 
 Kamalakkannan Ravi, Hemant Surale, and Jiann-Shiun Yuan. 2026. TRuST-M: Evaluating User Trust and Explainability in LLM-Based Web Moderation Systems. In *The Nineteenth ACM International Conference on Web Search and Data Mining (WSDM Companion ’26)*, Boise, ID, USA. ACM, 73-83. [https://doi.org/10.1145/3779211.3793172](https://doi.org/10.1145/3779211.3793172). Presented at the WEB&GRAPH 2026 workshop.

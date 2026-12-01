@@ -197,7 +197,7 @@ Mid-air gesture typing tends to be fastest when the cursor maps directly to body
 
 ## Experiment
 
-**Study 1: word or phrase?** First, we asked whether removing the pause between words would speed up gesture typing with a directly mapped cursor. 32 participants (18 men, 13 women, 1 undisclosed; mean age 33) swiped 40 phrases per condition on a Sensel touchpad, which stands in for perfect tracking, with an idealized decoder. In the word-level condition they lifted the finger after every word; in the phrase-level condition, only after the whole phrase.
+**Study 1: word or phrase?** First, we asked whether dropping the need to lift the finger after each word would speed up gesture typing with a directly mapped cursor. 32 participants (18 men, 13 women, 1 undisclosed; mean age 33) swiped 40 phrases per condition on a Sensel touchpad, which stands in for perfect tracking, with an idealized decoder. In the word-level condition they lifted the finger after every word; in the phrase-level condition, only after the whole phrase.
 
 **Study 2: RingGesture over two weeks.** 16 participants (9 women, 6 men, 1 undisclosed; ages 21 to 49.5) wore the ring on the index finger and typed on a virtual keyboard shown on a monitor, which stands in for the fixed virtual screen of lightweight AR glasses. Over four sessions on separate days, they completed 16 blocks; each block had 10 phrases with Score Fusion and 10 with Naive Correction, in counterbalanced order. Phrases came from the ConvAI2 dataset, and each phrase's conversation history and persona tags were fed to the language model automatically.
 
@@ -233,6 +233,12 @@ RingGesture scored 83 on the System Usability Scale, where anything above 80 ind
 ## Limitations
 
 We used a monitor as a stand-in for lightweight AR glasses, which show a virtual screen at a fixed distance with only 3DOF. That holds in a controlled lab but may not extend to real-world use, especially on the move; testing in the wild (typing while walking, in a car, or lying in bed) waits for glasses with longer battery life. The conversational context was predefined with each phrase rather than coming from participants' own conversations. We have not yet tested Score Fusion with other text entry methods, such as touch typing.
+
+## Study blueprints
+
+How we designed, ran and analysed each of the 2 studies, in enough detail to follow or replicate it. The reference under each label points to the section and page of the paper. Hypotheses tagged *Inferred* are not stated in the paper; they follow from its goals and design.
+
+{% include blueprints/typing-in-mid-air-with-a-ring.html %}
 
 ## Publication
 

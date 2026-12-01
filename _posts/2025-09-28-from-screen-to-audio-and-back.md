@@ -266,6 +266,12 @@ Participants were willing to use Viago with other apps (6.3, SD 0.75), such as n
 
 The audio mode followed screen reader conventions, which may not match what sighted users expect; some participants wanted more conversational interaction with the screen. We tested only a simulated social media app, and apps with richer structure (such as Reddit) or tasks that need text input were out of scope. Study 2 was a preliminary first-use study with a small sample in a controlled setting, chosen for safety; field deployments with more people and apps are future work.
 
+## Study blueprints
+
+How we designed, ran and analysed each of the 2 studies, in enough detail to follow or replicate it. The reference under each label points to the section and page of the paper. Hypotheses tagged *Inferred* are not stated in the paper; they follow from its goals and design.
+
+{% include blueprints/from-screen-to-audio-and-back.html %}
+
 ## Publication
 
 Ruei-Che Chang, Tovi Grossman, Carine Rognon, Michael Glueck, Christopher Collins, Amy Karlson, and Hemant Bhaskar Surale. 2025. Viago: Exploring Visual-Audio Modality Transitions for Social Media Consumption on the Go. In *Proceedings of the 38th Annual ACM Symposium on User Interface Software and Technology (UIST '25)*, Busan, Republic of Korea. ACM, 1-20. [https://doi.org/10.1145/3746059.3747761](https://doi.org/10.1145/3746059.3747761)

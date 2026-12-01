@@ -195,6 +195,12 @@ Following Li et al.'s pen study let us compare directly. Our touch times were sy
 
 Like Li et al., we used a synthetic, linear task with a single mode switched at a high and regular frequency. This allows fine-grained analysis, but results should be validated in more realistic tasks and with more than two modes. Knuckle, hard press, and thumb-on-finger required participants to wear extra sensors, and results could change with other sensing. The non-preferred hand button had a fixed size and position, and the 500 ms long press duration could be further optimized.
 
+## Study blueprint
+
+How we designed, ran and analysed the study, in enough detail to follow or replicate it. The reference under each label points to the section and page of the paper. Hypotheses tagged *Inferred* are not stated in the paper; they follow from its goals and design.
+
+{% include blueprints/two-fingers-beat-a-long-press.html %}
+
 ## Publication
 
 Hemant Bhaskar Surale, Fabrice Matulic, and Daniel Vogel. 2017. Experimental Analysis of Mode Switching Techniques in Touch-based User Interfaces. In *Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems (CHI '17)*, Denver, CO, USA. ACM, 3267-3280. [https://doi.org/10.1145/3025453.3025865](https://doi.org/10.1145/3025453.3025865)

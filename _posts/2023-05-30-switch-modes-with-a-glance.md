@@ -209,9 +209,15 @@ Errors went up (6.94% with pen and 10.28% with touch, versus about 4% for the ot
 
 We ran both studies in a lab. On the move, hands may be less steady, which could make gaze shortcuts more useful, but eye tracking may be less precise. Participants were students and employees of the local university; other groups, such as older users, may benefit more from reduced physical effort. The follow-up study was small (N=6) and has limited statistical power. Finally, our menu targets were large by the standards of regular menus, though typical for gaze interfaces; nested menus could address this.
 
+## Study blueprints
+
+How we designed, ran and analysed each of the 2 studies, in enough detail to follow or replicate it. The reference under each label points to the section and page of the paper. Hypotheses tagged *Inferred* are not stated in the paper; they follow from its goals and design.
+
+{% include blueprints/switch-modes-with-a-glance.html %}
+
 ## Publication
 
-Yanfei Hu Fleischhauer, Hemant Surale, Florian Alt, and Ken Pfeuffer. 2023. Gaze-based Mode-Switching to Enhance Interaction with Menus on Tablets. In *2023 Symposium on Eye Tracking Research and Applications (ETRA ’23)*, Tübingen, Germany. ACM, Article 7, 8 pages. [https://doi.org/10.1145/3588015.3588409](https://doi.org/10.1145/3588015.3588409)
+Yanfei Hu Fleischhauer, Hemant Surale, Florian Alt, and Ken Pfeuffer. 2023. Gaze-based Mode-Switching to Enhance Interaction with Menus on Tablets. In *2023 Symposium on Eye Tracking Research and Applications (ETRA ’23)*, Tübingen, Germany. ACM, 8 pages. [https://doi.org/10.1145/3588015.3588409](https://doi.org/10.1145/3588015.3588409)
 
 ### BibTeX
 
@@ -222,7 +228,6 @@ Yanfei Hu Fleischhauer, Hemant Surale, Florian Alt, and Ken Pfeuffer. 2023. Gaze
   booktitle = {2023 Symposium on Eye Tracking Research and Applications},
   series    = {ETRA '23},
   location  = {Tübingen, Germany},
-  articleno = {7},
   numpages  = {8},
   pages     = {1--8},
   year      = {2023},

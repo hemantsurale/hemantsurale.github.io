@@ -227,7 +227,7 @@ Most decoders read a swipe as a sequence of x, y coordinates. Those coordinates 
 
 ### 1. Every XR keyboard leaves a different fingerprint
 
-On a unit-width keyboard, touch points for AR mid-air poking sat farther from key centers (0.042 on average) than for VR poking (0.030) or VR pinching (0.028). We attribute this to less accurate hand tracking on HoloLens 2 and to the lack of hand occlusion in optical see-through AR. Phone (0.15) and on-surface (0.12) swipes were spread even more widely, a "fat finger" effect of small touch surfaces. The shapes differ too: VR swipes were straighter and more varied, and on-surface swipes were the most curved.
+On a unit-width keyboard, touch points for AR mid-air poking sat farther from key centers (0.042 on average) than for VR poking (0.030) or VR pinching (0.028). We attribute this to less accurate hand tracking on HoloLens 2 and to the lack of hand occlusion in optical see-through AR. Phone and on-surface swipes landed farther from key centers still (0.15 and 0.12) and spread more widely (0.27 and 0.23), a "fat finger" effect of small touch surfaces. The shapes differ too: VR swipes were straighter and more varied, and on-surface swipes were the most curved.
 
 {% include figure.html path="assets/img/blog/one-swipe-decoder-for-many-xr-keyboards/fig5-curvature.png" class="img-fluid rounded z-depth-1 mx-auto d-block" alt="Box plots of trajectory curvature for five datasets. Mobile Phone and AR poke sit around 165 to 168; VR poke and VR pinch have lower medians around 157 with wide ranges; On-surface is highest, near 177, with a very narrow range." %}
 <div class="caption">Curvature of swipes in the five datasets. Figure from the paper.</div>
@@ -250,6 +250,12 @@ One-hot encoding beat integer encoding on every dataset (83.0% vs 64.2% Top-1 on
 ## Limitations
 
 The decoder is built for QWERTY and may not work out of the box on other layouts such as Metropolis, OPTI, or Dvorak, because discretization assumes the QWERTY key arrangement. We validated it on four keyboard systems but did not test less common designs, such as curved keyboards or eye-gaze-based gesture typing. A transformer-based decoder performed poorly, likely because of too little training data; training one on a larger combined dataset is future work.
+
+## Study blueprints
+
+How we designed, ran and analysed each of the 2 studies, in enough detail to follow or replicate it. The reference under each label points to the section and page of the paper. Hypotheses tagged *Inferred* are not stated in the paper; they follow from its goals and design.
+
+{% include blueprints/one-swipe-decoder-for-many-xr-keyboards.html %}
 
 ## Publication
 

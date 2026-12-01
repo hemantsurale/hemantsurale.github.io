@@ -227,6 +227,12 @@ The same dimensions point to alternatives. For accidental touches, ignore touche
 
 The prototype's tracking set some limits. LEAP hand tracking was not robust to infrared reflections near the tablet, so we avoided in-air gestures close to it and used touch instead. The tablet's tracker sometimes glitched (though this did not hinder usability), and interacting through 3D tablet tracking, as with the back-of-tablet menu, was far less reliable than touch on the front. We implemented only a small subset of possible interactions, for one application (3D solid modeling), and a comparison of a more mature TabletInVR system against standard controllers is still needed.
 
+## Study blueprints
+
+How we designed, ran and analysed each of the 2 studies, in enough detail to follow or replicate it. The reference under each label points to the section and page of the paper. Hypotheses tagged *Inferred* are not stated in the paper; they follow from its goals and design.
+
+{% include blueprints/what-a-tablet-can-do-in-vr.html %}
+
 ## Publication
 
 Hemant Bhaskar Surale, Aakar Gupta, Mark Hancock, and Daniel Vogel. 2019. TabletInVR: Exploring the Design Space for Using a Multi-Touch Tablet in Virtual Reality. In *Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems (CHI '19)*, Glasgow, Scotland, UK. ACM, 13 pages. [https://doi.org/10.1145/3290605.3300243](https://doi.org/10.1145/3290605.3300243)

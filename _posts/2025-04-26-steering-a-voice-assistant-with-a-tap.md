@@ -203,6 +203,12 @@ Combined with fast gestures, the nudges made participants feel they had to act r
 
 We used a ring that supports subtle on-skin gestures, and the finding that gestures are a socially acceptable way to interrupt may not hold for camera-based gesture recognition. The study ran in a controlled lab, while speech and gesture recognition would be less reliable in noisy, busy settings. Most participants were experienced voice interface users, and people with hearing or motor impairments still need to be studied. Results may include novelty effects, although participants rated the voice baseline higher on two SASSI dimensions, which suggests no bias toward the new techniques.
 
+## Study blueprint
+
+How we designed, ran and analysed the study, in enough detail to follow or replicate it. The reference under each label points to the section and page of the paper. Hypotheses tagged *Inferred* are not stated in the paper; they follow from its goals and design.
+
+{% include blueprints/steering-a-voice-assistant-with-a-tap.html %}
+
 ## Publication
 
 Shwetha Rajaram, Hemant Bhaskar Surale, Codie McConkey, Carine Rognon, Hrim Mehta, Michael Glueck, and Christopher Collins. 2025. Gesture and Audio-Haptic Guidance Techniques to Direct Conversations with Intelligent Voice Interfaces. In *Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems (CHI '25)*, Yokohama, Japan. ACM, 1-20. [https://doi.org/10.1145/3706598.3714310](https://doi.org/10.1145/3706598.3714310)

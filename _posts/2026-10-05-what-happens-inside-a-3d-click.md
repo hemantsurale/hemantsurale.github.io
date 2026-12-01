@@ -160,7 +160,7 @@ The same pattern held for task load, perceived exertion, ease of use, comfort, a
 
 ### 3. Eyes and hands work as a team
 
-For the three techniques that don't point with gaze (Controller, Handray, Ring), we scored each click using the alignment-adjusted endpoint instead of the release position. The hit rate went from 91.8% to 93.6%: 196 misses became hits and 52 hits became misses. We also found correlations across modalities. For example, gaze range was linked to hand and finger exertion, and mean alignment distance was linked to task load.
+For the three techniques that don't point with gaze (Controller, Handray, Ring), we rescored each click using the alignment-adjusted endpoint. (Normally a click counts as a hit when the ray is on the target both when the selection starts and when it ends.) The hit rate went from 91.8% to 93.6%: 196 misses became hits and 52 hits became misses. We also found correlations across modalities. For example, gaze range was linked to hand and finger exertion, and mean alignment distance was linked to task load.
 
 ## Design implications
 
@@ -172,6 +172,12 @@ For the three techniques that don't point with gaze (Controller, Handray, Ring),
 ## Limitations
 
 We tested spherical targets at a fixed 2 m distance on a vertical plane, in fully virtual environments only, using the Quest Pro's default eye and hand tracking. Handray was sampled at 60 Hz versus 72 Hz for the others, which may account for some of its differences. Extending the measures to AR, other target layouts, and real-world tasks is future work.
+
+## Study blueprint
+
+How we designed, ran and analysed the study, in enough detail to follow or replicate it. The reference under each label points to the section and page of the paper. Hypotheses tagged *Inferred* are not stated in the paper; they follow from its goals and design.
+
+{% include blueprints/what-happens-inside-a-3d-click.html %}
 
 ## Publication
 

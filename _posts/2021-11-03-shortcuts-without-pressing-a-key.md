@@ -201,7 +201,7 @@ Each of the 36 postures is defined by four parameters:
 
 **Design.** Five blocks, each with a sequence of 36 posture trials and a sequence of 36 shortcut trials, alternating with typing or clicking trials: 720 trials per participant. The first block was slower for postures, so we analyzed the last four.
 
-**Measures.** Task completion time; *Transition-In* time, from the prompt to the first correct input; *Transition-Out* time, from the last input to the next prompt; and errors.
+**Measures.** Task completion time; *Transition-In* time, from the prompt to the first keypress for shortcuts or the first correctly recognized posture; *Transition-Out* time, from the last input to the next prompt; and errors.
 
 ## What do we learn?
 
@@ -243,6 +243,12 @@ Our tasks balanced typing, clicking, shortcuts, and postures equally, while real
 - University of Waterloo, Cheriton School of Computer Science: [Computer scientists develop Typealike system to expand input on a keyboard](https://cs.uwaterloo.ca/news/computer-scientists-develop-typealike-system-to-expand-input-on-keyboard)
 - ScienceDaily: [System recognizes hand gestures to expand computer input on a keyboard](https://www.sciencedaily.com/releases/2022/01/220105094430.htm)
 - New Atlas: [Typealike tech uses computers' existing webcams for gesture control](https://newatlas.com/computers/typealike-webcam-computer-gesture-control/)
+
+## Study blueprints
+
+How we designed, ran and analysed each of the 2 studies, in enough detail to follow or replicate it. The reference under each label points to the section and page of the paper. Hypotheses tagged *Inferred* are not stated in the paper; they follow from its goals and design.
+
+{% include blueprints/shortcuts-without-pressing-a-key.html %}
 
 ## Publication
 

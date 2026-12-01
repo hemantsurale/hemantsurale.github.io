@@ -234,7 +234,7 @@ Uncorrected errors averaged 0.2% with STAR and 0.5% with the smartphone (0.3% in
 
 ### 3. The gap is in the timing, and hand tracking is the main cause
 
-In Block 5, the time between keys was 585 ms with STAR versus 315 ms on the phone, 1.9 times longer, which matches the speed ratio. Each press also lasted longer (139 ms vs. 84 ms). Half of the participants said they had to keep checking the visualized thumb to avoid mistakes. P6 put it this way: "the [visualized] thumb couldn't follow my speed when I moved my finger quickly from one key to another". We suspect people waited for the lagging thumb marker to confirm that the right key had been pressed.
+In Block 5, the time between keys was 585 ms with STAR versus 315 ms on the phone, 1.9 times longer, which matches the speed ratio. Across all five blocks, each press also lasted longer (139 ms vs. 84 ms). Half of the participants said they had to keep checking the visualized thumb to avoid mistakes. P6 put it this way: "the [visualized] thumb couldn't follow my speed when I moved my finger quickly from one key to another". We suspect people waited for the lagging thumb marker to confirm that the right key had been pressed.
 
 {% include figure.html path="assets/img/blog/smartphone-typing-without-the-smartphone/fig5-tracking-latency-jitter.png" class="img-fluid rounded z-depth-1" alt="Two plots of HoloLens 2 thumb tracking. Left: measured and tracked position over 1.2 seconds of a 200 mm movement, with the tracked curve lagging behind. Right: tracked position on the X, Y, and Z axes over 5 seconds of holding still, jittering within about plus or minus 1 mm." %}
 <div class="caption">HoloLens 2 thumb tracking: (a) the tracked position lags the measured position during a roughly 200 mm movement, and (b) it jitters while the hand is held still. Figure from the paper.</div>
@@ -244,6 +244,12 @@ The fixed keyboard also played a role. On a phone, the keys move with your hands
 ## Limitations
 
 STAR was not fully bare-hand in our study: capacitive tape on the thumb tips sensed the taps. A real deployment needs robust hand tracking and tap sensing, which is hard from the headset alone because parts of the hand can be hidden from its cameras. We tested only in a lab, seated, in front of a plain wall, so typing while standing, walking, lying down, or doing something else is untested. Because we used the headset's own tracking rather than motion capture, STAR's performance with ideal tracking is still unknown; varying latency and jitter systematically could show how much precision smartphone-level typing needs. We studied two-thumb typing with one standard keyboard size, so one-handed STAR (for example, with gesture typing) and keyboards sized to each person's hands remain open.
+
+## Study blueprints
+
+How we designed, ran and analysed each of the 2 studies, in enough detail to follow or replicate it. The reference under each label points to the section and page of the paper. Hypotheses tagged *Inferred* are not stated in the paper; they follow from its goals and design.
+
+{% include blueprints/smartphone-typing-without-the-smartphone.html %}
 
 ## Publication
 

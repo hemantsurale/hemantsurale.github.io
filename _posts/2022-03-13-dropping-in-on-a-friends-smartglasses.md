@@ -181,6 +181,12 @@ Wearers felt together with their Friend as soon as they heard them talk (median 
 
 ARcall is a proof of concept evaluated in a first-use study with 14 participants who came as pairs of friends. Their trust in each other may be why most did not use the blur setting, which may matter more in other contexts or relationships. The AR content was limited to ten themed items that were positioned automatically and could not be moved. We also did not investigate other ways to save power, such as lowering display brightness or using only one side of the display, or sessions with more than one Friend.
 
+## Study blueprint
+
+How we designed, ran and analysed the study, in enough detail to follow or replicate it. The reference under each label points to the section and page of the paper. Hypotheses tagged *Inferred* are not stated in the paper; they follow from its goals and design.
+
+{% include blueprints/dropping-in-on-a-friends-smartglasses.html %}
+
 ## Publication
 
 Hemant Bhaskar Surale, Yu Jiang Tham, Brian A. Smith, and Rajan Vaish. 2022. ARcall: Real-Time AR Communication using Smartphones and Smartglasses. In *Augmented Humans 2022 (AHs '22)*, Kashiwa, Chiba, Japan. ACM, 46-57. [https://doi.org/10.1145/3519391.3519398](https://doi.org/10.1145/3519391.3519398)

@@ -65,7 +65,7 @@ In VR, the same hand movement can draw, select, or move things depending on the 
 3. **A pinch can replace a button.** Using a dominant hand pinch as the manipulation trigger performs about the same as a controller button.
 4. **A full ranking** of all techniques, from the non-dominant controller button and dominant middle finger pinch (fastest) to dominant pointing (slowest).
 
-This paper is the mid-air follow-up to our [study of mode switching on touchscreens]({{ '/publications/' | relative_url }}#surale2017experimental), and it uses the same experimental protocol so the two can be compared.
+This paper is the mid-air follow-up to our [study of mode switching on touchscreens]({{ '/publications/' | relative_url }}#surale2017experimental), and it adapts that study's method (baseline and compound blocks, with mode-switch time as the difference) so the two can be compared.
 
 ## Abstract
 
@@ -183,14 +183,14 @@ Overall error rates ranged from 5.3% (controller) to 18.3% (dominant pointing), 
 
 ### 3. A subtle pinch fixes the dominant hand
 
-In Experiment 2, the middle finger pinch (233 ms) was as fast as the non-dominant controller button (226 ms), with no significant difference, and faster than the oriented pinch (669 ms). Its only weakness was a higher end error rate (5.0%, against 0.6% for the non-dominant palm). For overall preference, 42% of participants liked the middle finger pinch and the controller.
+In Experiment 2, the middle finger pinch (233 ms) was as fast as the non-dominant controller button (226 ms), with no significant difference, and faster than the oriented pinch (669 ms). Its only significant error difference was a higher end error rate (5.0%, against 0.6% for the non-dominant palm with a controller trigger), and its 9.5% overall error rate hints at some cost compared with a controller. For overall preference, 42% of participants liked the middle finger pinch and the controller.
 
 {% include figure.html path="assets/img/blog/switching-modes-with-bare-hands-in-vr/fig7-mode-switch-time-exp2.png" class="img-fluid rounded z-depth-1" alt="Bar chart of mode-switch time by technique in Experiment 2. Oriented pinch is slowest at about 670 ms, middle finger pinch and the non-dominant controller are both about 230 ms, and non-dominant palm is about 470 ms." %}
 <div class="caption">Mode-switch time by technique in Experiment 2. An asterisk marks the techniques drawn with a controller in the dominant hand. Figure from the paper.</div>
 
 ### 4. A pinch works as well as a controller button
 
-Holding the non-dominant technique constant, swapping the pinch trigger for a dominant hand controller made no significant difference to mode-switch time (controller button: p = .07; palm: p = .94). Baseline line drawing was actually slightly faster with the pinch, by about 41 ms.
+Holding the non-dominant technique constant, swapping the pinch trigger for a dominant hand controller made no significant difference to mode-switch time (controller button: p = .07; palm: p = .94). Baseline line drawing was significantly faster with the pinch (t(1775.5) = −4.20, p < .001); for the controller button pair the gap was about 41 ms.
 
 ## Design implications
 
@@ -203,6 +203,12 @@ Holding the non-dominant technique constant, swapping the pinch trigger for a do
 ## Limitations
 
 We focused on absolute, single-point input for direct manipulation, and did not consider non-hand input such as feet, voice, or gaze. To make sensing reliable for the experiment, we added force sensors and a per-user posture classifier instead of relying only on the hand tracker. Sessions were designed to take under an hour, and non-dominant techniques may become fatiguing over longer periods of use. More subtle gestures, such as single-hand microgestures, remain to be tested.
+
+## Study blueprints
+
+How we designed, ran and analysed each of the 2 studies, in enough detail to follow or replicate it. The reference under each label points to the section and page of the paper. Hypotheses tagged *Inferred* are not stated in the paper; they follow from its goals and design.
+
+{% include blueprints/switching-modes-with-bare-hands-in-vr.html %}
 
 ## Publication
 

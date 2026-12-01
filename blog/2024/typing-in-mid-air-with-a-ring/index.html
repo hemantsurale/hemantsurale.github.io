@@ -12,16 +12,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Typing in mid-air with a ring | Hemant  Surale, PhD</title>
-    <meta name="author" content="Hemant  Surale, PhD">
+    <title>Typing in mid-air with a ring | Hemant Surale, PhD</title>
+    <meta name="author" content="Hemant Surale, PhD">
     <meta name="description" content="A ring with an IMU and pinch-sensing electrodes turns wrist movement into gesture typing for AR glasses. A fused word predictor raised entry speed to 27.3 WPM.">
     <meta name="keywords" content="hemant surale, academic-website, portfolio-website, modes, human computer interaction, waterloo, canada, meta reality labs, meta, research">
 
     <!-- OpenGraph -->
-    <meta property="og:site_name" content="Hemant  Surale, PhD">
+    <meta property="og:site_name" content="Hemant Surale, PhD">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Hemant  Surale, PhD | Typing in mid-air with a ring">
-    <meta property="og:url" content="https://hemantsurale.github.io/blog/2024/typing-in-mid-air-with-a-ring/">
+    <meta property="og:title" content="Hemant Surale, PhD | Typing in mid-air with a ring">
+    <meta property="og:url" content="https://hemantsurale.ca/blog/2024/typing-in-mid-air-with-a-ring/">
     <meta property="og:description" content="A ring with an IMU and pinch-sensing electrodes turns wrist movement into gesture typing for AR glasses. A fused word predictor raised entry speed to 27.3 WPM.">
     
     <meta property="og:locale" content="en">
@@ -53,10 +53,10 @@
 
     <!-- Styles -->
     
-    <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%91%93&lt;/text&gt;&lt;/svg&gt;">
+    <link rel="shortcut icon" href="/assets/img/favicon.png">
     
     <link rel="stylesheet" href="/assets/css/main.css">
-    <link rel="canonical" href="https://hemantsurale.github.io/blog/2024/typing-in-mid-air-with-a-ring/">
+    <link rel="canonical" href="https://hemantsurale.ca/blog/2024/typing-in-mid-air-with-a-ring/">
 
     <!-- Dark Mode -->
     
@@ -136,31 +136,18 @@
 .qp-fig .qp-muted { fill: var(--global-text-color-light); }
 .qp-fig path, .qp-fig polyline, .qp-fig line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .qp-fig .qp-pointer { stroke: var(--global-theme-color); stroke-width: 2.5; }
-.qp-fig .qp-gaze { stroke: #e07b39; stroke-width: 2.5; }
 .qp-fig .qp-head { stroke: #8e6fd1; stroke-width: 2.5; }
 .qp-fig .qp-hand { stroke: #2e9e6a; stroke-width: 2.5; }
-.qp-fig .qp-dashed { stroke-dasharray: 5 4; }
 .qp-fig .t-pointer { fill: var(--global-theme-color); }
-.qp-fig .t-gaze { fill: #e07b39; }
 .qp-fig .t-head { fill: #8e6fd1; }
 .qp-fig .t-hand { fill: #2e9e6a; }
 .qp-fig .qp-guide { stroke: var(--global-text-color-light); stroke-width: 1; stroke-dasharray: 3 4; opacity: 0.7; }
-.qp-fig .qp-axis { stroke: var(--global-text-color-light); stroke-width: 1; }
 .qp-fig .qp-frame { stroke: var(--global-text-color-light); stroke-width: 1; fill: none; opacity: 0.6; }
 .qp-fig .qp-link { stroke: var(--global-text-color-light); stroke-width: 1; opacity: 0.8; }
-.qp-fig .qp-ring { stroke: var(--global-text-color); stroke-width: 1.5; fill: none; }
 .qp-fig .qp-key { stroke: var(--global-text-color-light); stroke-width: 1; fill: none; }
-.qp-fig .qp-hit { fill: var(--global-theme-color); fill-opacity: 0.15; }
-.qp-fig .qp-cell { stroke: var(--global-text-color-light); stroke-width: 1; fill: none; }
-.qp-fig .qp-dot { fill: var(--global-theme-color); }
 .qp-fig .qp-start { fill: #2e9e6a; }
 .qp-fig .qp-end { stroke: #2e9e6a; stroke-width: 2; fill: none; }
 .qp-fig .qp-arrowhead { fill: var(--global-text-color-light); }
-.qp-header { text-align: center; margin-bottom: 1.5rem; }
-pre.highlight { white-space: pre-wrap; word-break: break-word; }
-.qp-links { margin-top: 0.75rem; }
-.qp-links a.btn { color: var(--global-text-color); border: 1px solid var(--global-text-color); padding: 0.25rem 1rem; margin: 0.2rem; }
-.qp-links a.btn:hover { color: var(--global-theme-color); border-color: var(--global-theme-color); }
 
 </style>
 
@@ -190,55 +177,258 @@ pre.highlight { white-space: pre-wrap; word-break: break-word; }
     </p>
   </header>
 
-  <article class="post-content">
+  <article class="post-content pp-doc">
     
     <div id="markdown-content">
-      <div class="qp-header">
-Junxiao Shen<sup>1,2</sup>, Roger Boldu<sup>1</sup>, Arpit Kalla<sup>1</sup>, Michael Glueck<sup>1</sup>, Hemant Bhaskar Surale<sup>1</sup>, Amy Karlson<sup>1</sup><br>
-<sup>1</sup>Reality Labs Research, Meta  ·  <sup>2</sup>University of Bristol<br>
-<em>Journal article · IEEE Transactions on Visualization and Computer Graphics (presented at IEEE ISMAR 2024)</em>
-<div class="qp-links">
-<a href="/assets/pdf/RingGesture.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
-<a href="https://doi.org/10.1109/TVCG.2024.3456179" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">IEEE Xplore</a>
-<a href="/publications/#shen2024RingGesture" class="btn btn-sm z-depth-0" role="button">Publication</a>
-<a href="#bibtex" class="btn btn-sm z-depth-0" role="button">BibTeX</a>
+      <section class="pp-hero">
+<p class="pp-eyebrow"><span class="pp-chip">Journal article</span><span>IEEE TVCG 2024 (ISMAR '24)</span></p>
+<p class="pp-tldr">With a ring on one finger, people gesture-typed at 27.3 WPM on average and up to 47.9 WPM. Our Score Fusion word predictor made them 55.2% faster than a conventional pipeline (17.6 WPM).</p>
+<p class="pp-byline"><b>Junxiao Shen, Roger Boldu, Arpit Kalla, Michael Glueck, Hemant Bhaskar Surale, Amy Karlson</b><br>Reality Labs Research, Meta; University of Bristol<br>IEEE Transactions on Visualization and Computer Graphics (presented at IEEE ISMAR 2024)</p>
+<div class="pp-actions">
+<a class="pp-btn is-primary" href="/assets/pdf/RingGesture.pdf">PDF</a><a class="pp-btn" href="https://doi.org/10.1109/TVCG.2024.3456179" rel="external nofollow noopener" target="_blank">IEEE Xplore</a><a class="pp-btn" href="/publications/#shen2024RingGesture">All publications</a><a class="pp-btn" href="#cite-this-paper">Cite</a>
+</div>
+<div class="pp-glance">
+<div>
+<span class="pp-v">27.3</span><span class="pp-l">WPM on average, with Score Fusion</span>
+</div>
+<div>
+<span class="pp-v">+55.2%</span><span class="pp-l">speed over Naive Correction</span>
+</div>
+<div>
+<span class="pp-v">47.9</span><span class="pp-l">WPM peak entry rate</span>
+</div>
+<div>
+<span class="pp-v">83</span><span class="pp-l">System Usability Scale score</span>
 </div>
 </div>
+<details class="pp-abstract"><summary>Read the paper's abstract</summary><p>Text entry is a critical capability for any modern computing experience, with lightweight augmented reality (AR) glasses being no exception. Designed for all-day wearability, a limitation of lightweight AR glass is the restriction to the inclusion of multiple cameras for extensive field of view in hand tracking. This constraint underscores the need for an additional input device. We propose a system to address this gap: a ring-based mid-air gesture typing technique, <em>RingGesture</em>, utilizing electrodes to mark the start and end of gesture trajectories and inertial measurement units (IMU) sensors for hand tracking. This method offers an intuitive experience similar to raycast-based mid-air gesture typing found in VR headsets, allowing for a seamless translation of hand movements into cursor navigation. To enhance both accuracy and input speed, we propose a novel deep-learning word prediction framework, <em>Score Fusion</em>, comprised of three key components: a) a word-gesture decoding model, b) a spatial spelling correction model, and c) a lightweight contextual language model. In contrast, this framework fuses the scores from the three models to predict the most likely words with higher precision. We conduct comparative and longitudinal studies to demonstrate two key findings: firstly, the overall effectiveness of <em>RingGesture</em>, which achieves an average text entry speed of 27.3 words per minute (WPM) and a peak performance of 47.9 WPM. Secondly, we highlight the superior performance of the <em>Score Fusion</em> framework, which offers a 28.2% improvement in uncorrected Character Error Rate over a conventional word prediction framework, <em>Naive Correction</em>, leading to a 55.2% improvement in text entry speed for <em>RingGesture</em>. Additionally, <em>RingGesture</em> received a System Usability Score of 83 signifying its excellent usability.</p></details>
+</section>
 
-<figure>
+<nav class="pp-jump" aria-label="On this page"><a href="#see-it-work">See it work</a><a href="#how-ringgesture-works">How it works</a><a href="#what-we-found">Findings</a><a href="#what-to-use">What to use</a><a href="#limitations">Limitations</a><a href="#study-blueprints">Study blueprints</a><a href="#cite-this-paper">Cite</a></nav>
+<script>
+(function () {
+  var nav = document.querySelector(".pp-jump");
+  if (!nav || !("IntersectionObserver" in window)) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
+  var byId = {};
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute("href").slice(1));
+    if (el) byId[el.id] = { a: a, el: el };
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (l) { l.classList.remove("is-on"); });
+      var hit = byId[e.target.id];
+      if (hit) {
+        hit.a.classList.add("is-on");
+        nav.scrollLeft = Math.max(0, hit.a.offsetLeft - 24);
+      }
+    });
+  }, { rootMargin: "-130px 0px -65% 0px" });
+  Object.keys(byId).forEach(function (id) { io.observe(byId[id].el); });
+})();
+</script>
 
-  <picture>
-    
+<h2 id="see-it-work">See it work</h2>
 
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/typing-in-mid-air-with-a-ring/fig1-teaser.png" class="img-fluid rounded z-depth-1" width="auto" height="auto" alt="Four line drawings: a person in AR glasses with a ring on the index finger facing a virtual keyboard; the hand pinching with the cursor on a key; the hand moving as a red trajectory crosses the keyboard; and the hand released, with hello world typed." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+<p class="pp-lede">Lightweight AR glasses, built for all-day wear, cannot fit the cameras that wide-field hand tracking needs, so typing on them needs another input device. RingGesture is a ring that tracks the hand with an IMU and senses pinches with electrodes, so you can gesture-type in mid-air with one hand.</p>
 
-  </picture>
+<div class="pp-demo" id="rgd">
+<style>
+#rgd .r-field { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 1.5; }
+#rgd .r-ghost { font-size: 17px; fill: var(--pp-muted); opacity: 0.45; }
+#rgd .r-typed { font-size: 17px; font-weight: 600; fill: var(--global-text-color); }
+#rgd .r-key { fill: color-mix(in srgb, var(--global-text-color) 5%, var(--global-bg-color)); stroke: var(--global-divider-color); stroke-width: 1; }
+#rgd .r-lab { font-size: 14px; fill: var(--pp-muted); text-anchor: middle; }
+#rgd .r-ink { fill: none; stroke: var(--pp-mode); stroke-opacity: 0.8; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#rgd .r-cur { fill: none; stroke: var(--global-text-color); stroke-width: 2; }
+#rgd .r-cur.is-held { fill: var(--pp-mode); stroke: var(--pp-mode); }
+#rgd .r-track { fill: var(--pp-faint); }
+#rgd .r-bar { fill: var(--pp-mode); }
+#rgd .r-box { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 1.5; }
+#rgd .r-box.is-on { fill: color-mix(in srgb, var(--global-theme-color) 18%, var(--global-bg-color)); stroke: var(--global-theme-color); }
+#rgd .r-bt { font-size: 13px; text-anchor: middle; }
+#rgd .r-small { font-size: 13px; fill: var(--pp-muted); }
+#rgd .rgd-grp { align-self: center; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pp-muted); }
+#rgd .rgd-sub { display: block; font-size: 0.78rem; color: var(--pp-muted); }
+#rgd .pp-cost b { color: var(--global-theme-color); }
+#rgd .rgd-wrap { background: var(--pp-faint); }
+#rgd .pp-demo-stage { max-width: 500px; margin: 0 auto; background: transparent; }
+</style>
+<div class="pp-demo-tabs" role="group" aria-label="Choose a condition">
+<span class="rgd-grp">Study 1</span>
+<button type="button" data-t="word" aria-pressed="false">Word by word</button>
+<button type="button" data-t="phrase" aria-pressed="false">Whole phrase</button>
+<span class="rgd-grp">Study 2</span>
+<button type="button" data-t="naive" aria-pressed="false">Naive Correction</button>
+<button type="button" data-t="fusion" aria-pressed="true">Score Fusion</button>
+</div>
+<div class="rgd-wrap"><svg class="pp-demo-stage" viewbox="0 0 400 242" role="img" aria-label="A cursor gesture-types hello world on a floating QWERTY keyboard. A lane below shows when the finger or pinch is held for each stroke, and a row of model boxes lights up as each stroke is decoded into words.">
+<rect class="r-field" x="10" y="6" width="380" height="32" rx="6"></rect>
+<text class="r-ghost" x="22" y="28">hello world</text>
+<text id="rgd-typed" class="r-typed" x="22" y="28"></text>
+<g id="rgd-keys"></g>
+<path id="rgd-ink" class="r-ink"></path>
+<circle id="rgd-cur" class="r-cur" r="7"></circle>
+<text id="rgd-time" class="r-small" x="390" y="181" text-anchor="end"></text>
+<text id="rgd-lane" class="r-small" x="10" y="196"></text>
+<rect class="r-track" x="70" y="186" width="320" height="10" rx="5"></rect>
+<g id="rgd-bars"></g>
+<text class="r-small" x="10" y="225">model</text>
+<g id="rgd-boxes"></g>
+</svg></div>
+<div class="pp-demo-readout">
+<div>
+<span class="pp-k" id="rgd-what"></span><p class="pp-how" id="rgd-how"></p>
+</div>
+<div class="pp-cost">
+<span class="pp-k">Mean entry rate</span><b id="rgd-big"></b><span class="rgd-sub" id="rgd-s1"></span><span class="rgd-sub" id="rgd-s2"></span><button type="button" class="pp-demo-play" id="rgd-play">Pause</button>
+</div>
+</div>
+</div>
+<p class="pp-demo-note">Entry rates, error rates and preferences are measured (Study 1: 32 people on a touchpad; Study 2: 16 people with the ring over 16 blocks). Each loop types two words in the time the measured mean entry rate implies. The cursor paths, the split of time within a word and the ring's jitter are illustrative.</p>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("rgd");
+  if (!root) return;
+  var T = {
+    word: { wpm: 24.7, phrase: false, lane: "touch", jit: 0, boxes: ["Idealized decoder (simulated)"], join: "", what: "Study 1, touchpad", s1: "uncorrected CER 7.8%", s2: "preferred by 19 of 32", how: "Finger down, trace one word, lift; repeat for the next word. The touchpad stands in for perfect tracking, and a simulated decoder gets the word right whenever 70% of the path passes through the right key regions." },
+    phrase: { wpm: 25.5, phrase: true, lane: "touch", jit: 0, boxes: ["Idealized decoder (simulated)"], join: "", what: "Study 1, touchpad", s1: "uncorrected CER 9.2%", s2: "preferred by 8 of 32 (5 had no preference)", how: "Trace the whole phrase in one stroke and lift only at the end; the decoder splits it into words. Neither speed nor errors differed significantly from word by word." },
+    naive: { wpm: 17.6, phrase: false, lane: "pinch", jit: 3.5, boxes: ["Decoder", "Spelling", "N-gram"], join: "→", seq: true, what: "Study 2, ring", s1: "16 people, 16 blocks", s2: "", how: "Pinch to start, turn the wrist to move the cursor, release to end. Naive Correction runs a swipe decoder, edit-distance spelling correction and n-gram reranking, one after another." },
+    fusion: { wpm: 27.3, phrase: false, lane: "pinch", jit: 3.5, boxes: ["Decoder", "Spelling", "Context LM"], join: "+", seq: false, what: "Study 2, ring", s1: "55.2% faster than Naive Correction", s2: "26.4 WPM in block 1, 32.5 in block 16", how: "Same ring, but Score Fusion scores every candidate word with all three models at once (swipe decoder, keyboard-aware spelling correction, contextual language model) and ranks words by the blended score." }
+  };
+  var ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"], KX = [27, 46, 84], KY = [72, 110, 148], KEY = {};
+  function el(tag, cls, parent) { var e = document.createElementNS(NS, tag); if (cls) e.setAttribute("class", cls); parent.appendChild(e); return e; }
+  function at(e, o) { var k; for (k in o) e.setAttribute(k, o[k]); return e; }
+  var gK = document.getElementById("rgd-keys");
+  ROWS.forEach(function (row, r) {
+    var i, cx;
+    for (i = 0; i < row.length; i++) {
+      cx = KX[r] + 38 * i; KEY[row.charAt(i)] = [cx, KY[r]];
+      at(el("rect", "r-key", gK), { x: cx - 17, y: KY[r] - 17, width: 34, height: 34, rx: 4 });
+      at(el("text", "r-lab", gK), { x: cx, y: KY[r] + 5 }).textContent = row.charAt(i);
+    }
+  });
+  var ink = document.getElementById("rgd-ink"), cur = document.getElementById("rgd-cur"), typed = document.getElementById("rgd-typed"),
+      gB = document.getElementById("rgd-bars"), gX = document.getElementById("rgd-boxes");
+  var tab = "fusion", steps = [], strokes = [], total = 0, Ttype = 0, boxes = [], bars = [];
+  function trace(letters, jit) {
+    var pts = [], i, j, a, b, m, L, w, last = "", seq = [];
+    for (i = 0; i < letters.length; i++) if (letters.charAt(i) !== last) { last = letters.charAt(i); seq.push(KEY[last]); }
+    for (i = 0; i < seq.length - 1; i++) {
+      a = seq[i]; b = seq[i + 1];
+      L = Math.sqrt((b[0] - a[0]) * (b[0] - a[0]) + (b[1] - a[1]) * (b[1] - a[1])); m = Math.max(3, Math.round(L / 6));
+      for (j = 0; j < m; j++) { w = (i % 2 ? -1 : 1) * Math.min(10, L * 0.08) * Math.sin(Math.PI * j / m); pts.push([a[0] + (b[0] - a[0]) * j / m + w * (a[1] - b[1]) / L, a[1] + (b[1] - a[1]) * j / m + w * (b[0] - a[0]) / L]); }
+    }
+    pts.push(seq[seq.length - 1].slice());
+    for (i = 0; i < pts.length; i++) { pts[i][0] += jit * Math.sin(i * 0.9); pts[i][1] += jit * Math.sin(i * 0.6 + 1); }
+    return pts;
+  }
+  function build() {
+    var k = T[tab], W = 60000 / k.wpm, words = k.phrase ? ["helloworld"] : ["hello", "world"], texts = k.phrase ? ["hello world"] : ["hello", "hello world"];
+    var pos = [200, 110], i, x, n = k.boxes.length, bw = n === 1 ? 314 : 98;
+    steps = []; strokes = []; total = 0;
+    function add(s) { s.start = total; total += s.d; steps.push(s); }
+    words.forEach(function (w, s) {
+      var pts = trace(w, k.jit);
+      strokes.push(pts);
+      add({ k: "move", from: pos, to: pts[0], d: 0.18 * W });
+      add({ k: "trace", s: s, d: (k.phrase ? 1.64 : 0.64) * W });
+      add({ k: "dec", s: s, text: texts[s], d: 0.18 * W });
+      pos = pts[pts.length - 1];
+    });
+    Ttype = total;
+    add({ k: "rest", d: 2000 });
+    gB.innerHTML = ""; bars = [];
+    steps.forEach(function (s) { if (s.k === "trace") bars.push({ s: s, r: at(el("rect", "r-bar", gB), { x: (70 + 320 * s.start / Ttype).toFixed(1), y: 186, height: 10, rx: 5 }) }); });
+    gX.innerHTML = ""; boxes = [];
+    for (i = 0; i < n; i++) {
+      x = 70 + i * 108;
+      boxes.push(at(el("rect", "r-box", gX), { x: x, y: 206, width: bw, height: 28, rx: 6 }));
+      at(el("text", "r-bt", gX), { x: x + bw / 2, y: 225 }).textContent = k.boxes[i];
+      if (i) at(el("text", "r-small", gX), { x: x - 5, y: 225, "text-anchor": "middle" }).textContent = k.join;
+    }
+    document.getElementById("rgd-lane").textContent = k.lane;
+    document.getElementById("rgd-time").textContent = "2 words in " + (Ttype / 1000).toFixed(1) + " s";
+    document.getElementById("rgd-what").textContent = k.what;
+    document.getElementById("rgd-how").textContent = k.how;
+    document.getElementById("rgd-big").textContent = k.wpm + " WPM";
+    document.getElementById("rgd-s1").textContent = k.s1;
+    document.getElementById("rgd-s2").textContent = k.s2;
+  }
+  function render(t) {
+    var k = T[tab], j, s, p, c = [200, 110], held = false, ink0 = null, inkN = 0, txt = "", lit = -1, litAll = false, q, i, d = "";
+    for (j = 0; j < steps.length; j++) {
+      s = steps[j];
+      if (t < s.start) break;
+      p = Math.min(1, (t - s.start) / s.d);
+      if (s.k === "move") { ink0 = null; c = [s.from[0] + (s.to[0] - s.from[0]) * p, s.from[1] + (s.to[1] - s.from[1]) * p]; }
+      else if (s.k === "trace") { ink0 = strokes[s.s]; inkN = p * (ink0.length - 1); held = p < 1; q = Math.floor(inkN); c = ink0[q].slice(); if (q < ink0.length - 1) { c[0] += (ink0[q + 1][0] - c[0]) * (inkN - q); c[1] += (ink0[q + 1][1] - c[1]) * (inkN - q); } }
+      else if (s.k === "dec") { if (p < 1) { lit = k.seq ? Math.floor(p * 3) : 0; litAll = !k.seq; } if (p >= 0.75) txt = s.text; }
+      if (p < 1) break;
+    }
+    if (ink0) { for (i = 0; i <= Math.floor(inkN); i++) d += (i ? "L" : "M") + ink0[i][0].toFixed(1) + "," + ink0[i][1].toFixed(1); d += "L" + c[0].toFixed(1) + "," + c[1].toFixed(1); }
+    ink.setAttribute("d", d);
+    at(cur, { cx: c[0].toFixed(1), cy: c[1].toFixed(1), "class": "r-cur" + (held ? " is-held" : "") });
+    typed.textContent = txt;
+    boxes.forEach(function (b, i) { b.setAttribute("class", "r-box" + ((litAll && lit >= 0) || (lit >= i && lit >= 0) ? " is-on" : "")); });
+    bars.forEach(function (b) { var w = Math.max(0, Math.min(t, b.s.start + b.s.d) - b.s.start); b.r.setAttribute("width", (320 * w / Ttype).toFixed(1)); });
+    var fade = t > total - 400 ? Math.max(0, (total - t) / 400) : 1;
+    ink.style.opacity = fade; typed.style.opacity = fade; gB.style.opacity = fade;
+  }
+  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("rgd-play");
+  function frame(now) {
+    if (t0 === null) t0 = now - tPaused;
+    render((now - t0) % total);
+    raf = requestAnimationFrame(frame);
+  }
+  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
+  function stop() {
+    if (raf === null) return;
+    cancelAnimationFrame(raf); raf = null;
+    if (t0 !== null) tPaused = (performance.now() - t0) % total;
+  }
+  function still() { tPaused = Ttype + 600; render(tPaused); }
+  function select(name) {
+    tab = name; build();
+    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-t") === name ? "true" : "false");
+    });
+    stop(); tPaused = 0;
+    if (playing) start(); else still();
+  }
+  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+    b.addEventListener("click", function () { select(b.getAttribute("data-t")); });
+  });
+  playBtn.addEventListener("click", function () {
+    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
+    if (playing) start(); else stop();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
+  }
+  build();
+  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { start(); render(0); }
+})();
+</script>
 
-</figure>
+<p>We ran two studies. In Study 1, 32 people swiped 40 phrases per condition on a touchpad (a stand-in for perfect tracking) with a simulated ideal decoder, to decide between word-level and phrase-level gesture typing. In Study 2, 16 people wore the ring over four sessions on separate days and typed 16 blocks, each with 10 phrases per word predictor, in counterbalanced order. Junxiao Shen (Reality Labs Research, Meta and University of Bristol) led the work.</p>
 
-<div class="caption">Typing a word with RingGesture: (a) turn the wrist to place the cursor on the first letter, (b) pinch thumb and index finger to start the swipe, (c) trace the word by moving the wrist, and (d) release the pinch. Score Fusion then predicts the top words, with the first one preselected. Figure from the paper.</div>
+<details class="pp-more"><summary>How a word is typed, and the Study 2 setup</summary><div class="pp-more-body">
+<p>Study 2 showed the keyboard on a monitor, which stands in for the fixed virtual screen of lightweight AR glasses. Phrases came from the ConvAI2 dataset, and each phrase's conversation history and persona tags were fed to the language model automatically.</p>
+<div class="pp-figrow">
+<figure><img src="/assets/img/blog/typing-in-mid-air-with-a-ring/fig1-teaser.png" alt="Four line drawings: a person in AR glasses with a ring on the index finger facing a virtual keyboard; the hand pinching with the cursor on a key; the hand moving as a red trajectory crosses the keyboard; and the hand released, with hello world typed." loading="lazy"><figcaption>Turn the wrist to place the cursor, pinch to start, trace the word, release. Score Fusion then preselects the top word.</figcaption></figure>
+<figure><img src="/assets/img/blog/typing-in-mid-air-with-a-ring/fig8-setup.png" alt="A participant seated at a desk with a ring on the index finger, hand raised in front of a monitor showing a keyboard and a phrase to type." loading="lazy"><figcaption>Study 2: participants could rest their arms on the armrests and move the wrist freely to swipe.</figcaption></figure>
+</div>
+</div></details>
 
-<h2 id="quick-facts">Quick facts</h2>
+<h2 id="how-ringgesture-works">How RingGesture works</h2>
 
-<p>Lightweight AR glasses, built for all-day wear, can’t fit the many cameras that wide-field hand tracking needs, so text entry needs another input device. Led by Junxiao Shen (Reality Labs Research, Meta and University of Bristol), we built RingGesture: a ring that tracks the hand with an IMU and senses pinches with electrodes, so people can gesture-type in mid-air with one hand. Overall, our work contributes:</p>
-
-<ol>
-  <li>
-<strong>RingGesture</strong>, a fast, accurate, and easy-to-learn ring-based mid-air gesture typing system, with entry rates (27.3 WPM on average, 26.4 WPM in the first block, 32.5 WPM in the last) comparable to gesture typing on a phone.</li>
-  <li>
-<strong>Score Fusion</strong>, a lightweight deep-learning word prediction framework that combines a word-gesture decoding model (trained with a new layout transformation), a spatial spelling correction model (using a keyboard-layout-aware edit distance), and a pre-trained contextual language model.</li>
-  <li>
-<strong>Two studies</strong>: one comparing word-level and phrase-level gesture typing (32 participants), and a longitudinal study (16 participants) showing that Score Fusion improves uncorrected character error rate by 28.2% and entry speed by 55.2% over a conventional framework, Naive Correction.</li>
-</ol>
-
-<h2 id="abstract">Abstract</h2>
-
-<p>Text entry is a critical capability for any modern computing experience, with lightweight augmented reality (AR) glasses being no exception. Designed for all-day wearability, a limitation of lightweight AR glass is the restriction to the inclusion of multiple cameras for extensive field of view in hand tracking. This constraint underscores the need for an additional input device. We propose a system to address this gap: a ring-based mid-air gesture typing technique, <em>RingGesture</em>, utilizing electrodes to mark the start and end of gesture trajectories and inertial measurement units (IMU) sensors for hand tracking. This method offers an intuitive experience similar to raycast-based mid-air gesture typing found in VR headsets, allowing for a seamless translation of hand movements into cursor navigation. To enhance both accuracy and input speed, we propose a novel deep-learning word prediction framework, <em>Score Fusion</em>, comprised of three key components: a) a word-gesture decoding model, b) a spatial spelling correction model, and c) a lightweight contextual language model. In contrast, this framework fuses the scores from the three models to predict the most likely words with higher precision. We conduct comparative and longitudinal studies to demonstrate two key findings: firstly, the overall effectiveness of <em>RingGesture</em>, which achieves an average text entry speed of 27.3 words per minute (WPM) and a peak performance of 47.9 WPM. Secondly, we highlight the superior performance of the <em>Score Fusion</em> framework, which offers a 28.2% improvement in uncorrected Character Error Rate over a conventional word prediction framework, <em>Naive Correction</em>, leading to a 55.2% improvement in text entry speed for <em>RingGesture</em>. Additionally, <em>RingGesture</em> received a System Usability Score of 83 signifying its excellent usability.</p>
-
-<h2 id="the-idea-a-ring-draws-the-swipe-three-models-pick-the-word">The idea: a ring draws the swipe, three models pick the word</h2>
-
-<p>Mid-air gesture typing tends to be fastest when the cursor maps directly to body movement. Vulture reached 20.6 WPM with hand control, but it relied on OptiTrack markers along the arm. RingGesture gets the same direct mapping from one ring: its IMU turns wrist rotation into cursor motion, and its electrodes detect when the thumb touches the index finger. IMU tracking adds noise and drift to the swipe, so rather than trusting the swipe alone, Score Fusion weighs it against what the keyboard layout and the conversation make likely.</p>
+<p>Mid-air gesture typing tends to be fastest when the cursor maps directly to body movement. Vulture reached 20.6 WPM with hand control, but needed OptiTrack markers along the arm. RingGesture gets the same direct mapping from one ring: its IMU turns wrist rotation into cursor motion (control-display gain 1.8), and its electrodes detect when the thumb touches the index finger. IMU tracking adds noise and drift, so instead of trusting the swipe alone, Score Fusion weighs it against what the keyboard layout and the conversation make likely.</p>
 
 <div class="qp-fig">
 <svg viewbox="0 0 440 330" role="img" aria-label="A ring drawing the word ring. On the keyboard, the cursor path starts at r where the user pinches, runs to i, down to n, and ends at g where the user releases. Below, a timeline shows the electrode signal stepping up at the pinch and down at the release, while the IMU signal from wrist rotation varies continuously and moves the cursor.">
@@ -343,105 +533,134 @@ Junxiao Shen<sup>1,2</sup>, Roger Boldu<sup>1</sup>, Arpit Kalla<sup>1</sup>, Mi
   <text class="qp-bold" x="140" y="318" text-anchor="middle">rerank: Top-1 preselected</text>
 </svg>
 </div>
-<div class="caption">The ring view shows how one word is entered: a pinch starts the swipe, wrist rotation sensed by the IMU moves the cursor, and the release ends it. The Score Fusion view shows how the word is chosen: each candidate gets three log-probability scores (from the swipe, from a keyboard-aware spelling model, and from a contextual language model), and words are ranked by their weighted sum. The baseline, Naive Correction, instead runs decoding, spelling correction, and n-gram reranking one after another.</div>
+<div class="caption">Left: a pinch starts the swipe, wrist rotation sensed by the IMU moves the cursor, and the release ends it. Right: each candidate word gets three log-probability scores (from the swipe, a keyboard-aware spelling model and a contextual language model), and words are ranked by their weighted sum. The baseline, Naive Correction, instead runs decoding, spelling correction and n-gram reranking one after another.</div>
 
-<h2 id="system">System</h2>
+<p><strong>Steady pinches.</strong> A pinch can nudge the cursor just as it matters, so the selection lands in the wrong place (crosstalk between input modalities). An exponential smoothing filter sets its own level by trading off noise rejection against tracking error.</p>
 
-<p><strong>Ring.</strong> We built the ring from the ElectroRing reference design (Kienzle et al.). IMU readings are converted to quaternions, then to polar coordinates, then to a 2D cursor position, with a control-display gain of 1.8. Electrodes detect the touch and release of a pinch from changes in an electrical signal.</p>
+<p><strong>Three models, one score.</strong> The gesture decoding model is an attention-enhanced bidirectional LSTM with CTC loss, trained on the public How We Swipe phone dataset after a piecewise affine transform onto our layout, which raised its accuracy on the Study 1 data by 76% over simple normalization. The spatial spelling model is an edit distance that knows the keyboard: substituting an adjacent key has probability 0.17, a non-adjacent key 0.01, and omitting or adding a character 0.06. The contextual language model, a bidirectional LSTM, predicts the next word from the conversation history, context tags and typed text; context lowered its perplexity from 70.91 to 42.82, and pre-training to 37.16. Quantized, it is 7 MB.</p>
 
-<p><strong>Steady pinches.</strong> A pinch can nudge the cursor right when it matters, so the selection point lands in the wrong place (a Heisenberg effect of crosstalk between input modalities). To counter it, an exponential smoothing filter sets its own filtering level by trading off noise rejection against tracking error (λ = 0.75).</p>
+<details class="pp-more"><summary>See how a phone swipe is mapped onto our keyboard</summary><div class="pp-more-body">
+<div class="pp-figrow">
+<figure><img src="/assets/img/blog/typing-in-mid-air-with-a-ring/fig6-layout-transform.png" alt="Three plots of the same swipe for the word available over a keyboard: raw input on the input layout, temporally resampled on the model layout, and spatially transformed on the model layout, each with anchor points labeled TL, TR, ML, MR, BL, and BR." loading="lazy"><figcaption>A swipe for "available", resampled in time and then transformed in space using key centres and six anchor points around the keyboard.</figcaption></figure>
+</div>
+</div></details>
 
-<p><strong>Gesture decoding model.</strong> An attention-enhanced bidirectional LSTM with CTC loss, trained on the public How We Swipe phone dataset (1,338 users, 11,318 unique words). That dataset used a different keyboard layout, so we mapped its swipes onto ours with a piecewise affine transformation anchored at key centers and six points around the keyboard. This raised the model’s test accuracy on the Study 1 data by 76% compared with simply normalizing by keyboard width and height.</p>
+<h2 id="what-we-found">What we found</h2>
 
-<figure>
+<div class="pp-findings">
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">1</span><h3 id="finding-word-level">Word by word was as fast as whole phrases, and most people preferred it</h3>
+</div>
+<p>Neither speed (F = 2.14, p = 0.13) nor accuracy differed significantly. People who preferred word-level typing cited familiarity, thinking in words, less fatigue and immediate feedback, so RingGesture uses one swipe per word.</p>
+<div class="pp-pair">
+<div class="pp-stat">
+<span class="pp-v">24.7 vs 25.5</span><span class="pp-l">WPM, word-level vs phrase-level</span>
+</div>
+<div class="pp-stat">
+<span class="pp-v">7.8% vs 9.2%</span><span class="pp-l">uncorrected character error rate</span>
+</div>
+<div class="pp-stat is-good">
+<span class="pp-v">19 of 32</span><span class="pp-l">preferred word-level (8 phrase-level, 5 no preference)</span>
+</div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">2</span><h3 id="finding-score-fusion">Score Fusion made ring typing 55% faster</h3>
+</div>
+<p>With Score Fusion, entry rate rose from 26.4 WPM in the first block to 32.5 WPM in the last, and peaked at 47.9 WPM. It also lowered the uncorrected character error rate by 28.2% and the corrected one by 29.0%, relative to Naive Correction.</p>
+<figure class="pp-chart"><figcaption class="pp-chart-title">Entry rate with the ring, Study 2</figcaption><div class="pp-bars" role="img" aria-label="Entry rate with the ring, Study 2: Score Fusion 27.3 WPM; Naive Correction 17.6 WPM">
+<div class="pp-bar is-best" aria-hidden="true">
+<span class="pp-bar-label">Score Fusion</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:91.0%"></span></span><span class="pp-bar-value">27.3 WPM</span>
+</div>
+<div class="pp-bar is-worst" aria-hidden="true">
+<span class="pp-bar-label">Naive Correction</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:58.67%"></span></span><span class="pp-bar-value">17.6 WPM</span>
+</div>
+</div>
+<p class="pp-chart-note">Means over 16 participants and 16 blocks (F = 30.276, p = 0.001). The advantage held in every block (no condition by block interaction, p = 0.196).</p></figure>
 
-  <picture>
-    
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">3</span><h3 id="finding-ablation">Every model in the fusion pulls its weight</h3>
+</div>
+<p>The swipe decoder alone got more than a quarter of the characters wrong. Each added model more than halved the error rate.</p>
+<figure class="pp-chart"><figcaption class="pp-chart-title">Character error rate as Score Fusion's models are added</figcaption><div class="pp-bars" role="img" aria-label="Character error rate as Score Fusion's models are added: Gesture decoding model alone 27.86 %; + spatial spelling correction 12.12 %; + contextual language model 5.56 %">
+<div class="pp-bar is-worst" aria-hidden="true">
+<span class="pp-bar-label">Gesture decoding model alone</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:92.87%"></span></span><span class="pp-bar-value">27.86%</span>
+</div>
+<div class="pp-bar" aria-hidden="true">
+<span class="pp-bar-label">+ spatial spelling correction</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:40.4%"></span></span><span class="pp-bar-value">12.12%</span>
+</div>
+<div class="pp-bar is-best" aria-hidden="true">
+<span class="pp-bar-label">+ contextual language model</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:18.53%"></span></span><span class="pp-bar-value">5.56%</span>
+</div>
+</div>
+<p class="pp-chart-note">Replaying the swipes logged in Study 2 (Table 4).</p></figure>
 
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/typing-in-mid-air-with-a-ring/fig6-layout-transform.png" class="img-fluid rounded z-depth-1" width="auto" height="auto" alt="Three plots of the same swipe for the word available over a keyboard: raw input on the input layout, temporally resampled on the model layout, and spatially transformed on the model layout, each with anchor points labeled TL, TR, ML, MR, BL, and BR." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">4</span><h3 id="finding-usability">People found it easy to use</h3>
+</div>
+<p>Participants found the ring easy to learn, reported little hand fatigue and were neutral about eye fatigue. Learning curves suggest they started faster with Score Fusion but improved faster with Naive Correction, possibly because they had to adapt to its weaker predictions.</p>
+<div class="pp-pair">
+<div class="pp-stat is-good">
+<span class="pp-v">83</span><span class="pp-l">System Usability Scale; above 80 is excellent</span>
+</div>
+<div class="pp-stat">
+<span class="pp-v">23.9 vs 14.1</span><span class="pp-l">fitted initial WPM, Score Fusion vs Naive Correction</span>
+</div>
+<div class="pp-stat">
+<span class="pp-v">0.069 vs 0.115</span><span class="pp-l">fitted learning rate, Score Fusion vs Naive Correction</span>
+</div>
+</div>
+</div>
+</div>
 
-  </picture>
+<details class="pp-more"><summary>See the paper's learning curves and error rates</summary><div class="pp-more-body">
+<div class="pp-figrow">
+<figure><img src="/assets/img/blog/typing-in-mid-air-with-a-ring/fig10-learning-curve.png" alt="Line chart of words per minute over 16 blocks for Score Fusion and Naive Correction, with power-law learning curves fitted to both; Score Fusion stays above Naive Correction throughout." loading="lazy"><figcaption>Entry rate over 16 blocks, with fitted power-law learning curves.</figcaption></figure>
+<figure><img src="/assets/img/blog/typing-in-mid-air-with-a-ring/fig9-error-rates.png" alt="Two box plots comparing Score Fusion and Naive Correction. Score Fusion has a lower median and a tighter spread for both uncorrected and corrected character error rate." loading="lazy"><figcaption>(a) Uncorrected and (b) corrected character error rate under the two conditions.</figcaption></figure>
+</div>
+</div></details>
 
-</figure>
+<h2 id="what-to-use">What to use</h2>
 
-<div class="caption">Converting a swipe for "available" from the dataset's keyboard layout to ours: first resampled in time, then transformed in space using key centers and six anchor points around the keyboard. Figure from the paper.</div>
-
-<p><strong>Spatial spelling correction.</strong> A probabilistic edit distance that knows the keyboard layout. Substituting an adjacent key (like q for w) has probability 0.17, while a non-adjacent key has 0.01; omitting or adding a character each has 0.06. We estimated these from earlier mid-air gesture typing data.</p>
-
-<p><strong>Contextual language model.</strong> A bidirectional LSTM that predicts the next word from the previous words, the conversation history, and context tags such as location and time. Adding context lowered perplexity from 70.91 to 42.82, and pre-training on public comments and posts before fine-tuning lowered it to 37.16. After quantization, the model is 7 MB, small enough to run in real time on a mobile phone processor.</p>
-
-<h2 id="experiment">Experiment</h2>
-
-<p><strong>Study 1: word or phrase?</strong> First, we asked whether dropping the need to lift the finger after each word would speed up gesture typing with a directly mapped cursor. 32 participants (18 men, 13 women, 1 undisclosed; mean age 33) swiped 40 phrases per condition on a Sensel touchpad, which stands in for perfect tracking, with an idealized decoder. In the word-level condition they lifted the finger after every word; in the phrase-level condition, only after the whole phrase.</p>
-
-<p><strong>Study 2: RingGesture over two weeks.</strong> 16 participants (9 women, 6 men, 1 undisclosed; ages 21 to 49.5) wore the ring on the index finger and typed on a virtual keyboard shown on a monitor, which stands in for the fixed virtual screen of lightweight AR glasses. Over four sessions on separate days, they completed 16 blocks; each block had 10 phrases with Score Fusion and 10 with Naive Correction, in counterbalanced order. Phrases came from the ConvAI2 dataset, and each phrase’s conversation history and persona tags were fed to the language model automatically.</p>
-
-<figure>
-
-  <picture>
-    
-
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/typing-in-mid-air-with-a-ring/fig8-setup.png" class="img-fluid rounded z-depth-1 mx-auto d-block" width="auto" height="auto" alt="A participant seated at a desk with a ring on the index finger, hand raised in front of a monitor showing a keyboard and a phrase to type." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
-
-  </picture>
-
-</figure>
-
-<div class="caption">Study 2 setup: participants could rest their arms on the chair's armrests and move the wrist freely to swipe. Figure from the paper.</div>
-
-<p><strong>Measures.</strong> Words per minute, uncorrected and corrected character error rate, Likert ratings of six aspects (such as ease of learning and hand fatigue), and the System Usability Scale.</p>
-
-<h2 id="what-do-we-learn">What do we learn?</h2>
-
-<h3 id="1-swiping-word-by-word-was-as-fast-as-swiping-whole-phrases-and-most-people-preferred-it">1. Swiping word by word was as fast as swiping whole phrases, and most people preferred it</h3>
-
-<p>Word-level swiping reached 24.7 WPM and phrase-level 25.5 WPM, with uncorrected error rates of 7.8% and 9.2%; neither speed (F = 2.14, p = 0.13) nor accuracy differed significantly. 19 of 32 participants preferred word-level typing, citing familiarity, thinking in words, less fatigue, and immediate feedback; 8 preferred phrase-level typing and 5 had no preference. RingGesture therefore uses one swipe per word.</p>
-
-<h3 id="2-score-fusion-made-ring-typing-55-faster">2. Score Fusion made ring typing 55% faster</h3>
-
-<p>With Score Fusion, participants averaged 27.3 WPM, against 17.6 WPM with Naive Correction (F = 30.276, p = 0.001), a 55.2% improvement. The advantage held across all 16 blocks (no condition by block interaction, p = 0.196). With Score Fusion, entry rate rose from 26.4 WPM in the first block to 32.5 WPM in the last, and peak performance reached 47.9 WPM.</p>
-
-<figure>
-
-  <picture>
-    
-
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/typing-in-mid-air-with-a-ring/fig10-learning-curve.png" class="img-fluid rounded z-depth-1 mx-auto d-block" width="auto" height="auto" alt="Line chart of words per minute over 16 blocks. Score Fusion stays between about 24 and 33 WPM; Naive Correction stays between about 12 and 20 WPM. Power-law learning curves are fitted to both." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
-
-  </picture>
-
-</figure>
-
-<div class="caption">Entry rate over 16 blocks with Score Fusion and Naive Correction, with fitted power-law learning curves. Figure from the paper.</div>
-
-<h3 id="3-every-model-in-the-fusion-pulls-its-weight">3. Every model in the fusion pulls its weight</h3>
-
-<p>Score Fusion also lowered the uncorrected character error rate by 28.2% and the corrected one by 29.0% relative to Naive Correction. Replaying the swipes logged in Study 2, the gesture decoding model alone had a character error rate of 27.86%; adding spatial spelling correction brought it to 12.12%, and adding the contextual language model brought it to 5.56%.</p>
-
-<figure>
-
-  <picture>
-    
-
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/typing-in-mid-air-with-a-ring/fig9-error-rates.png" class="img-fluid rounded z-depth-1" width="auto" height="auto" alt="Two box plots comparing Score Fusion and Naive Correction. Score Fusion has a lower median and a tighter spread for both uncorrected and corrected character error rate." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
-
-  </picture>
-
-</figure>
-
-<div class="caption">(a) Uncorrected and (b) corrected character error rate under the two conditions. Figure from the paper.</div>
-
-<h3 id="4-people-found-it-easy-to-use">4. People found it easy to use</h3>
-
-<p>RingGesture scored 83 on the System Usability Scale, where anything above 80 indicates excellent usability. Participants found it easy to learn, reported little hand fatigue, and were neutral about eye fatigue. Learning curves suggest they started faster with Score Fusion (fitted initial rate 23.9 vs 14.1 WPM) but improved faster with Naive Correction (learning rate 0.115 vs 0.069), possibly because they had to adapt to its weaker predictions. Two participants occasionally triggered a false pinch when the middle finger touched the index finger.</p>
+<div class="pp-use">
+<div class="pp-use-card is-yes">
+<p class="pp-use-k">Use</p>
+<ul>
+<li>
+<b>One swipe per word</b>: as fast as whole phrases, and preferred by most people.</li>
+<li>
+<b>Fuse the scores</b> of the decoder, spelling and context models instead of chaining them.</li>
+</ul>
+</div>
+<div class="pp-use-card is-next">
+<p class="pp-use-k">Try next</p>
+<ul>
+<li>
+<b>Score Fusion with other decoders</b>, such as touch typing; we have not tested it there.</li>
+<li>
+<b>Real conversational context</b> from the user's own messages, instead of predefined context.</li>
+</ul>
+</div>
+<div class="pp-use-card is-no">
+<p class="pp-use-k">Watch for</p>
+<ul>
+<li>
+<b>False pinches</b> when the middle finger touches the index finger (two participants, rarely).</li>
+<li>
+<b>Noisy IMU swipes</b>: on its own, the swipe decoder had a 27.86% character error rate.</li>
+</ul>
+</div>
+</div>
 
 <h2 id="limitations">Limitations</h2>
 
-<p>We used a monitor as a stand-in for lightweight AR glasses, which show a virtual screen at a fixed distance with only 3DOF. That holds in a controlled lab but may not extend to real-world use, especially on the move; testing in the wild (typing while walking, in a car, or lying in bed) waits for glasses with longer battery life. The conversational context was predefined with each phrase rather than coming from participants’ own conversations. We have not yet tested Score Fusion with other text entry methods, such as touch typing.</p>
+<div class="pp-note"><p>We used a monitor as a stand-in for lightweight AR glasses, which show a virtual screen at a fixed distance with only 3DOF. That holds in a controlled lab but may not extend to real-world use, especially on the move; testing in the wild (typing while walking, in a car, or lying in bed) waits for glasses with longer battery life. The conversational context was predefined with each phrase rather than coming from participants' own conversations. We have not yet tested Score Fusion with other text entry methods, such as touch typing.</p></div>
 
 <h2 id="study-blueprints">Study blueprints</h2>
 
@@ -655,37 +874,47 @@ Junxiao Shen<sup>1,2</sup>, Roger Boldu<sup>1</sup>, Arpit Kalla<sup>1</sup>, Mi
 </div></details>
 </div>
 
-<h2 id="publication">Publication</h2>
+<h2 id="cite-this-paper">Cite this paper</h2>
 
+<div class="pp-cite">
 <p>Junxiao Shen, Roger Boldu, Arpit Kalla, Michael Glueck, Hemant Bhaskar Surale, and Amy Karlson. 2024. RingGesture: A Ring-Based Mid-Air Gesture Typing System Powered by a Deep-Learning Word Prediction Framework. <em>IEEE Transactions on Visualization and Computer Graphics</em> 30, 11 (November 2024), 7441-7451. <a href="https://doi.org/10.1109/TVCG.2024.3456179" rel="external nofollow noopener" target="_blank">https://doi.org/10.1109/TVCG.2024.3456179</a></p>
+<details class="pp-bib"><summary>BibTeX</summary>
+<div class="pp-bib-body">
+<button type="button" class="pp-copy">Copy</button><pre><code>@article{shen2024RingGesture,
+  title     = {RingGesture: A Ring-Based Mid-Air Gesture Typing System Powered by a Deep-Learning Word Prediction Framework},
+  author    = {Shen, Junxiao and Boldu, Roger and Kalla, Arpit and Glueck, Michael and Surale, Hemant Bhaskar and Karlson, Amy},
+  journal   = {IEEE Transactions on Visualization and Computer Graphics},
+  volume    = {30},
+  number    = {11},
+  pages     = {7441--7451},
+  year      = {2024},
+  publisher = {IEEE},
+  doi       = {10.1109/TVCG.2024.3456179}
+}</code></pre>
+</div>
+</details>
+</div>
+<script>
+(function () {
+  var btn = document.querySelector(".pp-copy");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var code = btn.parentNode.querySelector("code");
+    var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code.textContent).then(done, function () { selectText(code); });
+    } else { selectText(code); }
+  });
+  function selectText(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+})();
+</script>
 
-<h3 id="bibtex">BibTeX</h3>
+<p class="pp-contact">Questions? Contact Junxiao Shen (Reality Labs Research, Meta and University of Bristol) or email Hemant Bhaskar Surale at hemant.surale [at] gmail.com. A companion paper from the same team pre-trains one swipe decoder for many XR keyboards: <a href="/blog/2024/one-swipe-decoder-for-many-xr-keyboards/">one swipe decoder for many XR keyboards</a>.</p>
 
-<div class="language-bibtex highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">@article</span><span class="p">{</span><span class="nl">shen2024RingGesture</span><span class="p">,</span>
-  <span class="na">title</span>     <span class="p">=</span> <span class="s">{RingGesture: A Ring-Based Mid-Air Gesture Typing System Powered by a Deep-Learning Word Prediction Framework}</span><span class="p">,</span>
-  <span class="na">author</span>    <span class="p">=</span> <span class="s">{Shen, Junxiao and Boldu, Roger and Kalla, Arpit and Glueck, Michael and Surale, Hemant Bhaskar and Karlson, Amy}</span><span class="p">,</span>
-  <span class="na">journal</span>   <span class="p">=</span> <span class="s">{IEEE Transactions on Visualization and Computer Graphics}</span><span class="p">,</span>
-  <span class="na">volume</span>    <span class="p">=</span> <span class="s">{30}</span><span class="p">,</span>
-  <span class="na">number</span>    <span class="p">=</span> <span class="s">{11}</span><span class="p">,</span>
-  <span class="na">pages</span>     <span class="p">=</span> <span class="s">{7441--7451}</span><span class="p">,</span>
-  <span class="na">year</span>      <span class="p">=</span> <span class="s">{2024}</span><span class="p">,</span>
-  <span class="na">publisher</span> <span class="p">=</span> <span class="s">{IEEE}</span><span class="p">,</span>
-  <span class="na">doi</span>       <span class="p">=</span> <span class="s">{10.1109/TVCG.2024.3456179}</span>
-<span class="p">}</span>
-</code></pre></div></div>
-
-<h2 id="contact">Contact</h2>
-
-<p>Questions? Feel free to contact:</p>
-
-<ul>
-  <li>
-<strong>Junxiao Shen</strong>, Reality Labs Research, Meta and University of Bristol</li>
-  <li>
-<strong>Hemant Bhaskar Surale</strong>, Reality Labs Research, Meta: hemant.surale [at] gmail.com</li>
-</ul>
-
-<p class="caption">Figures are from the paper (© 2024 IEEE) and are reproduced here by the authors.</p>
+<p class="caption">Figures from the paper © 2024 IEEE, reproduced by the authors.</p>
 
     </div>
   </article>

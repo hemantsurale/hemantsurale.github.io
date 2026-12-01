@@ -12,16 +12,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Steering a voice assistant with a tap | Hemant  Surale, PhD</title>
-    <meta name="author" content="Hemant  Surale, PhD">
+    <title>Steering a voice assistant with a tap | Hemant Surale, PhD</title>
+    <meta name="author" content="Hemant Surale, PhD">
     <meta name="description" content="We added ring gestures and wristband haptics to an LLM voice assistant so people can dig deeper, skip, and interrupt without talking over it.">
     <meta name="keywords" content="hemant surale, academic-website, portfolio-website, modes, human computer interaction, waterloo, canada, meta reality labs, meta, research">
 
     <!-- OpenGraph -->
-    <meta property="og:site_name" content="Hemant  Surale, PhD">
+    <meta property="og:site_name" content="Hemant Surale, PhD">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Hemant  Surale, PhD | Steering a voice assistant with a tap">
-    <meta property="og:url" content="https://hemantsurale.github.io/blog/2025/steering-a-voice-assistant-with-a-tap/">
+    <meta property="og:title" content="Hemant Surale, PhD | Steering a voice assistant with a tap">
+    <meta property="og:url" content="https://hemantsurale.ca/blog/2025/steering-a-voice-assistant-with-a-tap/">
     <meta property="og:description" content="We added ring gestures and wristband haptics to an LLM voice assistant so people can dig deeper, skip, and interrupt without talking over it.">
     
     <meta property="og:locale" content="en">
@@ -53,10 +53,10 @@
 
     <!-- Styles -->
     
-    <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%91%93&lt;/text&gt;&lt;/svg&gt;">
+    <link rel="shortcut icon" href="/assets/img/favicon.png">
     
     <link rel="stylesheet" href="/assets/css/main.css">
-    <link rel="canonical" href="https://hemantsurale.github.io/blog/2025/steering-a-voice-assistant-with-a-tap/">
+    <link rel="canonical" href="https://hemantsurale.ca/blog/2025/steering-a-voice-assistant-with-a-tap/">
 
     <!-- Dark Mode -->
     
@@ -152,11 +152,6 @@
 .qp-fig .qp-guide { stroke: var(--global-text-color-light); stroke-width: 1; stroke-dasharray: 3 4; opacity: 0.8; }
 .qp-fig .qp-axis { stroke: var(--global-text-color-light); stroke-width: 1; }
 .qp-fig .qp-frame { stroke: var(--global-text-color-light); stroke-width: 1; fill: none; stroke-dasharray: 5 4; opacity: 0.7; }
-.qp-header { text-align: center; margin-bottom: 1.5rem; }
-pre.highlight { white-space: pre-wrap; word-break: break-word; }
-.qp-links { margin-top: 0.75rem; }
-.qp-links a.btn { color: var(--global-text-color); border: 1px solid var(--global-text-color); padding: 0.25rem 1rem; margin: 0.2rem; }
-.qp-links a.btn:hover { color: var(--global-theme-color); border-color: var(--global-theme-color); }
 
 </style>
 
@@ -186,55 +181,248 @@ pre.highlight { white-space: pre-wrap; word-break: break-word; }
     </p>
   </header>
 
-  <article class="post-content">
+  <article class="post-content pp-doc">
     
     <div id="markdown-content">
-      <div class="qp-header">
-Shwetha Rajaram, Hemant Bhaskar Surale, Codie McConkey, Carine Rognon, Hrim Mehta, Michael Glueck, Christopher Collins<br>
-Reality Labs Research, Meta<br>
-<em>Conference paper · CHI '25: ACM Conference on Human Factors in Computing Systems, Yokohama, Japan</em>
-<div class="qp-links">
-<a href="/assets/pdf/gesturellm.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
-<a href="https://doi.org/10.1145/3706598.3714310" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">ACM DL</a>
-<a href="/publications/#rajaram2025gesturellm" class="btn btn-sm z-depth-0" role="button">Publication</a>
-<a href="#bibtex" class="btn btn-sm z-depth-0" role="button">BibTeX</a>
+      <section class="pp-hero">
+<p class="pp-eyebrow"><span class="pp-chip">Conference paper</span><span>CHI '25</span></p>
+<p class="pp-tldr">With ring gestures and wristband haptics, people interrupted an LLM voice assistant 58 times instead of 8 and made 248 interactions instead of 137. They still rated voice alone as more likeable and less demanding.</p>
+<p class="pp-byline"><b>Shwetha Rajaram, Hemant Bhaskar Surale, Codie McConkey, Carine Rognon, Hrim Mehta, Michael Glueck, Christopher Collins</b><br>Reality Labs Research, Meta<br>ACM Conference on Human Factors in Computing Systems, Yokohama, Japan</p>
+<div class="pp-actions">
+<a class="pp-btn is-primary" href="/assets/pdf/gesturellm.pdf">PDF</a><a class="pp-btn" href="https://doi.org/10.1145/3706598.3714310" rel="external nofollow noopener" target="_blank">ACM DL</a><a class="pp-btn" href="/publications/#rajaram2025gesturellm">All publications</a><a class="pp-btn" href="#cite-this-paper">Cite</a>
+</div>
+<div class="pp-glance">
+<div>
+<span class="pp-v">14</span><span class="pp-l">participants, two tasks in each condition</span>
+</div>
+<div>
+<span class="pp-v">3 poses</span><span class="pp-l">Wrist Roll, Tap A and Tap B, for 7 functions</span>
+</div>
+<div>
+<span class="pp-v">58 vs 8</span><span class="pp-l">interruptions, gestures vs voice only</span>
+</div>
+<div>
+<span class="pp-v">248 vs 137</span><span class="pp-l">interactions, gestures vs voice only</span>
 </div>
 </div>
+<details class="pp-abstract"><summary>Read the paper's abstract</summary><p>Advances in large language models (LLMs) empower new interactive capabilities for wearable voice interfaces, yet traditional voice-and-audio I/O techniques limit users' ability to flexibly navigate information and manage timing for complex conversational tasks. We developed a suite of gesture and audio-haptic guidance techniques that enable users to control conversation flows and maintain awareness of possible future actions, while simultaneously contributing and receiving conversation content through voice and audio. A 14-participant exploratory study compared our parallelized I/O techniques to a baseline of voice-only interaction. The results demonstrate the efficiency of gestures and haptics for information access, while allowing system speech to be redirected and interrupted in a socially acceptable manner. The techniques also raised user awareness of how to leverage intelligent capabilities. Our findings inform design recommendations to facilitate role-based collaboration between multimodal I/O techniques and reduce users' perception of time pressure when interleaving interactions with system speech.</p></details>
+</section>
 
-<figure>
+<nav class="pp-jump" aria-label="On this page"><a href="#see-it-work">See it work</a><a href="#talk-for-content-tap-for-control">The idea</a><a href="#what-we-found">Findings</a><a href="#design-implications">Design implications</a><a href="#limitations">Limitations</a><a href="#study-blueprint">Study blueprint</a><a href="#cite-this-paper">Cite</a></nav>
+<script>
+(function () {
+  var nav = document.querySelector(".pp-jump");
+  if (!nav || !("IntersectionObserver" in window)) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
+  var byId = {};
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute("href").slice(1));
+    if (el) byId[el.id] = { a: a, el: el };
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (l) { l.classList.remove("is-on"); });
+      var hit = byId[e.target.id];
+      if (hit) {
+        hit.a.classList.add("is-on");
+        nav.scrollLeft = Math.max(0, hit.a.offsetLeft - 24);
+      }
+    });
+  }, { rootMargin: "-130px 0px -65% 0px" });
+  Object.keys(byId).forEach(function (id) { io.observe(byId[id].el); });
+})();
+</script>
 
-  <picture>
-    
+<h2 id="see-it-work">See it work</h2>
 
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/steering-a-voice-assistant-with-a-tap/fig1-teaser.png" class="img-fluid rounded z-depth-1" width="auto" height="auto" alt="A woman wearing glasses, a ring, and a wristband asks: Remind me, what happened in last week's meeting? Along a timeline, the assistant's spoken answer highlights the word activities, a haptic pulse on the wrist lines up with that word, and a thumb tap on the ring selects it; the assistant then describes two activities." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+<p class="pp-lede">LLM voice assistants can now hold long, open-ended conversations, but speech is linear: you sit through long answers, interrupt out loud, and time your pauses so the assistant does not drop the thread. We kept voice and audio for the content and added a ring for gestures and a wristband for haptics to steer the flow.</p>
 
-  </picture>
+<div class="pp-demo" id="gvd">
+<style>
+#gvd .gvd-wrap { background: var(--pp-faint); }
+#gvd .pp-demo-stage { max-width: 560px; margin: 0 auto; background: transparent; }
+#gvd .v-lane { stroke: var(--global-divider-color); stroke-width: 1; }
+#gvd .v-name { font-size: 14px; font-weight: 600; }
+#gvd .v-mod { font-size: 12px; fill: var(--pp-muted); }
+#gvd .v-sys { fill: color-mix(in srgb, var(--global-theme-color) 28%, var(--global-bg-color)); stroke: var(--global-theme-color); stroke-width: 1.5; }
+#gvd .v-you { fill: color-mix(in srgb, var(--pp-good) 28%, var(--global-bg-color)); stroke: var(--pp-good); stroke-width: 1.5; }
+#gvd .v-cut { stroke: var(--global-text-color); stroke-width: 3; stroke-linecap: round; }
+#gvd .v-int { stroke: var(--global-text-color); stroke-width: 1.5; stroke-dasharray: 3 3; }
+#gvd .v-ring { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2; }
+#gvd .v-ringdot { fill: var(--global-text-color); }
+#gvd .v-nudge { fill: var(--pp-mode); }
+#gvd .v-wave { fill: none; stroke: var(--pp-mode); stroke-width: 1.5; }
+#gvd .v-ok { fill: none; stroke: var(--pp-mode); stroke-width: 1.5; }
+#gvd .v-lab { font-size: 13px; font-weight: 600; }
+#gvd .v-note { font-size: 13px; fill: var(--pp-muted); }
+#gvd [data-s] { transition: opacity 0.35s; }
+#gvd .is-hid { opacity: 0; }
+#gvd .is-past { opacity: 0.55; }
+#gvd .pp-cost b { color: var(--global-theme-color); }
+#gvd .gvd-sub { display: block; font-size: 0.78rem; color: var(--pp-muted); }
+#gvd .gvd-ctl { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+#gvd .gvd-ctl button { margin-top: 0; }
+#gvd .gvd-ctl button:disabled { opacity: 0.4; cursor: default; }
+</style>
+<div class="pp-demo-tabs" role="group" aria-label="Choose a condition">
+<button type="button" data-t="voice" aria-pressed="false">Voice only (baseline)</button>
+<button type="button" data-t="gesture" aria-pressed="true">Gesture + haptics</button>
+</div>
+<div class="gvd-wrap"><svg class="pp-demo-stage" viewbox="0 0 400 196" role="img" aria-label="A conversation timeline in four lanes: assistant speech, your speech, wristband haptics and ring gestures. Each step adds the next turn of a recorded exchange; with voice only, turns alternate, while with gestures a single prompt is followed by taps that cut in and redirect the assistant.">
+<line class="v-lane" x1="92" y1="30" x2="394" y2="30"></line>
+<line class="v-lane" x1="92" y1="70" x2="394" y2="70"></line>
+<line class="v-lane" x1="92" y1="110" x2="394" y2="110"></line>
+<line class="v-lane" x1="92" y1="150" x2="394" y2="150"></line>
+<text class="v-name" x="6" y="28">Assistant</text><text class="v-mod" x="6" y="42">audio</text>
+<text class="v-name" x="6" y="68">You</text><text class="v-mod" x="6" y="82">voice</text>
+<text class="v-name" x="6" y="108">Wristband</text><text class="v-mod" x="6" y="122">haptics</text>
+<text class="v-name" x="6" y="148">Ring</text><text class="v-mod" x="6" y="162">gestures</text>
+<g id="gvd-ev"></g>
+</svg></div>
+<div class="pp-demo-readout">
+<div>
+<span class="pp-k" id="gvd-step"></span><p class="pp-how" id="gvd-how"></p>
+<div class="gvd-ctl">
+<button type="button" class="pp-demo-play" id="gvd-back">Back</button><button type="button" class="pp-demo-play" id="gvd-next">Next</button><button type="button" class="pp-demo-play" id="gvd-play">Pause</button>
+</div>
+</div>
+<div class="pp-cost">
+<span class="pp-k">All 14 participants</span><b id="gvd-big"></b><span class="gvd-sub" id="gvd-s1"></span><span class="gvd-sub" id="gvd-s2"></span>
+</div>
+</div>
+</div>
+<p class="pp-demo-note">Both exchanges are P6's Task 1 conversations as recreated in the paper's Figure 13, with the answers abridged. Where the haptic cues fall is illustrative (the figure does not show them), and spacing is not to time scale. The counts are totals over all 14 participants.</p>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("gvd");
+  if (!root) return;
+  var C = {
+    voice: {
+      big: "8", s1: "interruptions (58 with gestures)", s2: "137 interactions (248 with gestures)", foot: "No gestures: every turn starts with “Hey Roger”",
+      steps: [
+        { ev: [["say", 1, 0, 13]], t: "<b>You:</b> “Hey Roger, what are the rules of curling?” The wake word opens the mic." },
+        { ev: [["say", 0, 14, 34]], t: "<b>Assistant:</b> “In curling, teams slide stones on ice towards a target area. Points are scored based on the proximity of the stones to the center of the target…”" },
+        { ev: [["say", 1, 35, 48]], t: "<b>You:</b> “Hey Roger, tell me more about the target area in curling.” P6 let the answer finish first, as participants typically did with voice." },
+        { ev: [["say", 0, 49, 66]], t: "<b>Assistant:</b> “The target area in curling is called the house and it's made up of four concentric circles…”" },
+        { ev: [["say", 1, 67, 78]], t: "<b>You:</b> “Hey Roger, why is the center called a button?”" },
+        { ev: [["say", 0, 79, 93]], t: "<b>Assistant:</b> “The center of the target in curling is called the button because it's the smallest circle and resembles a button…”" },
+        { ev: [["say", 1, 94, 100]], t: "<b>You:</b> “Hey Roger, how many points do I need to win?” Every turn is spoken, turns alternate, and each answer plays to the end." }
+      ]
+    },
+    gesture: {
+      big: "58", s1: "interruptions (8 with voice only)", s2: "248 interactions (137 with voice only)", foot: "",
+      steps: [
+        { ev: [["tap", 1, "Wrist Roll: wake"], ["ok", 2.5], ["say", 1, 4, 14]], t: "<b>Wrist Roll (Wake):</b> the mic opens with an audio-haptic cue. <b>You:</b> “Tell me how mirrors are made.”" },
+        { ev: [["say", 0, 15, 27, 1], ["nudge", 23]], t: "<b>Assistant:</b> “Mirrors are made by applying a reflective coating, usually silver or aluminum, to the back of a piece of glass…” A haptic-only nudge marks a keyword as it is spoken." },
+        { ev: [["tap", 27, "Tap A: Select Keyword", 1], ["ok", 28.5], ["say", 0, 29, 40, 1], ["nudge", 36]], t: "<b>Tap A (Select Keyword):</b> cuts the answer short and goes deeper. <b>Assistant:</b> “The reflective coating in mirrors, often silver or aluminum, is applied to the back of the glass…”" },
+        { ev: [["tap", 40, "Tap A: Select Keyword", 1], ["ok", 41.5], ["say", 0, 42, 55]], t: "<b>Tap A again:</b> deeper still. <b>Assistant:</b> “The coating reflects light by bouncing it off the surface, which creates a clear image…”" },
+        { ev: [["tap", 56, "Tap B ×2: Tell me More"], ["ok", 57.5], ["say", 0, 57, 70]], t: "<b>Tap B twice (Tell me More):</b> adds detail without interrupting. <b>Assistant:</b> “These materials are chosen because they can reflect around ninety to ninety five percent of the light that hits them…”" },
+        { ev: [["tap", 68, "Tap B ×2: Tell me More"], ["ok", 69.5], ["say", 0, 70, 82, 1]], t: "<b>Tap B twice again:</b> more detail. <b>Assistant:</b> “This multilayer approach helps in achieving a broad spectrum of reflection…”" },
+        { ev: [["tap", 82, "Tap B: Play Follow-ups", 1], ["ok", 83.5], ["say", 0, 84, 94]], t: "<b>Tap B (Play Follow-up Topics):</b> stops the answer and reads topics. <b>Assistant:</b> “Ask me about: light reflection, reflective surfaces.”" },
+        { ev: [["tap", 96, "Tap A: Select Follow-up"], ["ok", 97.5]], t: "<b>Tap A (Select Follow-up):</b> picks a topic. One spoken prompt; everything else was a gesture." }
+      ]
+    }
+  };
+  var LY = [30, 70, 110, 150], g = document.getElementById("gvd-ev"), cond = "gesture", cur = 0, items = [], timer = null;
+  function X(u) { return 92 + 2.98 * u; }
+  function el(tag, cls, s, o) {
+    var e = document.createElementNS(NS, tag), k;
+    e.setAttribute("class", cls); e.setAttribute("data-s", s);
+    for (k in o) e.setAttribute(k, o[k]);
+    g.appendChild(e); items.push(e); return e;
+  }
+  function build() {
+    var c = C[cond];
+    g.innerHTML = ""; items = [];
+    c.steps.forEach(function (st, s) {
+      st.ev.forEach(function (e) {
+        var x;
+        if (e[0] === "say") {
+          el("rect", e[1] ? "v-you" : "v-sys", s, { x: X(e[2]).toFixed(1), y: LY[e[1]] - 9, width: (X(e[3]) - X(e[2])).toFixed(1), height: 18, rx: 4 });
+          if (e[4]) el("line", "v-cut", s + 1, { x1: X(e[3]).toFixed(1), y1: LY[0] - 13, x2: X(e[3]).toFixed(1), y2: LY[0] + 13 });
+        } else if (e[0] === "tap") {
+          x = X(e[1]).toFixed(1);
+          if (e[3]) el("line", "v-int", s, { x1: x, y1: LY[3] - 8, x2: x, y2: LY[0] + 10 });
+          el("circle", "v-ring", s, { cx: x, cy: LY[3], r: 7 });
+          el("circle", "v-ringdot", s, { cx: x, cy: LY[3], r: 2.5 });
+          var lx = Math.max(150, Math.min(328, X(e[1])));
+          el("text", "v-lab gvd-only", s, { x: lx.toFixed(1), y: 182, "text-anchor": "middle" }).textContent = e[2];
+        } else if (e[0] === "nudge") {
+          x = X(e[1]);
+          el("circle", "v-nudge", s, { cx: x.toFixed(1), cy: LY[2], r: 4.5 });
+          el("path", "v-wave", s, { d: "M" + (x - 9) + "," + (LY[2] - 7) + " Q" + (x - 13) + "," + LY[2] + " " + (x - 9) + "," + (LY[2] + 7) + " M" + (x + 9) + "," + (LY[2] - 7) + " Q" + (x + 13) + "," + LY[2] + " " + (x + 9) + "," + (LY[2] + 7) });
+        } else if (e[0] === "ok") {
+          el("circle", "v-ok", s, { cx: X(e[1]).toFixed(1), cy: LY[2], r: 3.5 });
+        }
+      });
+    });
+    if (c.foot) el("text", "v-note", -1, { x: 92, y: 182 }).textContent = c.foot;
+    document.getElementById("gvd-big").textContent = c.big;
+    document.getElementById("gvd-s1").textContent = c.s1;
+    document.getElementById("gvd-s2").textContent = c.s2;
+  }
+  function go(i) {
+    var n = C[cond].steps.length;
+    cur = Math.max(0, Math.min(n - 1, i));
+    items.forEach(function (e) {
+      var s = +e.getAttribute("data-s"), only = e.getAttribute("class").indexOf("gvd-only") >= 0, base = e.getAttribute("class").replace(/ ?is-(hid|past)/g, "");
+      if (s < 0) return;
+      e.setAttribute("class", base + (s > cur || (only && s < cur) ? " is-hid" : s < cur ? " is-past" : ""));
+    });
+    document.getElementById("gvd-step").textContent = "Step " + (cur + 1) + " of " + n;
+    document.getElementById("gvd-how").innerHTML = C[cond].steps[cur].t;
+    document.getElementById("gvd-back").disabled = cur === 0;
+    document.getElementById("gvd-next").disabled = cur === n - 1;
+  }
+  var playing = true, visible = true;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("gvd-play");
+  function schedule() {
+    clearTimeout(timer); timer = null;
+    if (!playing || !visible) return;
+    var last = cur === C[cond].steps.length - 1;
+    timer = setTimeout(function () { go(last ? 0 : cur + 1); schedule(); }, last ? 5000 : 3600);
+  }
+  function setPlaying(p) { playing = p; playBtn.textContent = p ? "Pause" : "Play"; schedule(); }
+  function select(name) {
+    cond = name; build();
+    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-t") === name ? "true" : "false");
+    });
+    go(playing ? 0 : C[cond].steps.length - 1); schedule();
+  }
+  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+    b.addEventListener("click", function () { select(b.getAttribute("data-t")); });
+  });
+  document.getElementById("gvd-back").addEventListener("click", function () { go(cur - 1); setPlaying(false); });
+  document.getElementById("gvd-next").addEventListener("click", function () { go(cur + 1); setPlaying(false); });
+  playBtn.addEventListener("click", function () {
+    if (!playing && cur === C[cond].steps.length - 1) go(0);
+    setPlaying(!playing);
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; schedule(); }).observe(root);
+  }
+  if (reduce) { playing = false; playBtn.textContent = "Play"; }
+  select(cond);
+})();
+</script>
 
-</figure>
+<p>14 participants (5 women, 7 men, 2 not reported; ages 21 to 61, 11 of them daily voice interface users) had one 2-minute conversation per condition in each of two tasks: learning about an unfamiliar topic, and preparing for a meeting while commuting. Shwetha Rajaram (University of Michigan) led the work during a research internship at Reality Labs Research, Meta.</p>
 
-<div class="caption">Gesture and audio-haptic techniques let users rapidly navigate and manage the timing of a conversation with a voice assistant. Here a haptic pulse on the wrist lines up with the keyword "activities" in the spoken answer, a tap on the ring selects it, and the assistant goes on to specific activities. Figure from the paper.</div>
+<details class="pp-more"><summary>The tasks, and the paper's version of these two conversations</summary><div class="pp-more-body">
+<p>In <em>Task 1 (Learning)</em>, people picked a topic from a list (such as "how manual clocks work" or "uses of coriander") and then taught it back to the researchers. In <em>Task 2 (Meeting Prep)</em>, they asked about two meeting transcripts, one on social media strategy for a new breakfast cereal and one on a library summer reading program; this task added Replay, Skip and Wrap it Up for faster-paced conversations. Condition order was counterbalanced and reversed between tasks. The voice-only baseline used the wake word "Hey Roger" to start or interrupt.</p>
+<div class="pp-figrow">
+<figure><img src="/assets/img/blog/steering-a-voice-assistant-with-a-tap/fig13-timelines.png" alt="Two conversation timelines from one participant. The voice-driven conversation about the rules of curling alternates evenly between spoken questions starting with Hey Roger and the assistant's answers. The gesture and haptic-guided conversation about how mirrors are made has a single spoken prompt followed by many gestures (Select Keyword, Tell me More, Play Followups, Select Followup) and denser assistant speech." loading="lazy"><figcaption>P6's two Task 1 conversations. Light blue bubbles are user speech, white bubbles are system speech, and blue dotted lines are interruptive gestures.</figcaption></figure>
+<figure><img src="/assets/img/blog/steering-a-voice-assistant-with-a-tap/fig1-teaser.png" alt="A woman wearing glasses, a ring, and a wristband asks: Remind me, what happened in last week's meeting? Along a timeline, the assistant's spoken answer highlights the word activities, a haptic pulse on the wrist lines up with that word, and a thumb tap on the ring selects it; the assistant then describes two activities." loading="lazy"><figcaption>A haptic pulse lines up with the keyword "activities"; a tap on the ring selects it, and the assistant goes on to specific activities.</figcaption></figure>
+</div>
+</div></details>
 
-<h2 id="quick-facts">Quick facts</h2>
+<h2 id="talk-for-content-tap-for-control">Talk for content, tap for control</h2>
 
-<p>Voice assistants powered by large language models can now hold long, open-ended conversations, but speech is linear: you have to sit through long answers, interrupt out loud, and time your pauses so the assistant does not drop the conversation. We kept voice and audio for the content of the conversation and added a ring for gestures and a wristband for haptics to control its flow. The work was led by Shwetha Rajaram (University of Michigan School of Information) during a research internship at Reality Labs Research, Meta. Overall, our work contributes:</p>
-
-<ol>
-  <li>
-<strong>A suite of multimodal interaction techniques</strong> that combine voice, gestures, audio, and haptics to facilitate conversations with voice interfaces, built into a working system.</li>
-  <li>
-<strong>An exploratory study</strong> with 14 participants showing the benefits of these techniques for rapid access to information and flexible navigation within conversations.</li>
-  <li>
-<strong>Design recommendations</strong> for better role-based collaboration between the input and output modalities.</li>
-</ol>
-
-<h2 id="abstract">Abstract</h2>
-
-<p>Advances in large language models (LLMs) empower new interactive capabilities for wearable voice interfaces, yet traditional voice-and-audio I/O techniques limit users’ ability to flexibly navigate information and manage timing for complex conversational tasks. We developed a suite of gesture and audio-haptic guidance techniques that enable users to control conversation flows and maintain awareness of possible future actions, while simultaneously contributing and receiving conversation content through voice and audio. A 14-participant exploratory study compared our parallelized I/O techniques to a baseline of voice-only interaction. The results demonstrate the efficiency of gestures and haptics for information access, while allowing system speech to be redirected and interrupted in a socially acceptable manner. The techniques also raised user awareness of how to leverage intelligent capabilities. Our findings inform design recommendations to facilitate role-based collaboration between multimodal I/O techniques and reduce users’ perception of time pressure when interleaving interactions with system speech.</p>
-
-<h2 id="the-idea-talk-for-content-tap-for-control">The idea: talk for content, tap for control</h2>
-
-<p>Gestures and haptics carry less information than speech, but they are more efficient to perform and to process. So we gave each modality a role. Voice and audio carry the content of the conversation: your prompts and the assistant’s answers. Ring gestures steer the flow (go deeper, skip, replay, wrap up, tell me more), and wristband haptics confirm your input and point out what you can do next. Because the two pairs of channels run in parallel, you can act while the assistant is still talking.</p>
+<p>Gestures and haptics carry less information than speech, but they are more efficient to perform and to process. So we gave each modality a role. Voice and audio carry the content: your prompts and the assistant’s answers. Ring gestures steer the flow, and wristband haptics confirm your input and point out what you can do next. Because the two pairs of channels run in parallel, you can act while the assistant is still talking.</p>
 
 <div class="qp-fig">
 <svg viewbox="0 0 440 305" role="img" aria-label="Timeline of a short conversation in four lanes. A wrist roll on the ring wakes the mic and the user speaks a prompt. The assistant answers; a haptic nudge on the wristband lines up with a keyword. A Tap A gesture at that moment cuts the answer off and the assistant gives a deeper answer on the keyword. A double Tap B adds more detail at the end without interrupting. Small haptic pulses confirm each gesture.">
@@ -312,110 +500,117 @@ Reality Labs Research, Meta<br>
   <text class="qp-small t-haptic" x="106" y="206">haptic output</text>
 </svg>
 </div>
-<div class="caption">The timeline shows one stretch of a conversation: a wrist roll wakes the mic, a haptic nudge marks a keyword while the assistant talks, Tap A cuts in to go deeper on that keyword, and a double Tap B asks for more detail without interrupting. The chart shows why each modality got its role: voice and audio are expressive but slow, while gestures and haptics are quick but less expressive.</div>
+<div class="caption">Left: a wrist roll wakes the mic, a haptic nudge marks a keyword while the assistant talks, Tap A cuts in to go deeper on that keyword, and a double Tap B asks for more without interrupting. Right: voice and audio are expressive but slow, while gestures and haptics are quick but less expressive, which is why each got its role.</div>
 
-<p>One gesture set covers many functions because the system knows who is talking. A gesture can mean one thing while the assistant is speaking, another while you are speaking, and a third during silence.</p>
+<p><strong>The gesture set.</strong> Three poses cover seven functions. A Wrist Roll wakes the mic, and also interrupts. Tap A selects a keyword or follow-up topic; Tap B plays follow-up topics. Holding Tap A replays the current response and holding Tap B skips to the next sentence; a double Tap A wraps the answer up at the next sentence, and a double Tap B (Tell me More) extends it. Tap B sequences move the conversation forward, and Tap A sequences backtrack or stall it.</p>
 
-<h2 id="system">System</h2>
+<p><strong>The system.</strong> Four GPT-4o agents power the assistant: one answers prompts, one highlights important words in each answer, one suggests follow-up topics, and one extends the current answer. The Meta Voice SDK reports the timing of every spoken word, which lets nudges and taps line up with specific words. The ring senses when the thumb taps the index finger, and where: A (the distal phalanx) or B (the proximal phalanx); the wristband’s 4 vibrotactile actuators play haptic patterns matched to audio cues, all designed to be just noticeable. Audio goes to Ray-Ban Meta glasses.</p>
 
-<p><strong>Techniques.</strong> We built techniques for two kinds of flow. For <em>navigational flow</em> (the order of the conversation): Select a follow-up topic that the assistant reads out, Go Deeper into a keyword while the assistant is speaking, and Replay the current response or Skip to the next sentence. For <em>temporal flow</em> (its timing): Wake the assistant with a quick wrist rotation instead of a wake word, which also interrupts it; Restyle Response to regenerate it with new instructions; and Wrap it Up or Tell me More to end a response at the next sentence or extend it. On the output side, audio-haptic cues show when the system is listening or processing, warn with a subtle haptic after 5 seconds of silence that the conversation is about to time out (speaking within another 5 seconds keeps it going), confirm gestures, and nudge users toward keywords they can explore. Nudges are haptic only, so they do not compete with the assistant’s speech.</p>
+<details class="pp-more"><summary>See the gesture mapping and system architecture figures</summary><div class="pp-more-body">
+<div class="pp-figrow">
+<figure><img src="/assets/img/blog/steering-a-voice-assistant-with-a-tap/fig12-gestures.png" alt="Eight hand illustrations, each labeled with a function and a gesture: Wake Mic, Wrist Roll; Select Keyword or Follow-up Topic, Tap A; Play Follow-up Topics, Tap B; Replay, Tap A Hold; Skip, Tap B Hold; Wrap it Up, Tap A twice; Tell me More, Tap B twice." loading="lazy"><figcaption>The gesture set used in the study. Gestures marked (*) were introduced in Task 2.</figcaption></figure>
+<figure><img src="/assets/img/blog/steering-a-voice-assistant-with-a-tap/fig10-system.png" alt="System diagram: an illustrated person wearing Ray-Ban Meta glasses, a ring, and a wristband, with photos of the ring and wristband hardware, connected to a screenshot of the Unity voice assistant client, which connects to GPT-4o and the Meta Voice SDK." loading="lazy"><figcaption>A Unity client with GPT-4o and the Meta Voice SDK, audio on Ray-Ban Meta glasses, and in-house ring and wristband.</figcaption></figure>
+</div>
+</div></details>
 
-<figure>
+<h2 id="what-we-found">What we found</h2>
 
-  <picture>
-    
+<div class="pp-findings">
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">1</span><h3 id="finding-interruptions">With gestures, people interrupted seven times as often</h3>
+</div>
+<p>With voice, people let the assistant finish even when it repeated itself, because cutting it off felt rude: "it felt like I'm talking to somebody... so I let him finish the sentence" (P4). A gesture felt different: "I don't have to commit the act of interrupting by voice. I just kind of send a signal" (P13). Error rates did not differ significantly (0.137 for voice input, 0.203 for gestures; p = 0.132).</p>
+<figure class="pp-chart"><figcaption class="pp-chart-title">Interruptions of the assistant's speech, all 14 participants</figcaption><div class="pp-bars" role="img" aria-label="Interruptions of the assistant's speech, all 14 participants: Voice only 8; Gesture + haptics 58">
+<div class="pp-bar is-alt" aria-hidden="true">
+<span class="pp-bar-label">Voice only</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:12.5%"></span></span><span class="pp-bar-value">8</span>
+</div>
+<div class="pp-bar is-accent" aria-hidden="true">
+<span class="pp-bar-label">Gesture + haptics</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:90.63%"></span></span><span class="pp-bar-value">58</span>
+</div>
+</div>
+<p class="pp-chart-note">Wake word or gestures that immediately stopped or changed the assistant's speech (Z = -3.18, p = 0.002). Interactions overall were 137 vs 248 (Z = -3.296, p = 0.001).</p></figure>
 
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/steering-a-voice-assistant-with-a-tap/fig10-system.png" class="img-fluid rounded z-depth-1" width="auto" height="auto" alt="System diagram: an illustrated person wearing Ray-Ban Meta glasses, a ring, and a wristband, with photos of the ring and wristband hardware, connected to a screenshot of the Unity voice assistant client, which connects to GPT-4o and the Meta Voice SDK." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">2</span><h3 id="finding-access">Information was easier to reach, but the assistant felt in charge</h3>
+</div>
+<p>Gestures felt like "having information at your fingertips" (P7), and the scoped gestures showed people what the assistant could do. But conversations felt system-driven ("the leader in the conversation is the voice assistant," P5), people stuck to gestures instead of speaking, and some were unsure how the system had read a tap, especially when selecting keywords.</p>
+<div class="pp-pair">
+<div class="pp-stat is-bad">
+<span class="pp-v">28.36%</span><span class="pp-l">of gestures, on average, woke the mic to speak; the rest were non-verbal commands</span>
+</div>
+<div class="pp-stat is-good">
+<span class="pp-v">5 of 14</span><span class="pp-l">reused the moves by voice in the voice-only condition, saying "Tell me More" or "Replay"</span>
+</div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">3</span><h3 id="finding-pressure">Haptic nudges added time pressure, and voice was rated higher</h3>
+</div>
+<p>Combined with fast gestures, the nudges made people feel they had to act at once or miss their chance. P6 described being "in a chase" with the system, and P13 felt like "multi-tasking between hearing and feeling". Participants put the higher voice ratings down to familiarity and expected gestures to get easier with practice.</p>
+<figure class="pp-chart"><figcaption class="pp-chart-title">SASSI ratings where the conditions differed (7-point scale, higher is better)</figcaption><div class="pp-bars" role="img" aria-label="SASSI ratings where the conditions differed (7-point scale, higher is better): Likeability, voice only 6.016; Likeability, gesture + haptics 5.071; Cognitive demand, voice only 5.329; Cognitive demand, gesture + haptics 4.114">
+<div class="pp-bar is-alt" aria-hidden="true">
+<span class="pp-bar-label">Likeability, voice only</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:85.94%"></span></span><span class="pp-bar-value">6.016</span>
+</div>
+<div class="pp-bar is-accent" aria-hidden="true">
+<span class="pp-bar-label">Likeability, gesture + haptics</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:72.44%"></span></span><span class="pp-bar-value">5.071</span>
+</div>
+<div class="pp-bar is-alt" aria-hidden="true">
+<span class="pp-bar-label">Cognitive demand, voice only</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:76.13%"></span></span><span class="pp-bar-value">5.329</span>
+</div>
+<div class="pp-bar is-accent" aria-hidden="true">
+<span class="pp-bar-label">Cognitive demand, gesture + haptics</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:58.77%"></span></span><span class="pp-bar-value">4.114</span>
+</div>
+</div>
+<p class="pp-chart-note">Wilcoxon signed-rank tests: Likeability Z = 2.731, p = 0.007; Cognitive Demand Z = 2.605, p = 0.01. System Response Accuracy, Annoyance, Habitability and Speed did not differ significantly.</p></figure>
 
-  </picture>
+</div>
+</div>
 
-</figure>
-
-<div class="caption">System architecture. The LLM-enabled voice assistant is a Unity application (A) that uses GPT-4o (E) and the Meta Voice SDK (F). Audio goes to Ray-Ban Meta glasses over Bluetooth (D), and two in-house wireless wearables handle gesture input (B) and haptic feedback (C). Figure from the paper.</div>
-
-<p><strong>Implementation.</strong> Four GPT-4o agents power the assistant: an Informational Audio Assistant that answers prompts, a Keyword Identifier that highlights important words in each answer, a Follow-up Generator that suggests subtopics, and a Response Extender that adds detail at the end of the current answer. The Meta Voice SDK (version 66.0) handles dictation, text-to-speech, and voice commands, and its word events give the timing of every spoken word, which lets nudges and gestures line up with specific words. The ring uses electrodes to sense when the index finger touches skin, plus an IMU and an optical proximity sensor, to tell apart two thumb-tap positions: A (the distal phalanx) and B (the proximal phalanx). The wristband has 4 vibrotactile actuators, and its haptic patterns match the frequency and amplitude of audio cues made with a professional sound designer. All cues were designed to be just noticeable.</p>
-
-<h2 id="study">Study</h2>
-
-<p><strong>Conditions.</strong> <em>Voice-Driven</em> interaction, the baseline: speak prompts, hear answers, and use the wake word “Hey Roger” to start or interrupt. <em>Gesture+Haptic-Guided</em> interaction: the same voice and audio, plus gestures, a Wrist Roll to wake or interrupt, audio-haptic feedback, and haptic-only nudges on keywords.</p>
-
-<figure>
-
-  <picture>
-    
-
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/steering-a-voice-assistant-with-a-tap/fig12-gestures.png" class="img-fluid rounded z-depth-1" width="auto" height="auto" alt="Eight hand illustrations, each labeled with a function and a gesture: Wake Mic, Wrist Roll; Select Keyword or Follow-up Topic, Tap A; Play Follow-up Topics, Tap B; Replay, Tap A Hold; Skip, Tap B Hold; Wrap it Up, Tap A twice; Tell me More, Tap B twice." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
-
-  </picture>
-
-</figure>
-
-<div class="caption">The gesture set used in the study: three poses (Wrist Roll, Tap A, Tap B), with holds and double taps for more functions. Tap B sequences move the conversation forward, and Tap A sequences backtrack or stall it. Gestures marked (*) were introduced in Task 2. Figure from the paper.</div>
-
-<p><strong>Tasks.</strong> After a training session, participants did two tasks, each with one 2-minute conversation per condition. In <em>Task 1 (Learning)</em>, they learned about an unfamiliar topic they chose from a list (such as “how manual clocks work” or “uses of coriander”) and then taught it back to the researchers. In <em>Task 2 (Meeting Prep)</em>, they prepared for an upcoming meeting in a scenario of commuting to work, by asking about two meeting transcripts: one on social media strategy for a new breakfast cereal and one on a library summer reading program for kids. Task 2 added Replay, Skip, and Wrap it Up for faster-paced conversations. Condition order was counterbalanced and reversed between tasks.</p>
-
-<p><strong>Participants.</strong> 14 people (5 women, 7 men, 2 not reported), with an average age of 31 (range 21-61). 11 used voice interfaces daily. Sessions lasted 90 minutes.</p>
-
-<p><strong>Measures.</strong> Timestamped logs of user and system speech, gestures, and haptic nudges; the Subjective Assessment of Speech User Interfaces (SASSI) questionnaire after each condition; and interviews. We compared conditions with Wilcoxon signed-rank tests.</p>
-
-<h2 id="what-do-we-learn">What do we learn?</h2>
-
-<h3 id="1-with-gestures-people-did-more-and-interrupted-more">1. With gestures, people did more and interrupted more</h3>
-
-<p>Participants performed 248 interactions in the Gesture+Haptic-Guided condition versus 137 with voice alone (Z = -3.296, p = 0.001), and interrupted the assistant 58 times versus 8 (Z = -3.18, p = 0.002). Error rates did not differ significantly: 0.137 for voice input and 0.203 for gestures (Z = -1.538, p = 0.132). With voice, people let the assistant finish even when it was repeating itself, because cutting it off felt rude: “it felt like I’m talking to somebody… so I let him finish the sentence” (P4). A gesture felt different: “I don’t have to commit the act of interrupting by voice. I just kind of send a signal” (P13).</p>
-
-<figure>
-
-  <picture>
-    
-
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/steering-a-voice-assistant-with-a-tap/fig13-timelines.png" class="img-fluid rounded z-depth-1" width="auto" height="auto" alt="Two conversation timelines from one participant. The voice-driven conversation about the rules of curling alternates evenly between spoken questions starting with Hey Roger and the assistant's answers. The gesture and haptic-guided conversation about how mirrors are made has a single spoken prompt followed by many gestures (Select Keyword, Tell me More, Play Followups, Select Followup) and denser assistant speech." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
-
-  </picture>
-
-</figure>
-
-<div class="caption">P6's two Task 1 conversations. Voice-driven turns were balanced and slower-paced, while gestures gave quicker access to information and more interruptions. Light blue bubbles are user speech, white bubbles are system speech, and blue dotted lines are interruptive gestures. Figure from the paper.</div>
-
-<h3 id="2-gestures-made-information-easier-to-reach-but-the-assistant-felt-in-charge">2. Gestures made information easier to reach, but the assistant felt in charge</h3>
-
-<p>Participants described the gesture condition as “having information at your fingertips” (P7), and the conversations had more system speech surfacing new details. The scoped gestures and nudges also showed people what the assistant could do: “knowing that the assistant can add a follow up helped me realize what all I can ask” (P2). Several participants then used the same moves by voice, saying “Tell me More” and “Replay”. On the other hand, conversations felt system-driven (“the leader in the conversation is the voice assistant,” P5), and people stuck to gestures instead of speaking: on average only 28.36% of gestures were used to wake the mic. With gestures, some participants were also unsure how the system had interpreted them, especially when selecting keywords.</p>
-
-<h3 id="3-haptic-nudges-added-time-pressure">3. Haptic nudges added time pressure</h3>
-
-<p>Combined with fast gestures, the nudges made participants feel they had to act right away or miss an opportunity. P6 described being “in a chase” with the system, and P13 felt like “multi-tasking between hearing and feeling”. On SASSI, participants rated Voice-Driven interaction significantly higher for Likeability (mean 6.016 vs 5.071; Z = 2.731, p = 0.007) and Cognitive Demand (5.329 vs 4.114, where higher is more favorable; Z = 2.605, p = 0.01), with no significant differences for System Response Accuracy, Annoyance, Habitability, or Speed. Participants attributed the higher voice ratings to their familiarity with voice interfaces and expected gestures to get easier with practice.</p>
-
-<figure>
-
-  <picture>
-    
-
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/steering-a-voice-assistant-with-a-tap/fig14-sassi.png" class="img-fluid rounded z-depth-1" width="auto" height="auto" alt="Box plots of SASSI scores for voice-driven (blue) and gesture plus haptic (orange) interaction across six dimensions. Voice is significantly higher for Likeability and Cognitive Demand; the other four dimensions overlap." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
-
-  </picture>
-
-</figure>
-
-<div class="caption">SASSI ratings on a 7-point scale, where higher is more favorable. Asterisks mark the two dimensions where Voice-Driven scored significantly higher. Figure from the paper.</div>
+<details class="pp-more"><summary>See all six SASSI dimensions</summary><div class="pp-more-body">
+<div class="pp-figrow">
+<figure><img src="/assets/img/blog/steering-a-voice-assistant-with-a-tap/fig14-sassi.png" alt="Box plots of SASSI scores for voice-driven (blue) and gesture plus haptic (orange) interaction across six dimensions. Voice is significantly higher for Likeability and Cognitive Demand; the other four dimensions overlap." loading="lazy"><figcaption>SASSI ratings on a 7-point scale, where higher is more favorable. Asterisks mark the two significant differences.</figcaption></figure>
+</div>
+</div></details>
 
 <h2 id="design-implications">Design implications</h2>
 
-<ol>
-  <li>
-<strong>Move between gestures and voice automatically.</strong> For example, open the mic right after a gesture so users can clarify with a few words, and use output to suggest the right input: audio prompting voice, haptics prompting gestures.</li>
-  <li>
-<strong>Confirm how the system interpreted the input, not just that it arrived.</strong> During Go Deeper, the assistant could repeat the keyword it thinks the user picked, so mistakes are easy to correct.</li>
-  <li>
-<strong>Give advance notice and allow delayed actions.</strong> Haptics could ramp up before a keyword arrives, and gesture variants could separate “do it now” from “queue it for later”.</li>
-</ol>
+<div class="pp-use">
+<div class="pp-use-card is-yes">
+<p class="pp-use-k">Do</p>
+<ul>
+<li>
+<b>Give voice the content and gestures the control</b>: a tap is a socially acceptable way to interrupt.</li>
+<li>
+<b>Keep cues that overlap speech haptic-only</b>, so they do not compete with the answer.</li>
+</ul>
+</div>
+<div class="pp-use-card is-next">
+<p class="pp-use-k">Add next</p>
+<ul>
+<li>
+<b>Open the mic right after a gesture</b>, so a few words can clarify it, and let audio prompt voice and haptics prompt gestures.</li>
+<li>
+<b>Confirm the interpretation</b>, not just receipt: during Go Deeper, repeat the keyword the system thinks you picked.</li>
+</ul>
+</div>
+<div class="pp-use-card is-no">
+<p class="pp-use-k">Watch out</p>
+<ul>
+<li>
+<b>Nudges that demand an instant reply</b>: ramp haptics up before a keyword, and let gestures queue an action for later.</li>
+<li>
+<b>Gesture tunnel vision</b>: people kept tapping even when a conversation went off track.</li>
+</ul>
+</div>
+</div>
 
 <h2 id="limitations">Limitations</h2>
 
-<p>We used a ring that supports subtle on-skin gestures, and the finding that gestures are a socially acceptable way to interrupt may not hold for camera-based gesture recognition. The study ran in a controlled lab, while speech and gesture recognition would be less reliable in noisy, busy settings. Most participants were experienced voice interface users, and people with hearing or motor impairments still need to be studied. Results may include novelty effects, although participants rated the voice baseline higher on two SASSI dimensions, which suggests no bias toward the new techniques.</p>
+<div class="pp-note"><p>We used a ring that supports subtle on-skin gestures, and the finding that gestures are a socially acceptable way to interrupt may not hold for camera-based gesture recognition. The study ran in a controlled lab, while speech and gesture recognition would be less reliable in noisy, busy settings. Most participants were experienced voice interface users, and people with hearing or motor impairments still need to be studied. Results may include novelty effects, although participants rated the voice baseline higher on two SASSI dimensions, which suggests no bias toward the new techniques.</p></div>
 
 <h2 id="study-blueprint">Study blueprint</h2>
 
@@ -540,37 +735,47 @@ Reality Labs Research, Meta<br>
 </ul></div>
 </div></details></div>
 
-<h2 id="publication">Publication</h2>
+<h2 id="cite-this-paper">Cite this paper</h2>
 
-<p>Shwetha Rajaram, Hemant Bhaskar Surale, Codie McConkey, Carine Rognon, Hrim Mehta, Michael Glueck, and Christopher Collins. 2025. Gesture and Audio-Haptic Guidance Techniques to Direct Conversations with Intelligent Voice Interfaces. In <em>Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems (CHI ‘25)</em>, Yokohama, Japan. ACM, 1-20. <a href="https://doi.org/10.1145/3706598.3714310" rel="external nofollow noopener" target="_blank">https://doi.org/10.1145/3706598.3714310</a></p>
+<div class="pp-cite">
+<p>Shwetha Rajaram, Hemant Bhaskar Surale, Codie McConkey, Carine Rognon, Hrim Mehta, Michael Glueck, and Christopher Collins. 2025. Gesture and Audio-Haptic Guidance Techniques to Direct Conversations with Intelligent Voice Interfaces. In <em>Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems (CHI '25)</em>, Yokohama, Japan. ACM, 1-20. <a href="https://doi.org/10.1145/3706598.3714310" rel="external nofollow noopener" target="_blank">https://doi.org/10.1145/3706598.3714310</a></p>
+<details class="pp-bib"><summary>BibTeX</summary>
+<div class="pp-bib-body">
+<button type="button" class="pp-copy">Copy</button><pre><code>@inproceedings{rajaram2025gesturellm,
+  title     = {Gesture and Audio-Haptic Guidance Techniques to Direct Conversations with Intelligent Voice Interfaces},
+  author    = {Rajaram, Shwetha and Surale, Hemant Bhaskar and McConkey, Codie and Rognon, Carine and Mehta, Hrim and Glueck, Michael and Collins, Christopher},
+  booktitle = {Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems},
+  series    = {CHI '25},
+  location  = {Yokohama, Japan},
+  pages     = {1--20},
+  year      = {2025},
+  publisher = {ACM},
+  doi       = {10.1145/3706598.3714310}
+}</code></pre>
+</div>
+</details>
+</div>
+<script>
+(function () {
+  var btn = document.querySelector(".pp-copy");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var code = btn.parentNode.querySelector("code");
+    var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code.textContent).then(done, function () { selectText(code); });
+    } else { selectText(code); }
+  });
+  function selectText(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+})();
+</script>
 
-<h3 id="bibtex">BibTeX</h3>
+<p class="pp-contact">Questions? Email Shwetha Rajaram at shwethar [at] umich.edu or Hemant Bhaskar Surale at hemant.surale [at] gmail.com. Another project of ours moves between looking and listening: <a href="/blog/2025/from-screen-to-audio-and-back/">from screen to audio and back</a>.</p>
 
-<div class="language-bibtex highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">rajaram2025gesturellm</span><span class="p">,</span>
-  <span class="na">title</span>     <span class="p">=</span> <span class="s">{Gesture and Audio-Haptic Guidance Techniques to Direct Conversations with Intelligent Voice Interfaces}</span><span class="p">,</span>
-  <span class="na">author</span>    <span class="p">=</span> <span class="s">{Rajaram, Shwetha and Surale, Hemant Bhaskar and McConkey, Codie and Rognon, Carine and Mehta, Hrim and Glueck, Michael and Collins, Christopher}</span><span class="p">,</span>
-  <span class="na">booktitle</span> <span class="p">=</span> <span class="s">{Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems}</span><span class="p">,</span>
-  <span class="na">series</span>    <span class="p">=</span> <span class="s">{CHI '25}</span><span class="p">,</span>
-  <span class="na">location</span>  <span class="p">=</span> <span class="s">{Yokohama, Japan}</span><span class="p">,</span>
-  <span class="na">pages</span>     <span class="p">=</span> <span class="s">{1--20}</span><span class="p">,</span>
-  <span class="na">year</span>      <span class="p">=</span> <span class="s">{2025}</span><span class="p">,</span>
-  <span class="na">publisher</span> <span class="p">=</span> <span class="s">{ACM}</span><span class="p">,</span>
-  <span class="na">doi</span>       <span class="p">=</span> <span class="s">{10.1145/3706598.3714310}</span>
-<span class="p">}</span>
-</code></pre></div></div>
-
-<h2 id="contact">Contact</h2>
-
-<p>Questions? Feel free to contact:</p>
-
-<ul>
-  <li>
-<strong>Shwetha Rajaram</strong>, Reality Labs Research, Meta: shwethar [at] umich.edu</li>
-  <li>
-<strong>Hemant Bhaskar Surale</strong>, Reality Labs Research, Meta: hemant.surale [at] gmail.com</li>
-</ul>
-
-<p class="caption">Figures are from the paper (© 2025 copyright held by the owner/author(s)) and are reproduced here by the authors.</p>
+<p class="caption">Figures from the paper © 2025 copyright held by the owner/author(s), reproduced by the authors.</p>
 
     </div>
   </article>

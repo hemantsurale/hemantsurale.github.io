@@ -12,16 +12,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Who moves the real block? | Hemant  Surale, PhD</title>
-    <meta name="author" content="Hemant  Surale, PhD">
+    <title>Who moves the real block? | Hemant Surale, PhD</title>
+    <meta name="author" content="Hemant Surale, PhD">
     <meta name="description" content="A conformity spectrum for XR, and what goes out of sync when collaborators share objects that are physical for some and virtual for others.">
     <meta name="keywords" content="hemant surale, academic-website, portfolio-website, modes, human computer interaction, waterloo, canada, meta reality labs, meta, research">
 
     <!-- OpenGraph -->
-    <meta property="og:site_name" content="Hemant  Surale, PhD">
+    <meta property="og:site_name" content="Hemant Surale, PhD">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Hemant  Surale, PhD | Who moves the real block?">
-    <meta property="og:url" content="https://hemantsurale.github.io/blog/2018/who-moves-the-real-block/">
+    <meta property="og:title" content="Hemant Surale, PhD | Who moves the real block?">
+    <meta property="og:url" content="https://hemantsurale.ca/blog/2018/who-moves-the-real-block/">
     <meta property="og:description" content="A conformity spectrum for XR, and what goes out of sync when collaborators share objects that are physical for some and virtual for others.">
     
     <meta property="og:locale" content="en">
@@ -53,10 +53,10 @@
 
     <!-- Styles -->
     
-    <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%91%93&lt;/text&gt;&lt;/svg&gt;">
+    <link rel="shortcut icon" href="/assets/img/favicon.png">
     
     <link rel="stylesheet" href="/assets/css/main.css">
-    <link rel="canonical" href="https://hemantsurale.github.io/blog/2018/who-moves-the-real-block/">
+    <link rel="canonical" href="https://hemantsurale.ca/blog/2018/who-moves-the-real-block/">
 
     <!-- Dark Mode -->
     
@@ -143,11 +143,6 @@
 .qp-fig .qp-resync { stroke: #2e9e6a; stroke-width: 2; }
 .qp-fig .t-desync { fill: #e07b39; }
 .qp-fig .t-resync { fill: #2e9e6a; }
-.qp-header { text-align: center; margin-bottom: 1.5rem; }
-pre.highlight { white-space: pre-wrap; word-break: break-word; }
-.qp-links { margin-top: 0.75rem; }
-.qp-links a.btn { color: var(--global-text-color); border: 1px solid var(--global-text-color); padding: 0.25rem 1rem; margin: 0.2rem; }
-.qp-links a.btn:hover { color: var(--global-theme-color); border-color: var(--global-theme-color); }
 
 </style>
 
@@ -177,56 +172,322 @@ pre.highlight { white-space: pre-wrap; word-break: break-word; }
     </p>
   </header>
 
-  <article class="post-content">
+  <article class="post-content pp-doc">
     
     <div id="markdown-content">
-      <div class="qp-header">
-Jeremy Hartmann<sup>*</sup>, Hemant Bhaskar Surale<sup>*</sup>, Aakar Gupta, Daniel Vogel<br>
-University of Waterloo<br>
-<sup>*</sup>Authors have contributed equally to this work.<br>
-<em>Workshop paper · CHI 2018, Montreal, QC, Canada</em>
-<div class="qp-links">
-<a href="/assets/pdf/Conformity.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
-<a href="https://arxiv.org/abs/2004.05235" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">arXiv</a>
-<a href="/publications/#hartmann2020using" class="btn btn-sm z-depth-0" role="button">Publication</a>
-<a href="#bibtex" class="btn btn-sm z-depth-0" role="button">BibTeX</a>
+      <section class="pp-hero">
+<p class="pp-eyebrow"><span class="pp-chip">Workshop paper</span><span>CHI '18 workshop</span></p>
+<p class="pp-tldr">We add a second axis to XR, conformity, for how closely virtual content adheres to the physical world around the user. Through it, remote collaboration breaks in a predictable place, when one person moves a block that is real for the other.</p>
+<p class="pp-byline"><b>Jeremy Hartmann, Hemant Bhaskar Surale, Aakar Gupta, Daniel Vogel</b><br>University of Waterloo (the first two authors contributed equally)<br>Workshop paper at CHI 2018, Montreal, QC, Canada. arXiv:2004.05235</p>
+<div class="pp-actions">
+<a class="pp-btn is-primary" href="/assets/pdf/Conformity.pdf">PDF</a><a class="pp-btn" href="https://arxiv.org/abs/2004.05235" rel="external nofollow noopener" target="_blank">arXiv</a><a class="pp-btn" href="/publications/#hartmann2020using">All publications</a><a class="pp-btn" href="#cite-this-paper">Cite</a>
+</div>
+<div class="pp-glance">
+<div>
+<span class="pp-v">4</span><span class="pp-l">usage contexts, from a tablet to fully virtual VR</span>
+</div>
+<div>
+<span class="pp-v">4</span><span class="pp-l">block states: owned, shared, unowned, orphaned</span>
+</div>
+<div>
+<span class="pp-v">6</span><span class="pp-l">pairings of contexts analysed</span>
+</div>
+<div>
+<span class="pp-v">2</span><span class="pp-l">lenses: awareness and synchronization</span>
 </div>
 </div>
+<details class="pp-abstract"><summary>Read the paper's abstract</summary><p>The concept of a conformity spectrum is introduced to describe the degree to which virtualization adheres to real world physical characteristics surrounding the user. This is then used to examine interaction challenges when collaborating across different levels of virtuality and conformity.</p></details>
+</section>
 
-<figure>
+<nav class="pp-jump" aria-label="On this page"><a href="#the-idea">The idea</a><a href="#four-block-states">Block states</a><a href="#what-we-propose">What we propose</a><a href="#open-questions">Open questions</a><a href="#limitations">Limitations</a><a href="#cite-this-paper">Cite</a></nav>
+<script>
+(function () {
+  var nav = document.querySelector(".pp-jump");
+  if (!nav || !("IntersectionObserver" in window)) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
+  var byId = {};
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute("href").slice(1));
+    if (el) byId[el.id] = { a: a, el: el };
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (l) { l.classList.remove("is-on"); });
+      var hit = byId[e.target.id];
+      if (hit) {
+        hit.a.classList.add("is-on");
+        nav.scrollLeft = Math.max(0, hit.a.offsetLeft - 24);
+      }
+    });
+  }, { rootMargin: "-130px 0px -65% 0px" });
+  Object.keys(byId).forEach(function (id) { io.observe(byId[id].el); });
+})();
+</script>
 
-  <picture>
-    
+<h2 id="the-idea">The idea</h2>
 
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/who-moves-the-real-block/fig1-3-spectrum-and-contexts.png" class="img-fluid rounded z-depth-1" width="auto" height="auto" alt="A chart with reality-virtuality on the horizontal axis and conformity from none to full on the vertical axis, with four areas A, B, C, D. Beside it, four sketches of a person at a table with four blocks: B in AR and C in VR with two real and two virtual blocks, A using a tablet with real blocks on the table, and D in VR where the table and blocks are all virtual." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+<p class="pp-lede">When two people work on the same physical task across XR, a block can be a real object for one of them and a virtual one for the other. Moving it is then not symmetric: only the person who has the real block can actually move it.</p>
 
-  </picture>
+<div class="pp-demo" id="cfm">
+<style>
+#cfm .c-title { font-size: 15px; font-weight: 600; }
+#cfm .c-sub { font-size: 13px; fill: var(--pp-muted); }
+#cfm .c-sub.is-act { fill: var(--global-theme-color); font-weight: 600; }
+#cfm .c-sub.is-bad { fill: var(--pp-mode); font-weight: 600; }
+#cfm .c-sub.is-ok { fill: var(--pp-good); font-weight: 600; }
+#cfm .c-split { stroke: var(--global-divider-color); stroke-width: 1.5; }
+#cfm .c-table { stroke: var(--global-text-color); stroke-width: 3; stroke-linecap: round; }
+#cfm .c-table.is-virt { stroke: var(--global-theme-color); stroke-dasharray: 6 5; }
+#cfm .c-tab { fill: none; stroke: var(--global-text-color); stroke-width: 2; }
+#cfm .c-real { fill: color-mix(in srgb, var(--global-text-color) 22%, transparent); stroke: var(--global-text-color); stroke-width: 1.5; }
+#cfm .c-real.is-bad { stroke: var(--pp-mode); stroke-width: 3; }
+#cfm .c-real.is-own, #cfm .c-virt.is-own { stroke: var(--pp-good); stroke-width: 3; }
+#cfm .c-virt { fill: color-mix(in srgb, var(--global-theme-color) 14%, transparent); stroke: var(--global-theme-color); stroke-width: 1.5; stroke-dasharray: 4 3; }
+#cfm .c-num { font-size: 13px; font-weight: 600; text-anchor: middle; }
+#cfm .c-gap { stroke: var(--pp-mode); stroke-width: 2; stroke-dasharray: 4 4; }
+#cfm .c-key { font-size: 12px; fill: var(--pp-muted); }
+#cfm .c-states { margin: 0.35rem 0 0; font-size: 0.8rem; color: var(--pp-muted); }
+#cfm .pp-cost b.is-ok { color: var(--pp-good); }
+#cfm .pp-cost b.is-neutral { color: var(--global-text-color); }
+#cfm .c-nav { display: flex; gap: 0.35rem; justify-content: flex-end; flex-wrap: wrap; }
+@media (max-width: 576px) { #cfm .c-nav { justify-content: flex-start; } }
+</style>
+<div class="pp-demo-tabs" role="group" aria-label="Choose a scenario">
+<button type="button" data-s="ab" aria-pressed="true">A and B</button>
+<button type="button" data-s="ac" aria-pressed="false">A and C</button>
+<button type="button" data-s="cd" aria-pressed="false">C and D</button>
+<button type="button" data-s="bc" aria-pressed="false">B and C</button>
+<button type="button" data-s="bd" aria-pressed="false">B and D</button>
+<button type="button" data-s="ad" aria-pressed="false">A and D</button>
+</div>
+<svg class="pp-demo-stage" id="cfm-svg" viewbox="0 0 520 150" role="img" aria-label="Two remote collaborators, each with four numbered blocks on a table. Solid blocks have a real counterpart at that spot; dashed blocks are virtual only. When one person moves a block that is real for the other, the other person's real block is left behind and marked out of sync.">
+<line class="c-split" id="cfm-split"></line>
+<g id="cfm-p0"></g>
+<g id="cfm-p1"></g>
+<g id="cfm-key"></g>
+</svg>
+<div class="pp-demo-readout">
+<div>
+<span class="pp-k" id="cfm-k">Step 1</span><p class="pp-how" id="cfm-how"></p>
+<p class="c-states" id="cfm-states"></p>
+</div>
+<div class="pp-cost">
+<span class="pp-k">Shared state</span><b id="cfm-st"></b><div class="c-nav">
+<button type="button" class="pp-demo-play" id="cfm-back">Back</button><button type="button" class="pp-demo-play" id="cfm-play">Pause</button><button type="button" class="pp-demo-play" id="cfm-next">Next</button>
+</div>
+</div>
+</div>
+</div>
+<p class="pp-demo-note">An illustration of the paper's six scenarios, not measured data. The paper gives B and C two real and two virtual blocks each; which blocks are real, and where they move, is our choice (they differ between B and C so that the B and C scenario has owned, shared and unowned blocks).</p>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("cfm");
+  if (!root) return;
+  var CTX = {
+    A: { n: "A · tablet", s: "no conformity", real: [], f: "tab" },
+    B: { n: "B · AR", s: "high conformity", real: [1, 3], f: "real" },
+    C: { n: "C · VR, conforming", s: "high conformity", real: [1, 2], f: "real" },
+    D: { n: "D · VR", s: "no conformity", real: [], f: "virt" }
+  };
+  var SC = {
+    ab: { p: ["A", "B"], s: [
+      { t: "A arranges the blocks on a tablet; real blocks sit nearby, but nothing links them. B is in AR, where blocks 2 and 4 are real and 1 and 3 are virtual." },
+      { m: [0, 0], t: "If either person moves an orphaned block (here A moves block 1), it is virtual for both, so there are no awareness or synchronization issues." },
+      { m: [1, 3], t: "B moves owned block 4 by hand. A's tablet updates, and nothing goes out of sync." },
+      { m: [0, 1], t: "A moves block 2 on the tablet. It is real for B, so B's real block and its moved virtual version diverge, and awareness becomes conflicting." },
+      { f: [0, 1], t: "B's view must show the displacement (for example by colour change or ghosting) and prompt B to move the real block. A still has to re-sync A's own real blocks after the collaboration." }
+    ] },
+    ac: { p: ["A", "C"], s: [
+      { t: "C is in VR: the table and blocks 2 and 3 conform to real ones, and blocks 1 and 4 are purely virtual. For A, blocks can only be unowned or orphaned." },
+      { m: [0, 2], t: "A moves block 3 on the tablet. C stays aware, because the block is now visibly virtual, but C may not know it no longer conforms until C tries to grab it." },
+      { f: [0, 2], t: "Feedback must give C a visual cue that the block has moved and no longer conforms, so that C can move the real block to match." }
+    ] },
+    cd: { p: ["C", "D"], s: [
+      { t: "D is in VR where everything is virtual; D's real blocks and table might be elsewhere in the room. For C, blocks 2 and 3 conform to real ones." },
+      { m: [0, 1], t: "C reaches into the world and moves owned block 2. D's view updates immediately, since the virtual space is shared." },
+      { m: [1, 2], t: "D moves block 3. The virtual space updates instantly, but C's real block no longer matches. D's move is almost a suggestion: only C can act on C's physical blocks." }
+    ] },
+    bc: { p: ["B", "C"], s: [
+      { t: "Both have high conformity, but over different blocks. From B's view, block 1 is orphaned, 2 shared, 3 unowned and 4 owned." },
+      { m: [0, 3], t: "B moves owned block 4. It is virtual for C, so C's view updates and the shared state is maintained." },
+      { m: [0, 1], t: "B moves shared block 2. B stays in sync, but C's real block is left behind: C must re-sync it to re-establish conformity." },
+      { m: [0, 2], t: "B moves unowned block 3, which is real only for C. C has the same problem as with the shared block." },
+      { own: true, t: "One way to stay in sync: each collaborator may move only their owned blocks (green). Otherwise some mechanism has to maintain the shared state." }
+    ] },
+    bd: { p: ["B", "D"], s: [
+      { t: "B is in AR, where blocks 2 and 4 are real. D is in VR with no conformity." },
+      { m: [0, 3], t: "B moves owned block 4. The shared state stays synchronized, and D is notified of the change immediately." },
+      { m: [1, 1], t: "D moves block 2. B is notified, but B's real block no longer matches. At best D's move is a suggestion: B decides whether to apply it." }
+    ] },
+    ad: { p: ["A", "D"], s: [
+      { t: "Neither collaborator has any conformity, so every block is orphaned and nobody has agency over real blocks." },
+      { m: [0, 0], t: "A moves block 1. Awareness and synchronization of the shared virtual space are trivial." },
+      { f: [0, 0], st: "Real blocks still to arrange", t: "But the task is to arrange real blocks. Once both accept the virtual layout, each has to leave the interaction and arrange their own real blocks separately." }
+    ] }
+  };
+  var SZ = 32, TY = 112, DUR = 7000, M0 = 500, M1 = 1900;
+  var sc = "ab", k = 0, P = [], narrow = false, O = [[10, 0], [270, 0]];
+  function el(tag, cls, par) { var e = document.createElementNS(NS, tag); if (cls) e.setAttribute("class", cls); par.appendChild(e); return e; }
+  function attrs(e, a) { for (var n in a) if (a.hasOwnProperty(n)) e.setAttribute(n, a[n]); }
+  function slotX(j, s) { return O[j][0] + 14 + s * 46; }
+  function layout() {
+    var w = root.clientWidth, kg = document.getElementById("cfm-key");
+    narrow = w > 0 && w < 520;
+    O = narrow ? [[10, 0], [10, 132]] : [[10, 0], [270, 0]];
+    document.getElementById("cfm-svg").setAttribute("viewBox", narrow ? "0 0 260 304" : "0 0 520 156");
+    attrs(document.getElementById("cfm-split"), narrow ? { x1: 10, y1: 127, x2: 250, y2: 127 } : { x1: 260, y1: 8, x2: 260, y2: 122 });
+    var y1 = narrow ? 262 : 134, y2 = narrow ? 284 : 134, xs = narrow ? [12, 140, 12] : [12, 148, 262];
+    while (kg.firstChild) kg.removeChild(kg.firstChild);
+    var kt = function (x, y, t) { var e = document.createElementNS(NS, "text"); attrs(e, { "class": "c-key", x: x, y: y }); e.textContent = t; kg.appendChild(e); };
+    var kr = function (cls, x, y) { var e = document.createElementNS(NS, "rect"); attrs(e, { "class": cls, x: x, y: y, width: 13, height: 13, rx: 2 }); kg.appendChild(e); };
+    kr("c-real", xs[0], y1); kt(xs[0] + 19, y1 + 11, "real block there");
+    kr("c-virt", xs[1], y1); kt(xs[1] + 19, y1 + 11, "virtual only");
+    var kl = document.createElementNS(NS, "line"); attrs(kl, { "class": "c-gap", x1: xs[2], x2: xs[2] + 24, y1: y2 + 7, y2: y2 + 7 }); kg.appendChild(kl);
+    kt(xs[2] + 30, y2 + 11, "real and virtual apart");
+  }
+  function build() {
+    var cfg = SC[sc];
+    P = [];
+    for (var j = 0; j < 2; j++) {
+      var g = document.getElementById("cfm-p" + j), c = CTX[cfg.p[j]], px = O[j][0], py = O[j][1], o = { c: c, b: [], py: py };
+      while (g.firstChild) g.removeChild(g.firstChild);
+      var t = el("text", "c-title", g); attrs(t, { x: px + 6, y: py + 24 }); t.textContent = c.n;
+      o.sub = el("text", "c-sub", g); attrs(o.sub, { x: px + 6, y: py + 44 });
+      if (c.f === "tab") attrs(el("rect", "c-tab", g), { x: px + 4, y: py + 70, width: 232, height: 52, rx: 10 });
+      else attrs(el("line", "c-table" + (c.f === "virt" ? " is-virt" : ""), g), { x1: px + 4, x2: px + 236, y1: py + TY + 2, y2: py + TY + 2 });
+      for (var i = 0; i < 4; i++) {
+        var b = { gap: el("line", "c-gap", g), rv: el("rect", "c-virt", g), tv: el("text", "c-num", g), rr: el("rect", "c-real", g), tr: el("text", "c-num", g) };
+        attrs(b.rv, { y: py + TY - SZ, width: SZ, height: SZ, rx: 3 }); attrs(b.rr, { y: py + TY - SZ, width: SZ, height: SZ, rx: 3 });
+        b.tv.textContent = b.tr.textContent = String(i + 1);
+        b.tv.setAttribute("y", py + TY - SZ / 2 + 5); b.tr.setAttribute("y", py + TY - SZ / 2 + 5);
+        b.gap.setAttribute("y1", py + TY - SZ - 6); b.gap.setAttribute("y2", py + TY - SZ - 6);
+        o.b.push(b);
+      }
+      P.push(o);
+    }
+  }
+  function isReal(j, i) { return P[j].c.real.indexOf(i) >= 0; }
+  function state(st, e) {
+    var out = [[], []], j, i;
+    for (j = 0; j < 2; j++) {
+      for (i = 0; i < 4; i++) {
+        var v = i, ph = i;
+        if (st.m && st.m[1] === i) { v = i + (4 - i) * e; if (st.m[0] === j) ph = v; }
+        if (st.f && st.f[1] === i) { v = 4; ph = st.f[0] === j ? 4 : i + (4 - i) * e; }
+        var L = 33 * Math.sin(Math.PI * e), lv = st.m && st.m[1] === i ? L : 0, lr = (st.m && st.m[1] === i && st.m[0] === j) || (st.f && st.f[1] === i && st.f[0] !== j) ? L : 0;
+        out[j].push({ v: v, ph: ph, lv: lv, lr: lr, real: isReal(j, i), bad: isReal(j, i) && Math.abs(ph - v) > 0.02 });
+      }
+    }
+    return out;
+  }
+  function list(a) { return a.length < 2 ? String(a[0]) : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+  function stateName(j, i) {
+    var me = isReal(j, i), them = isReal(1 - j, i);
+    return me && them ? "shared" : me ? "owned" : them ? "unowned" : "orphaned";
+  }
+  function draw(p) {
+    var st = SC[sc].s[k], e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, S = state(st, e);
+    for (var j = 0; j < 2; j++) {
+      var badList = [];
+      for (var i = 0; i < 4; i++) {
+        var b = P[j].b[i], q = S[j][i], xv = slotX(j, q.v), xp = slotX(j, q.ph);
+        var own = st.own && stateName(j, i) === "owned" ? " is-own" : "";
+        b.rr.style.display = b.tr.style.display = q.real ? "" : "none";
+        var yb = P[j].py + TY - SZ;
+        b.rr.setAttribute("x", xp); b.tr.setAttribute("x", xp + SZ / 2); b.rr.setAttribute("y", yb - q.lr); b.tr.setAttribute("y", yb + SZ / 2 + 5 - q.lr);
+        b.rr.setAttribute("class", "c-real" + (q.bad ? " is-bad" : "") + own);
+        var showV = !q.real || q.bad;
+        b.rv.style.display = b.tv.style.display = showV ? "" : "none";
+        b.rv.setAttribute("x", xv); b.tv.setAttribute("x", xv + SZ / 2); b.rv.setAttribute("y", yb - q.lv); b.tv.setAttribute("y", yb + SZ / 2 + 5 - q.lv);
+        b.rv.setAttribute("class", "c-virt" + own);
+        b.gap.style.display = q.bad ? "" : "none";
+        b.gap.setAttribute("x1", xp + SZ / 2); b.gap.setAttribute("x2", xv + SZ / 2);
+        if (q.bad) badList.push(i + 1);
+      }
+      var sub = P[j].sub, cls = "c-sub", txt = P[j].c.s;
+      if (st.m && st.m[0] === j) { cls += " is-act"; txt = "moves block " + (st.m[1] + 1); }
+      else if (st.f && st.f[0] !== j && isReal(j, st.f[1])) { cls += " is-act"; txt = "re-syncs real block " + (st.f[1] + 1); }
+      else if (badList.length) { cls += " is-bad"; txt = "real block " + badList.join(", ") + " out of sync"; }
+      else if (st.own) { cls += " is-ok"; txt = "moves owned blocks only"; }
+      sub.setAttribute("class", cls); sub.textContent = txt;
+    }
+  }
+  function setText() {
+    var cfg = SC[sc], st = cfg.s[k], S = state(st, 1), bad = [], lines = [];
+    for (var j = 0; j < 2; j++) {
+      var groups = { owned: [], shared: [], unowned: [], orphaned: [] }, parts = [];
+      for (var i = 0; i < 4; i++) { if (S[j][i].bad) bad.push(cfg.p[j]); groups[stateName(j, i)].push(i + 1); }
+      ["owned", "shared", "unowned", "orphaned"].forEach(function (n) { if (groups[n].length) parts.push(list(groups[n]) + " " + n); });
+      lines.push(cfg.p[j] + ": " + parts.join("; "));
+    }
+    document.getElementById("cfm-k").textContent = "Step " + (k + 1) + " of " + cfg.s.length;
+    document.getElementById("cfm-how").textContent = st.t;
+    document.getElementById("cfm-states").textContent = "Block states. " + lines.join(". ") + ".";
+    var b = document.getElementById("cfm-st");
+    if (st.st) { b.textContent = st.st; b.className = "is-neutral"; }
+    else if (bad.length) { b.textContent = "Out of sync for " + bad[0]; b.className = ""; }
+    else { b.textContent = "In sync"; b.className = "is-ok"; }
+  }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playing = !reduce, visible = true, tStep = 0, last = null, raf = null;
+  var playBtn = document.getElementById("cfm-play");
+  function prog() { return Math.max(0, Math.min(1, (tStep - M0) / (M1 - M0))); }
+  function loop(now) {
+    tStep += last === null ? 0 : now - last; last = now;
+    if (playing && tStep >= DUR) go(k + 1, false);
+    draw(prog());
+    if (playing || tStep < M1) raf = requestAnimationFrame(loop); else { raf = null; last = null; }
+  }
+  function kick() { if (raf === null && visible) { last = null; raf = requestAnimationFrame(loop); } }
+  function halt() { if (raf !== null) { cancelAnimationFrame(raf); raf = null; last = null; } }
+  function go(n, user) {
+    var len = SC[sc].s.length;
+    k = (n + len) % len; tStep = reduce ? M1 : 0;
+    if (user) { playing = false; playBtn.textContent = "Play"; }
+    setText(); draw(prog()); kick();
+  }
+  function select(name) {
+    sc = name; build();
+    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-s") === name ? "true" : "false");
+    });
+    go(0, false);
+  }
+  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+    b.addEventListener("click", function () { select(b.getAttribute("data-s")); });
+  });
+  document.getElementById("cfm-back").addEventListener("click", function () { go(k - 1, true); });
+  document.getElementById("cfm-next").addEventListener("click", function () { go(k + 1, true); });
+  playBtn.addEventListener("click", function () {
+    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
+    if (playing) { if (tStep >= DUR) tStep = 0; kick(); }
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) kick(); else halt(); }).observe(root);
+  }
+  window.addEventListener("resize", function () {
+    var was = narrow; layout();
+    if (was !== narrow) { build(); draw(prog()); }
+  });
+  if (reduce) playBtn.textContent = "Play";
+  layout();
+  select("ab");
+})();
+</script>
 
-</figure>
+<p>Each collaborator is in one of four usage contexts with four blocks on a table: A uses a tablet with real blocks nearby, B is in see-through AR, C is in VR that conforms to the real table and two real blocks, and D is in VR where everything is virtual. This four-page workshop paper reasons through the six pairings; it reports no study.</p>
 
-<div class="caption">The conformity spectrum and the four usage contexts plotted on it. A uses a tablet next to real blocks (no conformity), B is in AR with two virtual and two real blocks (high conformity), C is in VR where two virtual blocks and the table are aligned with real ones (high conformity), and D is in VR with everything virtual (no conformity). The sketches are arranged in the same positions as on the chart. Figures 1 to 3 from the paper.</div>
+<details class="pp-more"><summary>See the conformity spectrum and the four contexts (Figures 1 to 3)</summary><div class="pp-more-body">
+<div class="pp-figrow" style="grid-template-columns: minmax(0, 1fr)">
+<figure><img src="/assets/img/blog/who-moves-the-real-block/fig1-3-spectrum-and-contexts.png" alt="A chart with reality-virtuality on the horizontal axis and conformity from none to full on the vertical axis, with four areas A, B, C, D. Beside it, four sketches of a person at a table with four blocks: B in AR and C in VR with two real and two virtual blocks, A using a tablet with real blocks on the table, and D in VR where the table and blocks are all virtual." loading="lazy"><figcaption>The conformity spectrum and the four usage contexts plotted on it: A (tablet, no conformity), B (AR, high conformity), C (VR aligned with the real table and blocks, high conformity), D (VR, no conformity). The sketches sit in the same positions as on the chart.</figcaption></figure>
+</div>
+</div></details>
 
-<h2 id="quick-facts">Quick facts</h2>
+<h2 id="four-block-states">Four block states</h2>
 
-<p>Jeremy Hartmann and Hemant Bhaskar Surale (University of Waterloo) contributed equally to this four-page workshop paper. It proposes a vocabulary rather than reporting a study: a second axis for describing XR environments, and a way to reason about what breaks when people in different environments work on the same physical objects. Overall, our work contributes:</p>
-
-<ol>
-  <li>
-<strong>The conformity spectrum:</strong> an axis orthogonal to Milgram et al.’s reality-virtuality continuum that describes how closely the virtual content adheres to the real-world physical characteristics surrounding the user.</li>
-  <li>
-<strong>Four block states</strong> (owned, shared, unowned, orphaned) that describe, from one collaborator’s view, whether an object is physical or virtual for each person.</li>
-  <li>
-<strong>An analysis of six collaboration scenarios</strong> between four usage contexts, using awareness and synchronization to find where collaboration breaks down and what could mitigate it.</li>
-</ol>
-
-<h2 id="abstract">Abstract</h2>
-
-<p>The concept of a conformity spectrum is introduced to describe the degree to which virtualization adheres to real world physical characteristics surrounding the user. This is then used to examine interaction challenges when collaborating across different levels of virtuality and conformity.</p>
-
-<h2 id="the-idea-track-where-each-block-is-real">The idea: track where each block is real</h2>
-
-<p>When two people collaborate across XR, the same block can be a physical object for one of them and a virtual one for the other. Moving a block is then not symmetric: if the block is physical for someone else, only that person can actually move it in the real world.</p>
+<p>From one collaborator’s view, each block is in one of four states, depending on who has a real block in its place. Only the person with the real block can make the move real.</p>
 
 <div class="qp-fig">
 <svg viewbox="0 0 440 290" role="img" aria-label="A two by two grid of block states from one collaborator's view. Shared: the block is physical for me and for them. Owned: physical for me, virtual for them. Unowned: virtual for me, physical for them. Orphaned: virtual for both. Solid squares are physical blocks and dashed squares are virtual blocks.">
@@ -287,110 +548,157 @@ University of Waterloo<br>
   <text class="qp-small t-resync" x="134" y="286" text-anchor="middle">in sync again</text>
 </svg>
 </div>
-<div class="caption">Each block's state depends on who has its physical counterpart. In Scenario 1, A (on a tablet) moves a block that is physical for B (in AR). The shared virtual block moves, but B's real block stays put, so B is out of sync until B moves the real block by hand.</div>
+<div class="caption">Left: the four states. Right: in Scenario 1, A (on a tablet) moves a block that is real for B (in AR). The shared virtual block moves, but B's real block stays put until B moves it by hand.</div>
 
 <h2 id="what-we-propose">What we propose</h2>
 
-<p><strong>A second axis for XR.</strong> Milgram et al.’s reality-virtuality continuum classifies XR technologies (AR, VR, MR) by how virtual they are. We add an orthogonal axis, conformity, for how closely interaction entities in the user’s locus of attention adhere to the physical characteristics of their surroundings. We focus on conformity to time, space, and geometry, but material texture, tactile texture, mass, sound, and smell could be included as well. The motivation is a missing name for environments where the geometry of virtual objects is mapped directly onto real objects occupying the same space, which we call a virtual-conforming reality.</p>
+<div class="pp-findings">
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">1</span><h3 id="finding-axis">Conformity is a second axis for XR</h3>
+</div>
+<p>Milgram et al.'s reality-virtuality continuum says how virtual an environment is. Conformity, orthogonal to it, says how closely what the user interacts with adheres to their physical surroundings, here in time, space and geometry. A virtual world mapped onto the real objects in the same space is a virtual-conforming reality. The corners of the space:</p>
+<div class="pp-pair">
+<div class="pp-stat">
+<span class="pp-v">Computers</span><span class="pp-l">real, no conformity: no link to the physical surroundings</span>
+</div>
+<div class="pp-stat">
+<span class="pp-v">Perfect SAR</span><span class="pp-l">real, full conformity: every digital interaction maps to physical geometry</span>
+</div>
+<div class="pp-stat">
+<span class="pp-v">Conforming VR</span><span class="pp-l">fully virtual, perfectly matching the real room</span>
+</div>
+<div class="pp-stat">
+<span class="pp-v">Current VR</span><span class="pp-l">fully virtual, no conformity at all</span>
+</div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">2</span><h3 id="finding-task">One shared task, judged by awareness and synchronization</h3>
+</div>
+<p>Two remote users coordinate four blocks into a final configuration, and either can move any block. The task stands in for collaborations around a physical artifact, such as assembling a bed, repairing a kitchen sink or getting a 3D printer working. We hypothesize that the collaborative experience is a function of the relative conformity of the two contexts and the objects in them.</p>
+<div class="pp-pair">
+<div class="pp-stat">
+<span class="pp-v">Awareness</span><span class="pp-l">of each other's actions, to communicate moves and avoid grabbing the same block</span>
+</div>
+<div class="pp-stat">
+<span class="pp-v">Synchronization</span><span class="pp-l">of the shared task state across both collaborators</span>
+</div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">3</span><h3 id="finding-states">Trouble comes only from owned and shared blocks</h3>
+</div>
+<p>Our Table 1 rates both lenses for each context and block state. Orphaned and unowned blocks are fine everywhere. Owned and shared blocks exist only in the high-conformity contexts, and there synchronization is poor.</p>
+<div class="pp-pair">
+<div class="pp-stat is-good">
+<span class="pp-v">Good</span><span class="pp-l">awareness and sync for orphaned and unowned blocks, in all four contexts</span>
+</div>
+<div class="pp-stat is-bad">
+<span class="pp-v">Partial, poor</span><span class="pp-l">B (AR), owned and shared blocks: awareness, then sync</span>
+</div>
+<div class="pp-stat is-bad">
+<span class="pp-v">Good, poor</span><span class="pp-l">C (conforming VR), owned and shared blocks: awareness, then sync</span>
+</div>
+<div class="pp-stat">
+<span class="pp-v">Not applicable</span><span class="pp-l">A and D have no owned or shared blocks</span>
+</div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">4</span><h3 id="finding-agency">Agency over real blocks stays with whoever has them</h3>
+</div>
+<p>When a low-conformity partner moves a block that is real for the other person, the move is closer to a suggestion: the person with the real block decides whether to apply it. Low conformity on both sides makes the virtual collaboration trivial, but only postpones the real work: each person arranges their real blocks afterwards.</p>
+</div>
+</div>
 
-<p><strong>The corners of the space.</strong> Bottom-left: digital interactions with no connection to the immediate physical environment, such as conventional computers. Upper-left: perfect Spatial Augmented Reality, where every digital interaction maps one-to-one to physical geometry. Upper-right: a fully virtual environment that perfectly conforms to the immediate real environment. Bottom-right: what most people consider current VR, which does not conform to the real environment at all.</p>
-
-<p><strong>A shared task.</strong> Two remote users coordinate moving four blocks into a final configuration, and either can move any block. The task stands in for real-world collaborations around a physical artifact, such as assembling furniture, repairing a kitchen sink, or getting a 3D printer working. We examine each pairing with two aspects of remote collaboration:</p>
-
+<details class="pp-more"><summary>All six scenarios, one line each</summary><div class="pp-more-body">
 <ul>
-  <li>
-<strong>Awareness</strong> of each other’s actions, to communicate movements and to prevent simultaneous access to the same block.</li>
-  <li>
-<strong>Synchronization</strong> of the shared task state across both collaborators.</li>
+<li>
+<b>A and B (tablet and AR).</b> If A moves a block that is real for B, B's real block and its moved virtual version diverge. B needs the displacement shown clearly (for example by colour change or ghosting) and a prompt to move the real block. A re-syncs A's own real blocks at the end.</li>
+<li>
+<b>A and C (tablet and conforming VR).</b> C stays aware, since the moved block is now visibly virtual, but may not know it no longer conforms until trying to manipulate it. Visual cues need to show that a block has moved.</li>
+<li>
+<b>C and D, B and D (high conformity with fully virtual VR).</b> When D moves a block, the shared virtual space updates, but the partner's real blocks fall out of sync. Agency over the real blocks stays with the partner.</li>
+<li>
+<b>B and C (AR and conforming VR).</b> Moving an owned block keeps the shared state in sync; moving a shared or unowned block desynchronizes the other person. One option is to let each collaborator move only owned blocks.</li>
+<li>
+<b>A and D (no conformity on either side).</b> Awareness and synchronization in the shared virtual space are trivial, but once both agree on the result, each leaves the interaction and arranges their real blocks separately.</li>
 </ul>
-
-<p>Our hypothesis is that the collaborative experience is a function of the relative conformity between the usage contexts and the objects in them. The paper’s Table 1 rates awareness and synchronization for each context and block state. For orphaned and unowned blocks, both are good in every context. The problems are with owned and shared blocks:</p>
-
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Context</th>
-      <th style="text-align: left">Owned and shared blocks</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left">A (tablet)</td>
-      <td style="text-align: left">not applicable</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">B (AR)</td>
-      <td style="text-align: left">partial awareness, poor sync</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">C (VR, conforming)</td>
-      <td style="text-align: left">good awareness, poor sync</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">D (VR)</td>
-      <td style="text-align: left">not applicable</td>
-    </tr>
-  </tbody>
-</table>
-
-<div class="caption">Awareness and synchronization when manipulating owned or shared blocks, summarized from Table 1 of the paper.</div>
-
-<p><strong>What the scenarios show.</strong></p>
-
-<ul>
-  <li>
-<strong>A and B (tablet and AR).</strong> If A moves a block that is real for B, B’s real block and its moved virtual version diverge. B needs the displacement shown clearly (for example with a colour change or ghosting) and a prompt to move the real block. A has to re-sync all of A’s own real blocks at the end: low conformity means synchronization is postponed until after collaboration.</li>
-  <li>
-<strong>A and C (tablet and conforming VR).</strong> C stays aware, since the moved block is now visibly virtual, but synchronization is harder: C may not know a block no longer conforms until C tries to manipulate it. Visual cues need to show that a block has moved.</li>
-  <li>
-<strong>C and D, B and D (high conformity with fully virtual VR).</strong> When D moves a block, the shared virtual space updates, but the high-conformity partner’s physical blocks fall out of sync. D’s action is closer to a suggestion: agency over the physical blocks stays with the partner, who decides whether to apply it.</li>
-  <li>
-<strong>B and C (AR and conforming VR).</strong> Moving an owned block keeps the shared state in sync, but moving a shared or unowned block desynchronizes the other person. One option is to let each collaborator move only owned blocks; otherwise some mechanism is needed to maintain the shared state.</li>
-  <li>
-<strong>A and D (no conformity on either side).</strong> Awareness and synchronization in the shared virtual space are trivial, but once both agree on the result, each has to leave the interaction and arrange the physical blocks separately.</li>
-</ul>
+</div></details>
 
 <h2 id="open-questions">Open questions</h2>
 
-<ol>
-  <li>
-<strong>Other tasks.</strong> The scenarios cover a single block-arrangement task. Many other interactions with different constraints could be analyzed the same way.</li>
-  <li>
-<strong>Evaluation.</strong> Future work will evaluate tasks defined on this space, with usability experiments on remote and co-located collaboration under different levels of conformity.</li>
-  <li>
-<strong>Re-establishing conformity.</strong> How should a system show that a block no longer conforms, prompt someone to move it, or limit who can move which blocks?</li>
-  <li>
-<strong>More dimensions.</strong> The paper considers time, space, and geometry. How conformity to texture, mass, sound, or smell would change the analysis is open, and depends on whether virtualizing technologies can synthesize them.</li>
-</ol>
-
-<h2 id="publication">Publication</h2>
-
-<p>Jeremy Hartmann*, Hemant Bhaskar Surale*, Aakar Gupta, and Daniel Vogel. 2020. Using Conformity to Probe Interaction Challenges in XR Collaboration. Workshop paper, CHI 2018, April 21 to 26, 2018, Montreal, QC, Canada. arXiv:2004.05235. <a href="https://arxiv.org/abs/2004.05235" rel="external nofollow noopener" target="_blank">https://arxiv.org/abs/2004.05235</a> (*equal contribution)</p>
-
-<h3 id="bibtex">BibTeX</h3>
-
-<div class="language-bibtex highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">@misc</span><span class="p">{</span><span class="nl">hartmann2020using</span><span class="p">,</span>
-  <span class="na">title</span>         <span class="p">=</span> <span class="s">{Using Conformity to Probe Interaction Challenges in XR Collaboration}</span><span class="p">,</span>
-  <span class="na">author</span>        <span class="p">=</span> <span class="s">{Hartmann, Jeremy and Surale, Hemant Bhaskar and Gupta, Aakar and Vogel, Daniel}</span><span class="p">,</span>
-  <span class="na">year</span>          <span class="p">=</span> <span class="s">{2020}</span><span class="p">,</span>
-  <span class="na">eprint</span>        <span class="p">=</span> <span class="s">{2004.05235}</span><span class="p">,</span>
-  <span class="na">archivePrefix</span> <span class="p">=</span> <span class="s">{arXiv}</span><span class="p">,</span>
-  <span class="na">primaryClass</span>  <span class="p">=</span> <span class="s">{cs.HC}</span><span class="p">,</span>
-  <span class="na">url</span>           <span class="p">=</span> <span class="s">{https://arxiv.org/abs/2004.05235}</span><span class="p">,</span>
-  <span class="na">note</span>          <span class="p">=</span> <span class="s">{Workshop paper, CHI 2018, Montreal, QC, Canada. The first two authors contributed equally}</span>
-<span class="p">}</span>
-</code></pre></div></div>
-
-<h2 id="contact">Contact</h2>
-
-<p>Questions? Feel free to contact:</p>
-
+<div class="pp-use">
+<div class="pp-use-card is-yes">
+<p class="pp-use-k">Mitigations we suggest</p>
 <ul>
-  <li>
-<strong>Jeremy Hartmann</strong>, University of Waterloo: j3hartma [at] uwaterloo.ca</li>
-  <li>
-<strong>Hemant Bhaskar Surale</strong>, University of Waterloo: hemant.surale [at] gmail.com</li>
+<li>Show a displaced block clearly, for example by colour change or ghosting.</li>
+<li>Prompt the person with the real block to move it to the new position.</li>
+<li>Or let each collaborator move only their owned blocks.</li>
 </ul>
+</div>
+<div class="pp-use-card is-next">
+<p class="pp-use-k">Next steps</p>
+<ul>
+<li>Analyse other tasks, with different constraints, in the same way.</li>
+<li>Usability experiments on remote and co-located collaboration at different levels of conformity.</li>
+</ul>
+</div>
+<div class="pp-use-card is-no">
+<p class="pp-use-k">Still open</p>
+<ul>
+<li>How conformity to texture, mass, sound or smell would change the analysis.</li>
+<li>How best to show that a block no longer conforms, and who may move which blocks.</li>
+</ul>
+</div>
+</div>
+
+<h2 id="limitations">Limitations</h2>
+
+<div class="pp-note"><p>This is a four-page workshop paper. It proposes a vocabulary and reasons through one abstract task with two collaborators and four blocks; there is no implementation or user study yet. It covers conformity to time, space and geometry only, and the awareness and synchronization ratings in Table 1 come from our analysis, not from measurements.</p></div>
+
+<h2 id="cite-this-paper">Cite this paper</h2>
+
+<div class="pp-cite">
+<p>Jeremy Hartmann*, Hemant Bhaskar Surale*, Aakar Gupta, and Daniel Vogel. 2020. Using Conformity to Probe Interaction Challenges in XR Collaboration. Workshop paper, CHI 2018, April 21 to 26, 2018, Montreal, QC, Canada. arXiv:2004.05235. <a href="https://arxiv.org/abs/2004.05235" rel="external nofollow noopener" target="_blank">https://arxiv.org/abs/2004.05235</a> (*equal contribution)</p>
+<details class="pp-bib"><summary>BibTeX</summary>
+<div class="pp-bib-body">
+<button type="button" class="pp-copy">Copy</button><pre><code>@misc{hartmann2020using,
+  title         = {Using Conformity to Probe Interaction Challenges in XR Collaboration},
+  author        = {Hartmann, Jeremy and Surale, Hemant Bhaskar and Gupta, Aakar and Vogel, Daniel},
+  year          = {2020},
+  eprint        = {2004.05235},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.HC},
+  url           = {https://arxiv.org/abs/2004.05235},
+  note          = {Workshop paper, CHI 2018, Montreal, QC, Canada. The first two authors contributed equally}
+}</code></pre>
+</div>
+</details>
+</div>
+<script>
+(function () {
+  var btn = document.querySelector(".pp-copy");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var code = btn.parentNode.querySelector("code");
+    var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code.textContent).then(done, function () { selectText(code); });
+    } else { selectText(code); }
+  });
+  function selectText(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+})();
+</script>
+
+<p class="pp-contact">Questions? Email Jeremy Hartmann at j3hartma [at] uwaterloo.ca or Hemant Bhaskar Surale at hemant.surale [at] gmail.com.</p>
 
 <p class="caption">Figures from the paper are reproduced under its CC BY 4.0 license.</p>
 

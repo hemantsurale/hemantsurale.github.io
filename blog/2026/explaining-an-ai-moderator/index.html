@@ -12,16 +12,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Does explaining an AI moderator make it easier to trust? | Hemant  Surale, PhD</title>
-    <meta name="author" content="Hemant  Surale, PhD">
+    <title>Does explaining an AI moderator make it easier to trust? | Hemant Surale, PhD</title>
+    <meta name="author" content="Hemant Surale, PhD">
     <meta name="description" content="We showed 31 people an AI threat classifier with three kinds of explanations. Clearer explanations went with more trust, and most preferred LIME.">
     <meta name="keywords" content="hemant surale, academic-website, portfolio-website, modes, human computer interaction, waterloo, canada, meta reality labs, meta, research">
 
     <!-- OpenGraph -->
-    <meta property="og:site_name" content="Hemant  Surale, PhD">
+    <meta property="og:site_name" content="Hemant Surale, PhD">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Hemant  Surale, PhD | Does explaining an AI moderator make it easier to trust?">
-    <meta property="og:url" content="https://hemantsurale.github.io/blog/2026/explaining-an-ai-moderator/">
+    <meta property="og:title" content="Hemant Surale, PhD | Does explaining an AI moderator make it easier to trust?">
+    <meta property="og:url" content="https://hemantsurale.ca/blog/2026/explaining-an-ai-moderator/">
     <meta property="og:description" content="We showed 31 people an AI threat classifier with three kinds of explanations. Clearer explanations went with more trust, and most preferred LIME.">
     
     <meta property="og:locale" content="en">
@@ -53,10 +53,10 @@
 
     <!-- Styles -->
     
-    <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%91%93&lt;/text&gt;&lt;/svg&gt;">
+    <link rel="shortcut icon" href="/assets/img/favicon.png">
     
     <link rel="stylesheet" href="/assets/css/main.css">
-    <link rel="canonical" href="https://hemantsurale.github.io/blog/2026/explaining-an-ai-moderator/">
+    <link rel="canonical" href="https://hemantsurale.ca/blog/2026/explaining-an-ai-moderator/">
 
     <!-- Dark Mode -->
     
@@ -152,11 +152,6 @@
 .qp-fig .qp-w2 { stroke-width: 2.2; }
 .qp-fig .qp-w3 { stroke-width: 3; }
 .qp-fig .qp-dashed { stroke-dasharray: 5 4; }
-.qp-header { text-align: center; margin-bottom: 1.5rem; }
-pre.highlight { white-space: pre-wrap; word-break: break-word; }
-.qp-links { margin-top: 0.75rem; }
-.qp-links a.btn { color: var(--global-text-color); border: 1px solid var(--global-text-color); padding: 0.25rem 1rem; margin: 0.2rem; }
-.qp-links a.btn:hover { color: var(--global-theme-color); border-color: var(--global-theme-color); }
 
 </style>
 
@@ -184,58 +179,260 @@ pre.highlight { white-space: pre-wrap; word-break: break-word; }
     </p>
   </header>
 
-  <article class="post-content">
+  <article class="post-content pp-doc">
     
     <div id="markdown-content">
-      <div class="qp-header">
-Kamalakkannan Ravi<sup>1</sup>, Hemant Surale<sup>2</sup>, Jiann-Shiun Yuan<sup>1</sup><br>
-<sup>1</sup>University of Central Florida  ·  <sup>2</sup>University of Waterloo<br>
-<em>Workshop paper · WEB&amp;GRAPH 2026: Workshop on Web &amp; Graphs, Responsible Intelligence, and Social Media at WSDM 2026, Boise, ID, USA</em><br>
-🏆 Best Paper Award
-<div class="qp-links">
-<a href="/assets/pdf/TRuSTM.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
-<a href="https://doi.org/10.1145/3779211.3793172" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">ACM DL</a>
-<a href="/publications/#ravi2026trustm" class="btn btn-sm z-depth-0" role="button">Publication</a>
-<a href="#bibtex" class="btn btn-sm z-depth-0" role="button">BibTeX</a>
+      <section class="pp-hero">
+<p class="pp-eyebrow"><span class="pp-chip">Workshop paper</span><span>WEB&amp;GRAPH at WSDM '26 · Best Paper Award</span></p>
+<p class="pp-tldr">People who found a threat classifier's explanations clearer also trusted it more (Spearman ρ = 0.49). LIME's word highlights were the favorite, preferred by 18 of 31 participants.</p>
+<p class="pp-byline"><b>Kamalakkannan Ravi, Hemant Surale, Jiann-Shiun Yuan</b><br>University of Central Florida; University of Waterloo<br>Workshop on Web &amp; Graphs, Responsible Intelligence, and Social Media (WEB&amp;GRAPH 2026) at WSDM 2026, Boise, ID, USA</p>
+<div class="pp-actions">
+<a class="pp-btn is-primary" href="/assets/pdf/TRuSTM.pdf">PDF</a><a class="pp-btn" href="https://doi.org/10.1145/3779211.3793172" rel="external nofollow noopener" target="_blank">ACM DL</a><a class="pp-btn" href="/publications/#ravi2026trustm">All publications</a><a class="pp-btn" href="#cite-this-paper">Cite</a>
+</div>
+<div class="pp-glance">
+<div>
+<span class="pp-v">31</span><span class="pp-l">participants, 13 with moderation experience</span>
+</div>
+<div>
+<span class="pp-v">95.8%</span><span class="pp-l">classifier accuracy on held-out messages</span>
+</div>
+<div>
+<span class="pp-v">18 of 31</span><span class="pp-l">preferred LIME's word highlights</span>
+</div>
+<div>
+<span class="pp-v">ρ = 0.49</span><span class="pp-l">between explanation clarity and trust</span>
 </div>
 </div>
+<details class="pp-abstract"><summary>Read the paper's abstract</summary><p>As online social platforms face increasing challenges in moderating nuanced threats across web communities, trust in automated moderation systems is critical. TRuST-M examines this problem in web and social-network environments, where moderation occurs under time pressure and public scrutiny. Large language models (LLMs) achieve strong classification performance but remain difficult to interpret, reducing user confidence and accountability in real-world workflows. This work introduces TRuST-M, a human-centered evaluation framework that studies how explanation methods influence trust, understanding, and perceived effectiveness in LLM-based threat moderation. The framework integrates a RoBERTa model pretrained on 1M Telegram posts and fine-tuned on 15,063 labeled messages across three classes (No Threat, Judicial Threat, Non-Judicial Threat), achieving 95.8% accuracy, weighted F1 of 0.96, and Cohen's kappa of 0.94 on a held-out set. A within-subjects study (n=31) evaluated six messages of varying complexity with predictions and three explanation methods: Integrated Gradients, LIME, and attention visualization. LIME was preferred by 58% of participants for its intuitive word-level highlights, though longer response times were noted, while attention visualizations were rated least helpful due to unclear token emphasis. Statistical analysis revealed positive correlations between explanation clarity, user trust, and confidence in moderation decisions. We frame TRuST-M as an interpretable decision-support system for human-in-the-loop moderation, emphasizing calibrated trust and moderator comprehension rather than model replacement. The findings show that explanation clarity and response time meaningfully shape trust and decision confidence in AI-assisted moderation, advancing transparent, usable, and trustworthy moderation tools for the social web.</p></details>
+</section>
 
-<figure>
+<nav class="pp-jump" aria-label="On this page"><a href="#try-the-task">The task</a><a href="#one-verdict-three-explanations">The methods</a><a href="#what-we-found">Findings</a><a href="#design-implications">Implications</a><a href="#limitations">Limitations</a><a href="#study-blueprint">Study blueprint</a><a href="#cite-this-paper">Cite</a></nav>
+<script>
+(function () {
+  var nav = document.querySelector(".pp-jump");
+  if (!nav || !("IntersectionObserver" in window)) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
+  var byId = {};
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute("href").slice(1));
+    if (el) byId[el.id] = { a: a, el: el };
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (l) { l.classList.remove("is-on"); });
+      var hit = byId[e.target.id];
+      if (hit) {
+        hit.a.classList.add("is-on");
+        nav.scrollLeft = Math.max(0, hit.a.offsetLeft - 24);
+      }
+    });
+  }, { rootMargin: "-130px 0px -65% 0px" });
+  Object.keys(byId).forEach(function (id) { io.observe(byId[id].el); });
+})();
+</script>
 
-  <picture>
-    
+<h2 id="try-the-task">Try the task</h2>
 
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/explaining-an-ai-moderator/fig1-interface.png" class="img-fluid rounded z-depth-1" width="auto" height="auto" alt="Screenshot of the Total Freedom Interface. A Telegram message reading 'Go figure they are criminals lock them away for a very long time' is labeled Judicial Threat with probability 0.99. Below it, XAI Method 2 shows prediction probabilities, a bar chart of word contributions led by 'lock' at 0.85, and the message with influential words highlighted." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+<p class="pp-lede">A threat classifier can be accurate and still hard to act on if moderators cannot see why it chose a label. We put a classifier's prediction next to three explanation methods and asked 31 people how far they trusted it.</p>
 
-  </picture>
+<div class="pp-demo" id="trm">
+<style>
+#trm .pp-demo-stage { max-height: 380px; }
+#trm .pp-demo-stage text { font-size: 13px; }
+#trm .pp-demo-stage text.d-w { font-size: 15px; }
+#trm .pp-demo-stage tspan.is-hl { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; }
+#trm .pp-demo-stage tspan.is-cut { text-decoration: line-through; fill-opacity: 0.3; }
+#trm .pp-demo-stage text.d-m { fill: var(--pp-muted); }
+#trm .pp-demo-stage text.d-b { font-weight: 600; font-size: 14px; }
+#trm .pp-demo-stage text.d-lab { fill: var(--pp-mode); font-weight: 600; font-size: 15px; }
+#trm .pp-demo-stage text.is-on { fill: var(--global-theme-color); font-weight: 600; }
+#trm .d-box { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 1.5; }
+#trm .d-btn { fill: none; stroke: var(--global-theme-color); stroke-width: 1.5; }
+#trm .d-btn.is-on { fill: color-mix(in srgb, var(--global-theme-color) 30%, transparent); }
+#trm .d-track { fill: var(--pp-faint); }
+#trm .d-fill { fill: color-mix(in srgb, var(--global-text-color) 38%, transparent); }
+#trm .d-fill.is-top { fill: var(--pp-mode); }
+#trm .d-rule { stroke: var(--global-divider-color); stroke-width: 1.5; }
+#trm .d-path { stroke: var(--pp-muted); stroke-width: 1.5; stroke-dasharray: 2 5; fill: none; }
+#trm .d-dot { fill: var(--global-theme-color); }
+#trm .d-open { fill: none; stroke: var(--global-theme-color); stroke-width: 2; }
+#trm .d-cell { fill: var(--pp-good); }
+#trm .pp-how + .pp-k { margin-top: 0.6rem; }
+</style>
+<div class="pp-demo-tabs" role="group" aria-label="Choose an explanation method">
+<button type="button" data-t="1" aria-pressed="false">Method 1: Integrated Gradients</button>
+<button type="button" data-t="2" aria-pressed="true">Method 2: LIME</button>
+<button type="button" data-t="3" aria-pressed="false">Method 3: Attention</button>
+</div>
+<svg class="pp-demo-stage" viewbox="0 2 360 302" role="img" aria-label="The study interface for one message. The participant selects the message, presses Predict, sees the label Judicial Threat with class scores No Threat 0.01, Judicial Threat 0.99, Non-Judicial Threat 0.00, and then opens an explanation method. For LIME, the word weights are lock 0.85, criminals 0.12, are 0.09 and them 0.07, and those words are highlighted in the message.">
+<text x="6" y="18" id="trm-s1">1 Select a message</text>
+<text x="146" y="18" id="trm-s2">2 Predict</text>
+<text x="230" y="18" id="trm-s3">3 Explain</text>
+<rect class="d-box" x="4" y="28" width="352" height="58" rx="8"></rect>
+<text class="d-w" x="14" y="51" id="trm-line0"></text>
+<text class="d-w" x="14" y="75" id="trm-line1"></text>
+<rect class="d-btn" id="trm-btn" x="4" y="96" width="74" height="26" rx="13"></rect>
+<text x="41" y="114" text-anchor="middle">Predict</text>
+<text class="d-m" x="90" y="114" id="trm-lk">Label:</text>
+<text class="d-lab" x="132" y="114" id="trm-lab">Judicial Threat</text>
+<g id="trm-probs"></g>
+<line class="d-rule" x1="4" y1="194" x2="356" y2="194"></line>
+<text class="d-b" x="6" y="214" id="trm-title"></text>
+<g id="trm-lime"></g>
+<g id="trm-ig">
+<line class="d-path" x1="40" y1="246" x2="300" y2="246"></line>
+<circle class="d-open" cx="40" cy="246" r="7"></circle>
+<circle class="d-dot" cx="300" cy="246" r="7"></circle>
+<circle class="d-dot" id="trm-mk" cy="246" r="5"></circle>
+<text class="d-m" x="40" y="272" text-anchor="middle">blank</text>
+<text class="d-m" x="300" y="272" text-anchor="middle">message</text>
+<text x="170" y="272" text-anchor="middle" id="trm-alpha"></text>
+</g>
+<g id="trm-att"></g>
+<text class="d-m" x="180" y="296" text-anchor="middle" id="trm-note"></text>
+</svg>
+<div class="pp-demo-readout">
+<div>
+<span class="pp-k">How it works</span><p class="pp-how" id="trm-how"></p>
+<span class="pp-k">What participants said</span><p class="pp-how" id="trm-said"></p>
+</div>
+<div class="pp-cost">
+<span class="pp-k">Judicial Threat score</span><b>0.99</b><button type="button" class="pp-demo-play" id="trm-play">Pause</button>
+</div>
+</div>
+</div>
+<p class="pp-demo-note">The message, the class scores and the LIME word weights are the example printed in the paper's Figure 1. The paper prints no Integrated Gradients or attention values for it, so those two tabs only sketch how each method works. The dropped-word samples in the LIME tab are illustrative.</p>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("trm");
+  if (!root) return;
+  function $(id) { return document.getElementById("trm-" + id); }
+  function el(tag, cls, parent, attrs) {
+    var e = document.createElementNS(NS, tag), k;
+    if (cls) e.setAttribute("class", cls);
+    for (k in attrs) if (attrs.hasOwnProperty(k)) e.setAttribute(k, attrs[k]);
+    parent.appendChild(e); return e;
+  }
+  var WORDS = ["Go", "figure", "they", "are", "criminals", "lock", "them", "away", "for", "a", "very", "long", "time."];
+  var LIME = [["lock", 0.85], ["criminals", 0.12], ["are", 0.09], ["them", 0.07]];
+  var PROBS = [["No Threat", 0.01], ["Judicial Threat", 0.99], ["Non-Judicial Threat", 0.00]];
+  var MASKS = [[1, 4, 8], [5, 7, 10], [0, 3, 6, 11]];
+  var M = {
+    "1": { title: "XAI Method 1 · Integrated Gradients", how: "Scales the message up from a blank input and adds up the model's gradients along the way, giving each token a score. The paper does not print the scores for this message, so this tab only sketches the idea.", said: "P13, on combining Methods 2 and 3: \"plots are always easy and quick to evaluate and compare, and it doesn't take a long time to read passages like what happens in method one.\"" },
+    "2": { title: "XAI Method 2 · LIME", how: "Drops words at random, watches how the score changes, and fits a simple local model. Its weights rank the words, and the top words are marked in the message: the stronger the color, the more important.", said: "18 of 31 (58%) preferred it. P23: \"Method 2 was the most helpful, as it clearly separated the words that were important for the label given.\" P10 asked for a faster version." },
+    "3": { title: "XAI Method 3 · Attention", how: "Shows the weights of the classifier's last attention layer over the tokens. The paper does not print them for this message, so this tab only sketches the idea.", said: "Rated least helpful. P19: \"XAI Method 3 was often giving higher attention to special tokens like inverted commas.\"" }
+  };
+  var words = [], pf = [], lf = [], lv = [], cells = [], i, j;
+  for (i = 0; i < WORDS.length; i++) {
+    if (i !== 0 && i !== 8) $(i < 8 ? "line0" : "line1").appendChild(document.createTextNode(" "));
+    words.push(el("tspan", "", $(i < 8 ? "line0" : "line1"), {}));
+    words[i].textContent = WORDS[i];
+  }
+  for (i = 0; i < 3; i++) {
+    el("text", "", $("probs"), { x: 136, y: 143 + i * 20, "text-anchor": "end" }).textContent = PROBS[i][0];
+    el("rect", "d-track", $("probs"), { x: 144, y: 133 + i * 20, width: 160, height: 12, rx: 2 });
+    pf.push(el("rect", "d-fill" + (i === 1 ? " is-top" : ""), $("probs"), { x: 144, y: 133 + i * 20, height: 12, rx: 2 }));
+    el("text", "d-m", $("probs"), { x: 310, y: 143 + i * 20 }).textContent = PROBS[i][1].toFixed(2);
+  }
+  for (i = 0; i < LIME.length; i++) {
+    el("text", "", $("lime"), { x: 136, y: 239 + i * 18, "text-anchor": "end" }).textContent = LIME[i][0];
+    lf.push(el("rect", "d-fill is-top", $("lime"), { x: 144, y: 229 + i * 18, height: 12, rx: 2 }));
+    lv.push(el("text", "d-m", $("lime"), { x: 150 + 160 * LIME[i][1], y: 239 + i * 18 }));
+    lv[i].textContent = LIME[i][1].toFixed(2);
+  }
+  for (j = 0; j < 4; j++) for (i = 0; i < 13; i++) cells.push(el("rect", "d-cell", $("att"), { x: 50 + i * 20, y: 226 + j * 13, width: 18, height: 11, rx: 2 }));
+  var meth = "2", total = 10000;
+  function clamp(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+  function weight(w) { for (var k = 0; k < LIME.length; k++) if (LIME[k][0] === w) return LIME[k][1]; return 0; }
+  function render(t) {
+    var grow = clamp((t - 1800) / 900), step = t < 1500 ? 1 : (t < 3000 ? 2 : 3), mask = -1, alpha = 1, hl = 0, g2 = 0;
+    $("s1").setAttribute("class", step === 1 ? "is-on" : "d-m");
+    $("s2").setAttribute("class", step === 2 ? "is-on" : "d-m");
+    $("s3").setAttribute("class", step === 3 ? "is-on" : "d-m");
+    $("btn").setAttribute("class", "d-btn" + (t > 1400 && t < 1900 ? " is-on" : ""));
+    $("lab").style.opacity = grow; $("lk").style.opacity = grow;
+    for (i = 0; i < 3; i++) pf[i].setAttribute("width", (160 * PROBS[i][1] * grow).toFixed(1));
+    var ex = t >= 3000;
+    $("title").textContent = ex ? M[meth].title : "";
+    $("lime").style.display = ex && meth === "2" ? "" : "none";
+    $("ig").style.display = ex && meth === "1" ? "" : "none";
+    $("att").style.display = ex && meth === "3" ? "" : "none";
+    $("note").textContent = "";
+    if (ex && meth === "2") {
+      if (t < 5400) { mask = Math.floor((t - 3000) / 800); $("note").textContent = "Dropping words and re-scoring the message"; }
+      g2 = clamp((t - 5400) / 900); hl = g2;
+      $("lime").style.opacity = t < 5400 ? 0.25 : 1;
+      for (i = 0; i < LIME.length; i++) { lf[i].setAttribute("width", (160 * LIME[i][1] * g2).toFixed(1)); lv[i].style.opacity = g2; }
+    } else if (ex && meth === "1") {
+      alpha = clamp((t - 3000) / 3000);
+      $("mk").setAttribute("cx", (40 + 260 * alpha).toFixed(1));
+      $("alpha").textContent = "α = " + alpha.toFixed(2);
+      $("note").textContent = "Token scores are not printed in the paper";
+    } else if (ex && meth === "3") {
+      for (i = 0; i < cells.length; i++) cells[i].style.opacity = clamp((t - 3000 - Math.floor(i / 13) * 500) / 500) * 0.3;
+      $("note").textContent = "Attention weights are not printed in the paper";
+    }
+    for (i = 0; i < WORDS.length; i++) {
+      var masked = mask >= 0 && MASKS[mask].indexOf(i) >= 0, wt = weight(WORDS[i]);
+      var on = wt && hl > 0;
+      words[i].setAttribute("class", masked ? "is-cut" : (on ? "is-hl" : ""));
+      words[i].style.fillOpacity = masked ? "" : (meth === "1" && ex ? Math.max(0.1, alpha) : 1);
+      words[i].style.fill = on ? "color-mix(in srgb, var(--pp-mode) " + Math.round(hl * (40 + 60 * wt / 0.85)) + "%, var(--global-text-color))" : "";
+    }
+  }
+  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = $("play");
+  function frame(now) {
+    if (t0 === null) t0 = now - tPaused;
+    render((now - t0) % total);
+    raf = requestAnimationFrame(frame);
+  }
+  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
+  function stop() {
+    if (raf === null) return;
+    cancelAnimationFrame(raf); raf = null;
+    if (t0 !== null) tPaused = (performance.now() - t0) % total;
+  }
+  function still() { tPaused = 8500; render(tPaused); }
+  function select(m) {
+    meth = m;
+    $("how").textContent = M[m].how; $("said").textContent = M[m].said;
+    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-t") === m ? "true" : "false");
+    });
+    stop(); tPaused = 2900;
+    if (playing) start(); else still();
+  }
+  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
+    b.addEventListener("click", function () { select(b.getAttribute("data-t")); });
+  });
+  playBtn.addEventListener("click", function () {
+    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
+    if (playing) start(); else stop();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
+  }
+  $("how").textContent = M[meth].how; $("said").textContent = M[meth].said;
+  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { tPaused = 0; start(); }
+})();
+</script>
 
-</figure>
+<p>Each participant reviewed six Telegram replies from the test set, two per class (one easy, one hard), and opened all three explanations for every message. The methods were labelled only XAI Method 1, 2 and 3, and a session took about 30 minutes.</p>
 
-<div class="caption">The Total Freedom Interface (TFI), our moderation interface, showing the LIME explanation (XAI Method 2) for one message: the predicted label, the score for each class, each word's contribution, and the influential words highlighted in the text. Figure from the paper.</div>
+<details class="pp-more"><summary>How the interface and the study worked</summary><div class="pp-more-body">
+<p>The Total Freedom Interface is a Streamlit web app. A participant presses Start Timer, selects a message, presses Predict, sees a color-coded label with the score for each class, examines each explanation method, and presses End Timer. Each method used its own view (heatmaps, bar charts, or token highlighting). Participants were 15 women and 16 men aged 18 to 44; thirteen had moderation experience, including two professional moderators, and 81.2% had never used an explainable AI tool. After the six messages they rated trust in the model, how well each explanation clarified its reasoning, and how well the tool supported moderation (1 to 5), completed a 19-item usability assessment, and left open-ended comments. The cleaned data covered 558 explanation interactions and 186 timed tasks.</p>
+<div class="pp-figrow" style="grid-template-columns: minmax(0, 1fr)">
+<figure><img src="/assets/img/blog/explaining-an-ai-moderator/fig1-interface.png" alt="Screenshot of the Total Freedom Interface. A Telegram message reading 'Go figure they are criminals lock them away for a very long time' is labeled Judicial Threat with probability 0.99. Below it, XAI Method 2 shows prediction probabilities, a bar chart of word contributions led by 'lock' at 0.85, and the message with influential words highlighted." loading="lazy"><figcaption>The interface showing the LIME explanation (XAI Method 2) for the message in the demo above.</figcaption></figure>
+</div>
+</div></details>
 
-<h2 id="quick-facts">Quick facts</h2>
+<h2 id="one-verdict-three-explanations">One verdict, three explanations</h2>
 
-<p>A threat classifier can be accurate and still hard to act on if moderators cannot see why it chose a label. We put a classifier’s prediction next to three kinds of explanations and measured how much 31 people trusted it, how clear they found it, and how long they took. Led by Kamalakkannan Ravi (University of Central Florida). Overall, our work contributes:</p>
-
-<ol>
-  <li>
-<strong>An evaluation framework for trust and explainability</strong>, built into a live moderation interface that places three complementary explanation views next to the model’s prediction and maps them to measured trust, usability, and perceived effectiveness.</li>
-  <li>
-<strong>A within-subjects user study</strong> (n=31) of how explanation clarity, response time, and format affect trust, usability, and moderation behavior.</li>
-  <li>
-<strong>Statistical evidence</strong> linking explanation clarity to trust, and trust to perceived moderation effectiveness.</li>
-  <li>
-<strong>Design guidelines</strong>: prioritize low cognitive load visualizations, keep response times fast enough for real-time decisions, and explore hybrid explanation formats.</li>
-</ol>
-
-<h2 id="abstract">Abstract</h2>
-
-<p>As online social platforms face increasing challenges in moderating nuanced threats across web communities, trust in automated moderation systems is critical. TRuST-M examines this problem in web and social-network environments, where moderation occurs under time pressure and public scrutiny. Large language models (LLMs) achieve strong classification performance but remain difficult to interpret, reducing user confidence and accountability in real-world workflows. This work introduces TRuST-M, a human-centered evaluation framework that studies how explanation methods influence trust, understanding, and perceived effectiveness in LLM-based threat moderation. The framework integrates a RoBERTa model pretrained on 1M Telegram posts and fine-tuned on 15,063 labeled messages across three classes (No Threat, Judicial Threat, Non-Judicial Threat), achieving 95.8% accuracy, weighted F1 of 0.96, and Cohen’s kappa of 0.94 on a held-out set. A within-subjects study (n=31) evaluated six messages of varying complexity with predictions and three explanation methods: Integrated Gradients, LIME, and attention visualization. LIME was preferred by 58% of participants for its intuitive word-level highlights, though longer response times were noted, while attention visualizations were rated least helpful due to unclear token emphasis. Statistical analysis revealed positive correlations between explanation clarity, user trust, and confidence in moderation decisions. We frame TRuST-M as an interpretable decision-support system for human-in-the-loop moderation, emphasizing calibrated trust and moderator comprehension rather than model replacement. The findings show that explanation clarity and response time meaningfully shape trust and decision confidence in AI-assisted moderation, advancing transparent, usable, and trustworthy moderation tools for the social web.</p>
-
-<h2 id="the-idea-one-verdict-three-explanations">The idea: one verdict, three explanations</h2>
-
-<p>TRuST-M stands for Threat Reasoning and User Study of Trust in Moderation. The goal is to support a human moderator, not replace one. A participant picks a message, the classifier labels it, and three explanation methods each show which words drove the label. We then asked whether people trusted the label, whether the explanations were clear, and whether the tool would help them moderate.</p>
+<p>TRuST-M stands for Threat Reasoning and User Study of Trust in Moderation. The goal is to support a human moderator, not replace one: the classifier labels a message, and three explanation methods each show which words drove the label.</p>
 
 <div class="qp-fig">
 <svg viewbox="0 0 500 384" role="img" aria-label="Pipeline for one message. A Telegram reply goes into a RoBERTa threat classifier, which outputs a score for each of three classes: No Threat 0.01, Judicial Threat 0.99, Non-Judicial Threat 0.00. The prediction is then explained by three methods: Method 1, Integrated Gradients, adds up gradients along a path from a blank input to the message; Method 2, LIME, drops words and fits a simple local model, giving word weights such as lock 0.85; Method 3 shows the last layer's attention weights. Participants saw only the labels XAI Method 1, 2, and 3.">
@@ -324,7 +521,7 @@ Kamalakkannan Ravi<sup>1</sup>, Hemant Surale<sup>2</sup>, Jiann-Shiun Yuan<sup>
   <text class="qp-small qp-muted" x="140" y="374" text-anchor="middle">line weight follows ρ</text>
 </svg>
 </div>
-<div class="caption">One message goes through the classifier, which scores each class, and then through three explanation methods. The example message and the LIME word weights come from the interface screenshot in the paper; the Method 1 and Method 3 sketches are schematic. The second panel shows the ratings we collected and how strongly they correlated.</div>
+<div class="caption">Left: one message goes through the classifier and three explanation methods. The message and the LIME weights come from the interface screenshot in the paper; the Method 1 and Method 3 sketches are schematic. Right: the ratings we collected and how strongly they correlated.</div>
 
 <p>The classifier uses a three-class taxonomy that separates lawful punitive speech from calls for violence:</p>
 
@@ -337,100 +534,149 @@ Kamalakkannan Ravi<sup>1</sup>, Hemant Surale<sup>2</sup>, Jiann-Shiun Yuan<sup>
 <strong>Non-Judicial Threat:</strong> direct or implied calls for unlawful violence (“It’s time to start a civil war”). Mixed cases default to this class.</li>
 </ul>
 
-<h2 id="system">System</h2>
+<details class="pp-more"><summary>How we built the classifier</summary><div class="pp-more-body">
+<p>We collected replies from far-left and far-right Telegram channels; far-right content dominated because those channels post more. Of 2.3M replies, 15,076 were annotated with criminology-informed guidelines, and 15,063 remained after resolving borderline cases, split into training (10,554), development (2,248) and test (2,261) sets. We pretrained RoBERTa on 1M unlabeled Telegram replies (12,260 steps, about 137 hours) and fine-tuned it on the labeled set for 100 epochs (about 168 hours). On the held-out test set it reached 95.8% accuracy, a weighted F1 of 0.96, and a Cohen's kappa of 0.94.</p>
+</div></details>
 
-<p><strong>Data.</strong> We collected replies from far-left and far-right Telegram channels (far-right content dominated because those channels post more). Of 2.3M replies, 15,076 were annotated with criminology-informed guidelines, and 15,063 remained after resolving borderline cases. We split them into training (10,554), development (2,248), and test (2,261) sets.</p>
+<h2 id="what-we-found">What we found</h2>
 
-<p><strong>Model.</strong> We first pretrained RoBERTa on 1M unlabeled Telegram replies (12,260 steps, about 137 hours) and then fine-tuned it on the labeled set for 100 epochs (about 168 hours). On the held-out test set it reached 95.8% accuracy, a weighted F1 of 0.96, and a Cohen’s kappa of 0.94.</p>
+<div class="pp-findings">
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">1</span><h3 id="finding-clarity">Clearer explanations went with more trust</h3>
+</div>
+<p>Participants who found the explanations clearer also trusted the model more (ρ = 0.493, p = 0.005), and trust went with perceived moderation effectiveness (ρ = 0.62, p &lt; 0.01). Even with a 95.8% accurate model, trust went hand in hand with understanding its output.</p>
+<figure class="pp-chart"><figcaption class="pp-chart-title">How strongly the ratings moved together (Spearman correlation)</figcaption><div class="pp-bars" role="img" aria-label="How strongly the ratings moved together (Spearman correlation): Usability and moderation 0.72; Explainability and moderation 0.66; Trust and moderation 0.62; Usability and explainability 0.57; Explainability and trust 0.49; Usability and trust 0.38">
+<div class="pp-bar" aria-hidden="true">
+<span class="pp-bar-label">Usability and moderation</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:72.0%"></span></span><span class="pp-bar-value">0.72</span>
+</div>
+<div class="pp-bar" aria-hidden="true">
+<span class="pp-bar-label">Explainability and moderation</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:66.0%"></span></span><span class="pp-bar-value">0.66</span>
+</div>
+<div class="pp-bar" aria-hidden="true">
+<span class="pp-bar-label">Trust and moderation</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:62.0%"></span></span><span class="pp-bar-value">0.62</span>
+</div>
+<div class="pp-bar" aria-hidden="true">
+<span class="pp-bar-label">Usability and explainability</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:57.0%"></span></span><span class="pp-bar-value">0.57</span>
+</div>
+<div class="pp-bar is-accent" aria-hidden="true">
+<span class="pp-bar-label">Explainability and trust</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:49.0%"></span></span><span class="pp-bar-value">0.49</span>
+</div>
+<div class="pp-bar is-alt" aria-hidden="true">
+<span class="pp-bar-label">Usability and trust</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:38.0%"></span></span><span class="pp-bar-value">0.38</span>
+</div>
+</div>
+<p class="pp-chart-note">All six correlations were significant (p &lt; 0.05). Trust went with explanation clarity more than with usability.</p></figure>
 
-<p><strong>Interface.</strong> The Total Freedom Interface is a web app built with Streamlit. A participant selects a message, presses Predict, sees a color-coded label with class probabilities, and then opens each explanation method. Each method uses its own view (heatmaps, bar charts, or token highlighting). The interface logs the time from Start Timer to End Timer for each message.</p>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">2</span><h3 id="finding-lime">LIME was the favorite, attention the least helpful</h3>
+</div>
+<p>Participants liked LIME's color-coded highlights and ranked word importance. P23: "Method 2 was the most helpful, as it clearly separated the words that were important for the label given." The catch was speed; P10: "Faster XAI method 2 implementation would help [for a] real-world use case." Attention drew the most criticism for confusing scores and emphasis on uninformative tokens. Many were also confused when methods highlighted different words for the same message, and a few suggested combining methods.</p>
+<div class="pp-pair">
+<div class="pp-stat is-good">
+<span class="pp-v">18 of 31</span><span class="pp-l">preferred Method 2, LIME (58%)</span>
+</div>
+<div class="pp-stat is-bad">
+<span class="pp-v">Method 3</span><span class="pp-l">attention, rated least helpful</span>
+</div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">3</span><h3 id="finding-severe">Messages that looked severe got a second look</h3>
+</div>
+<p>Hard messages usually took longer than easy ones, except for judicial threats: the easy judicial threat took the longest of all six. When content looks clearly severe, people may spend extra time checking the AI's output before accepting it.</p>
+<figure class="pp-chart"><figcaption class="pp-chart-title">Mean time per message</figcaption><div class="pp-bars" role="img" aria-label="Mean time per message: No Threat, easy 112.5 s; No Threat, hard 160.3 s; Judicial, easy 183.2 s; Judicial, hard 147.6 s; Non-Judicial, easy 148.3 s; Non-Judicial, hard 166.2 s">
+<div class="pp-bar" aria-hidden="true">
+<span class="pp-bar-label">No Threat, easy</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:56.25%"></span></span><span class="pp-bar-value">112.5 s</span>
+</div>
+<div class="pp-bar" aria-hidden="true">
+<span class="pp-bar-label">No Threat, hard</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:80.15%"></span></span><span class="pp-bar-value">160.3 s</span>
+</div>
+<div class="pp-bar is-accent" aria-hidden="true">
+<span class="pp-bar-label">Judicial, easy</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:91.6%"></span></span><span class="pp-bar-value">183.2 s</span>
+</div>
+<div class="pp-bar" aria-hidden="true">
+<span class="pp-bar-label">Judicial, hard</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:73.8%"></span></span><span class="pp-bar-value">147.6 s</span>
+</div>
+<div class="pp-bar" aria-hidden="true">
+<span class="pp-bar-label">Non-Judicial, easy</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:74.15%"></span></span><span class="pp-bar-value">148.3 s</span>
+</div>
+<div class="pp-bar" aria-hidden="true">
+<span class="pp-bar-label">Non-Judicial, hard</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:83.1%"></span></span><span class="pp-bar-value">166.2 s</span>
+</div>
+</div>
+<p class="pp-chart-note">Each time covers reading the prediction and all three explanations. Values are the labels printed on the paper's Figure 2.</p></figure>
 
-<h2 id="study">Study</h2>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">4</span><h3 id="finding-usability">Easy to use is not the same as easy to trust</h3>
+</div>
+<p>Usability got the highest ratings (mean 4.27, SD 0.56), but comments said the hard part was interpreting the explanations, not using the controls. Education mattered: 83% of PhD holders rated the system "Excellent" or "Best Imaginable", while 50% of Bachelor's degree holders rated it "Good" or "Fair" (χ²(6, N=31) = 20.99, p &lt; 0.05). Gender, age and prior AI/ML experience had no significant effect.</p>
+<figure class="pp-chart"><figcaption class="pp-chart-title">Mean rating (1 to 5)</figcaption><div class="pp-bars" role="img" aria-label="Mean rating (1 to 5): Usability 4.27; Trust 4.25; Explainability 4.16; Moderation effectiveness 3.99">
+<div class="pp-bar" aria-hidden="true">
+<span class="pp-bar-label">Usability</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:85.4%"></span></span><span class="pp-bar-value">4.27</span>
+</div>
+<div class="pp-bar" aria-hidden="true">
+<span class="pp-bar-label">Trust</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:85.0%"></span></span><span class="pp-bar-value">4.25</span>
+</div>
+<div class="pp-bar" aria-hidden="true">
+<span class="pp-bar-label">Explainability</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:83.2%"></span></span><span class="pp-bar-value">4.16</span>
+</div>
+<div class="pp-bar" aria-hidden="true">
+<span class="pp-bar-label">Moderation effectiveness</span><span class="pp-bar-track"><span class="pp-bar-fill" style="width:79.8%"></span></span><span class="pp-bar-value">3.99</span>
+</div>
+</div>
+<p class="pp-chart-note">Across all explanation methods. Moderation effectiveness was slightly lower than the rest, but not significantly.</p></figure>
 
-<p><strong>Task.</strong> Each participant reviewed six Telegram replies from the test set, two per class: one “easy” (explicit threat markers, unanimous annotator agreement) and one “hard” (implicit, sarcastic, or context-dependent language). For every message they viewed the prediction and examined all three explanation methods. The message order was fixed.</p>
+</div>
+</div>
 
-<p><strong>Participants.</strong> 31 people (15 female, 16 male) aged 18 to 44. Thirteen had prior moderation experience, including two professional moderators, and 81.2% had never used an explainable AI tool.</p>
-
-<p><strong>Procedure.</strong> About 30 minutes: an onboarding demo with a neutral example and a content warning (5 minutes), the six messages (10 to 15 minutes), and a survey with open-ended feedback (10 minutes).</p>
-
-<p><strong>Measures.</strong> Interaction time per message; 1 to 5 ratings of trust in the model, perceived explainability, and moderation effectiveness; a 19-item usability assessment; and open-ended comments. After cleaning (fewer than 4% of trials dropped), the data covered 558 explanation interactions and 186 timed tasks.</p>
-
-<figure>
-
-  <picture>
-    
-
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/explaining-an-ai-moderator/fig3-ratings.png" class="img-fluid rounded z-depth-1" width="auto" height="auto" alt="Bar chart of mean Likert ratings from 1 to 5: usability 4.27, trust 4.25, explainability 4.16, and moderation 3.99, each with error bars." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
-
-  </picture>
-
-</figure>
-
-<div class="caption">Mean ratings across all explanation methods: usability 4.27, trust 4.25, explainability 4.16, and confidence in moderation decisions 3.99 (error bars show standard deviation). Figure from the paper.</div>
-
-<h2 id="what-do-we-learn">What do we learn?</h2>
-
-<h3 id="1-clearer-explanations-went-with-more-trust">1. Clearer explanations went with more trust</h3>
-
-<p>Participants who found the explanations clearer also trusted the model more (Spearman ρ = 0.493, p = 0.005). Trust in turn correlated with perceived moderation effectiveness (ρ = 0.62, p &lt; 0.01), and so did explainability (ρ = 0.66, p &lt; 0.01). So even with a model that is 95.8% accurate, trust went hand in hand with understanding its output.</p>
-
-<figure>
-
-  <picture>
-    
-
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/explaining-an-ai-moderator/fig5-correlation.png" class="img-fluid rounded z-depth-1" width="auto" height="auto" alt="Four by four heatmap of Spearman correlations among usability, trust, explainability, and moderation. Off-diagonal values: usability-trust 0.38, usability-explain 0.57, usability-moderation 0.72, trust-explain 0.49, trust-moderation 0.62, explain-moderation 0.66." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
-
-  </picture>
-
-</figure>
-
-<div class="caption">Spearman correlations among the four ratings. Figure from the paper.</div>
-
-<p>Usability got the highest ratings (mean 4.27, SD 0.56) but correlated less with trust (ρ = 0.38, p &lt; 0.05) than clarity did. Comments said the hard part was interpreting the explanations, not using the controls. Usability helps, but it is not enough for trust. Education level was linked to usability satisfaction: 83% of PhD holders rated the system “Excellent” or “Best Imaginable”, while 50% of Bachelor’s degree holders rated it “Good” or “Fair” (χ²(6, N=31) = 20.99, p &lt; 0.05). We found no significant effects of gender, age, or prior AI/ML experience.</p>
-
-<h3 id="2-lime-was-the-favorite-attention-the-least-helpful">2. LIME was the favorite, attention the least helpful</h3>
-
-<p>18 of 31 participants (58%) preferred Method 2 (LIME) for its color-coded highlights and ranked word importance. P23: “Method 2 was the most helpful, as it clearly separated the words that were important for the label given.” The catch was speed. P10: “Faster XAI method 2 implementation would help [for a] real-world use case.”</p>
-
-<p>Method 3 (attention) drew the most criticism for confusing scores and emphasis on uninformative tokens. P19 noted that it “was often giving higher attention to special tokens like inverted commas”. Many participants were also confused when different methods highlighted different words for the same message, and a few suggested combining methods. P13 thought combining Methods 2 and 3 “would be easier for general people to interpret”.</p>
-
-<h3 id="3-messages-that-looked-severe-got-a-second-look">3. Messages that looked severe got a second look</h3>
-
-<p>Hard messages usually took longer: the easy No Threat message took 112.5 s on average and its hard counterpart 160.3 s. The exception was the judicial threat: the easy one took the longest of all six (183.2 s), longer than the hard one (147.6 s). When content looks clearly severe, people may spend extra time checking the AI’s output before accepting it.</p>
-
-<figure>
-
-  <picture>
-    
-
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/explaining-an-ai-moderator/fig2-interaction-time.png" class="img-fluid rounded z-depth-1" width="auto" height="auto" alt="Bar chart of mean interaction time for the six messages: No-Threat easy 112.5 s, No-Threat hard 160.3 s, Judicial-Threat easy 183.2 s, Judicial-Threat hard 147.6 s, Non-Judicial-Threat easy 148.3 s, Non-Judicial-Threat hard 166.2 s, with significance brackets between pairs." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
-
-  </picture>
-
-</figure>
-
-<div class="caption">Mean interaction time for each of the six messages, which includes reviewing the prediction and all three explanations. Figure from the paper.</div>
+<details class="pp-more"><summary>See the paper's time and correlation charts</summary><div class="pp-more-body">
+<div class="pp-figrow">
+<figure><img src="/assets/img/blog/explaining-an-ai-moderator/fig2-interaction-time.png" alt="Bar chart of mean interaction time for the six messages: No-Threat easy 112.5 s, No-Threat hard 160.3 s, Judicial-Threat easy 183.2 s, Judicial-Threat hard 147.6 s, Non-Judicial-Threat easy 148.3 s, Non-Judicial-Threat hard 166.2 s, with significance brackets between pairs." loading="lazy"><figcaption>Mean interaction time for each of the six messages.</figcaption></figure>
+<figure><img src="/assets/img/blog/explaining-an-ai-moderator/fig5-correlation.png" alt="Four by four heatmap of Spearman correlations among usability, trust, explainability, and moderation. Off-diagonal values: usability-trust 0.38, usability-explain 0.57, usability-moderation 0.72, trust-explain 0.49, trust-moderation 0.62, explain-moderation 0.66." loading="lazy"><figcaption>Spearman correlations among the four ratings.</figcaption></figure>
+</div>
+</div></details>
 
 <h2 id="design-implications">Design implications</h2>
 
-<ol>
-  <li>
-<strong>Prioritize simple, local visualizations.</strong> Highlight the words that matter and avoid visual clutter.</li>
-  <li>
-<strong>Treat latency as a first-class design constraint.</strong> The preferred method (LIME) was also slow to respond, and slow explanations lose value in fast-paced moderation.</li>
-  <li>
-<strong>Adopt hybrid explanation strategies.</strong> Combine word-level highlights with lightweight visual overviews.</li>
-  <li>
-<strong>Match explanation depth to risk.</strong> Offer a quick review mode for routine items and a deep review mode for critical or ambiguous ones.</li>
-</ol>
+<div class="pp-use">
+<div class="pp-use-card is-yes">
+<p class="pp-use-k">Do</p>
+<ul>
+<li>
+<b>Keep explanations simple and local.</b> Highlight the words that matter and avoid clutter.</li>
+<li>
+<b>Treat latency as a design constraint.</b> The favorite method was also the slow one.</li>
+</ul>
+</div>
+<div class="pp-use-card is-next">
+<p class="pp-use-k">Consider</p>
+<ul>
+<li>
+<b>Hybrid explanations:</b> word highlights plus a lightweight visual overview.</li>
+<li>
+<b>Depth matched to risk:</b> a quick review for routine items, a deep review for critical or ambiguous ones.</li>
+</ul>
+</div>
+<div class="pp-use-card is-no">
+<p class="pp-use-k">Avoid</p>
+<ul>
+<li>
+<b>Raw attention maps on their own.</b> Pair them with plain-language legends and token filtering.</li>
+<li>
+<b>Unexplained disagreement</b> between methods that highlight different words.</li>
+</ul>
+</div>
+</div>
 
 <h2 id="limitations">Limitations</h2>
 
-<p>The study had 31 participants and only two professional moderators, so the results may not hold for expert teams or large-scale operations. Message order and the mapping of method labels were fixed, which may have introduced order and framing effects. It was a single-session lab study, and LIME’s latency was noted by participants but not quantified. The training data came mostly from far-right channels, which may skew predictions and increase false positives for some ideological groups. Future work includes cohorts of more than 50 moderators across platforms, randomized designs, and field deployments.</p>
+<div class="pp-note"><p>The study had 31 participants and only two professional moderators, so the results may not hold for expert teams or large-scale operations. Message order and the mapping of method labels were fixed, which may have introduced order and framing effects. It was a single-session lab study, and LIME's latency was noted by participants but not quantified. The training data came mostly from far-right channels, which may skew predictions and increase false positives for some ideological groups. Future work includes cohorts of more than 50 moderators across platforms, randomized designs, and field deployments.</p></div>
 
 <h2 id="study-blueprint">Study blueprint</h2>
 
@@ -552,35 +798,45 @@ Kamalakkannan Ravi<sup>1</sup>, Hemant Surale<sup>2</sup>, Jiann-Shiun Yuan<sup>
 </ul></div>
 </div></details></div>
 
-<h2 id="publication">Publication</h2>
+<h2 id="cite-this-paper">Cite this paper</h2>
 
-<p>Kamalakkannan Ravi, Hemant Surale, and Jiann-Shiun Yuan. 2026. TRuST-M: Evaluating User Trust and Explainability in LLM-Based Web Moderation Systems. In <em>The Nineteenth ACM International Conference on Web Search and Data Mining (WSDM Companion ’26)</em>, Boise, ID, USA. ACM, 73-83. <a href="https://doi.org/10.1145/3779211.3793172" rel="external nofollow noopener" target="_blank">https://doi.org/10.1145/3779211.3793172</a>. Presented at the WEB&amp;GRAPH 2026 workshop.</p>
+<div class="pp-cite">
+<p>Kamalakkannan Ravi, Hemant Surale, and Jiann-Shiun Yuan. 2026. TRuST-M: Evaluating User Trust and Explainability in LLM-Based Web Moderation Systems. In <em>The Nineteenth ACM International Conference on Web Search and Data Mining (WSDM Companion '26)</em>, Boise, ID, USA. ACM, 73–83. <a href="https://doi.org/10.1145/3779211.3793172" rel="external nofollow noopener" target="_blank">https://doi.org/10.1145/3779211.3793172</a>. Presented at the WEB&amp;GRAPH 2026 workshop.</p>
+<details class="pp-bib"><summary>BibTeX</summary>
+<div class="pp-bib-body">
+<button type="button" class="pp-copy">Copy</button><pre><code>@inproceedings{ravi2026trustm,
+  title     = {TRuST-M: Evaluating User Trust and Explainability in LLM-Based Web Moderation Systems},
+  author    = {Ravi, Kamalakkannan and Surale, Hemant and Yuan, Jiann-Shiun},
+  booktitle = {Proceedings of the Nineteenth ACM International Conference on Web Search and Data Mining},
+  series    = {WSDM Companion '26},
+  location  = {Boise, ID, USA},
+  pages     = {73--83},
+  year      = {2026},
+  publisher = {ACM},
+  doi       = {10.1145/3779211.3793172}
+}</code></pre>
+</div>
+</details>
+</div>
+<script>
+(function () {
+  var btn = document.querySelector(".pp-copy");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var code = btn.parentNode.querySelector("code");
+    var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code.textContent).then(done, function () { selectText(code); });
+    } else { selectText(code); }
+  });
+  function selectText(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+})();
+</script>
 
-<h3 id="bibtex">BibTeX</h3>
-
-<div class="language-bibtex highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">ravi2026trustm</span><span class="p">,</span>
-  <span class="na">title</span>     <span class="p">=</span> <span class="s">{TRuST-M: Evaluating User Trust and Explainability in LLM-Based Web Moderation Systems}</span><span class="p">,</span>
-  <span class="na">author</span>    <span class="p">=</span> <span class="s">{Ravi, Kamalakkannan and Surale, Hemant and Yuan, Jiann-Shiun}</span><span class="p">,</span>
-  <span class="na">booktitle</span> <span class="p">=</span> <span class="s">{Proceedings of the Nineteenth ACM International Conference on Web Search and Data Mining}</span><span class="p">,</span>
-  <span class="na">series</span>    <span class="p">=</span> <span class="s">{WSDM Companion '26}</span><span class="p">,</span>
-  <span class="na">location</span>  <span class="p">=</span> <span class="s">{Boise, ID, USA}</span><span class="p">,</span>
-  <span class="na">pages</span>     <span class="p">=</span> <span class="s">{73--83}</span><span class="p">,</span>
-  <span class="na">year</span>      <span class="p">=</span> <span class="s">{2026}</span><span class="p">,</span>
-  <span class="na">publisher</span> <span class="p">=</span> <span class="s">{ACM}</span><span class="p">,</span>
-  <span class="na">doi</span>       <span class="p">=</span> <span class="s">{10.1145/3779211.3793172}</span>
-<span class="p">}</span>
-</code></pre></div></div>
-
-<h2 id="contact">Contact</h2>
-
-<p>Questions? Feel free to contact:</p>
-
-<ul>
-  <li>
-<strong>Kamalakkannan Ravi</strong>, University of Central Florida: Kamalakkannan.Ravi [at] ucf.edu</li>
-  <li>
-<strong>Hemant Bhaskar Surale</strong>, University of Waterloo: hemant.surale [at] gmail.com</li>
-</ul>
+<p class="pp-contact">Questions? Email Kamalakkannan Ravi at Kamalakkannan.Ravi [at] ucf.edu or Hemant Bhaskar Surale at hemant.surale [at] gmail.com.</p>
 
 <p class="caption">Figures from the paper are reproduced under its CC BY 4.0 license.</p>
 

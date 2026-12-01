@@ -12,16 +12,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Moving work across devices, apps, people, and time | Hemant  Surale, PhD</title>
-    <meta name="author" content="Hemant  Surale, PhD">
+    <title>Moving work across devices, apps, people, and time | Hemant Surale, PhD</title>
+    <meta name="author" content="Hemant Surale, PhD">
     <meta name="description" content="SurfaceFleet lets content, tools, and even unfinished actions travel between devices, applications, and collaborators, backed by a resilient distributed-systems log.">
     <meta name="keywords" content="hemant surale, academic-website, portfolio-website, modes, human computer interaction, waterloo, canada, meta reality labs, meta, research">
 
     <!-- OpenGraph -->
-    <meta property="og:site_name" content="Hemant  Surale, PhD">
+    <meta property="og:site_name" content="Hemant Surale, PhD">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Hemant  Surale, PhD | Moving work across devices, apps, people, and time">
-    <meta property="og:url" content="https://hemantsurale.github.io/blog/2020/moving-work-across-devices/">
+    <meta property="og:title" content="Hemant Surale, PhD | Moving work across devices, apps, people, and time">
+    <meta property="og:url" content="https://hemantsurale.ca/blog/2020/moving-work-across-devices/">
     <meta property="og:description" content="SurfaceFleet lets content, tools, and even unfinished actions travel between devices, applications, and collaborators, backed by a resilient distributed-systems log.">
     
     <meta property="og:locale" content="en">
@@ -53,10 +53,10 @@
 
     <!-- Styles -->
     
-    <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%91%93&lt;/text&gt;&lt;/svg&gt;">
+    <link rel="shortcut icon" href="/assets/img/favicon.png">
     
     <link rel="stylesheet" href="/assets/css/main.css">
-    <link rel="canonical" href="https://hemantsurale.github.io/blog/2020/moving-work-across-devices/">
+    <link rel="canonical" href="https://hemantsurale.ca/blog/2020/moving-work-across-devices/">
 
     <!-- Dark Mode -->
     
@@ -148,11 +148,6 @@
 .qp-fig .qp-guide { stroke: var(--global-text-color-light); stroke-width: 1; stroke-dasharray: 3 4; opacity: 0.7; }
 .qp-fig .qp-arrow { stroke: var(--global-text-color-light); stroke-width: 1.5; }
 .qp-fig .qp-head { fill: var(--global-text-color-light); }
-.qp-header { text-align: center; margin-bottom: 1.5rem; }
-pre.highlight { white-space: pre-wrap; word-break: break-word; }
-.qp-links { margin-top: 0.75rem; }
-.qp-links a.btn { color: var(--global-text-color); border: 1px solid var(--global-text-color); padding: 0.25rem 1rem; margin: 0.2rem; }
-.qp-links a.btn:hover { color: var(--global-theme-color); border-color: var(--global-theme-color); }
 
 </style>
 
@@ -180,58 +175,269 @@ pre.highlight { white-space: pre-wrap; word-break: break-word; }
     </p>
   </header>
 
-  <article class="post-content">
+  <article class="post-content pp-doc">
     
     <div id="markdown-content">
-      <div class="qp-header">
-Frederik Brudy<sup>†1,2</sup>, David Ledo<sup>†1,3</sup>, Michel Pahud<sup>1</sup>, Nathalie Henry Riche<sup>1</sup>, Christian Holz<sup>1,4</sup>, Anandghan Waghmare<sup>1,5</sup>, Hemant Bhaskar Surale<sup>1,6</sup>, Marcus Peinado<sup>1</sup>, Xiaokuan Zhang<sup>1,7</sup>, Shannon Joyner<sup>1,8</sup>, Badrish Chandramouli<sup>1</sup>, Umar Farooq Minhas<sup>1</sup>, Jonathan Goldstein<sup>1</sup>, William Buxton<sup>1</sup>, Ken Hinckley<sup>1</sup><br>
-<sup>1</sup>Microsoft Research, Redmond  ·  <sup>2</sup>University College London  ·  <sup>3</sup>University of Calgary  ·  <sup>4</sup>ETH Zürich  ·  <sup>5</sup>Georgia Institute of Technology  ·  <sup>6</sup>University of Waterloo  ·  <sup>7</sup>Ohio State University  ·  <sup>8</sup>Cornell University<br>
-<sup>†</sup>The first two authors contributed equally.<br>
-<em>Conference paper · UIST '20: ACM Symposium on User Interface Software and Technology, Virtual Event, USA</em>
-<div class="qp-links">
-<a href="/assets/pdf/Surfacefleet.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
-<a href="https://doi.org/10.1145/3379337.3415874" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">ACM DL</a>
-<a href="/publications/#brudy2020surfacefleet" class="btn btn-sm z-depth-0" role="button">Publication</a>
-<a href="#bibtex" class="btn btn-sm z-depth-0" role="button">BibTeX</a>
+      <section class="pp-hero">
+<p class="pp-eyebrow"><span class="pp-chip">Conference paper</span><span>UIST '20</span></p>
+<p class="pp-tldr">SurfaceFleet lets content, tools and even placeholders for content that does not exist yet move between devices, apps, people and time. Every change goes to a replayable cloud log, so moving to another device is a fail-over.</p>
+<p class="pp-byline"><b>Frederik Brudy, David Ledo, Michel Pahud, Nathalie Henry Riche, Christian Holz, Anandghan Waghmare, Hemant Bhaskar Surale, Marcus Peinado, Xiaokuan Zhang, Shannon Joyner, Badrish Chandramouli, Umar Farooq Minhas, Jonathan Goldstein, William Buxton, Ken Hinckley</b><br>Microsoft Research, Redmond; University College London; University of Calgary; ETH Zürich; Georgia Institute of Technology; University of Waterloo; Ohio State University; Cornell University (the first two authors contributed equally)<br>ACM Symposium on User Interface Software and Technology, Virtual Event, USA</p>
+<div class="pp-actions">
+<a class="pp-btn is-primary" href="/assets/pdf/Surfacefleet.pdf">PDF</a><a class="pp-btn" href="https://doi.org/10.1145/3379337.3415874" rel="external nofollow noopener" target="_blank">ACM DL</a><a class="pp-btn" href="/publications/#brudy2020surfacefleet">All publications</a><a class="pp-btn" href="#cite-this-paper">Cite</a>
+</div>
+<div class="pp-glance">
+<div>
+<span class="pp-v">4</span><span class="pp-l">cornerstones: device, application, user, time</span>
+</div>
+<div>
+<span class="pp-v">5</span><span class="pp-l">interaction mechanisms, from Portfolios to Containers</span>
+</div>
+<div>
+<span class="pp-v">~60 ms</span><span class="pp-l">latency for shared state data</span>
+</div>
+<div>
+<span class="pp-v">~15 ms</span><span class="pp-l">latency for transient data, which bypasses the log</span>
 </div>
 </div>
+<details class="pp-abstract"><summary>Read the paper's abstract</summary><p>Knowledge work increasingly spans multiple computing surfaces. Yet in status quo user experiences, content as well as tools, behaviors, and workflows are largely bound to the current device: running the current application, for the current user, and at the current moment in time. SurfaceFleet is a system and toolkit that uses resilient distributed programming techniques to explore cross-device interactions that are unbounded in these four dimensions of device, application, user, and time. As a reference implementation, we describe an interface built using Surface Fleet that employs lightweight, semi-transparent UI elements known as Applets. Applets appear always-on-top of the operating system, application windows, and (conceptually) above the device itself. But all connections and synchronized data are virtualized and made resilient through the cloud. For example, a sharing Applet known as a Portfolio allows a user to drag and drop unbound Interaction Promises into a document. Such promises can then be fulfilled with content asynchronously, at a later time (or multiple times), from another device, and by the same or a different user.</p></details>
+</section>
 
-<figure>
+<nav class="pp-jump" aria-label="On this page"><a href="#see-it-work">See it work</a><a href="#how-it-works">How it works</a><a href="#what-the-system-shows">What it shows</a><a href="#what-this-means">What this means</a><a href="#limitations">Limitations</a><a href="#cite-this-paper">Cite</a></nav>
+<script>
+(function () {
+  var nav = document.querySelector(".pp-jump");
+  if (!nav || !("IntersectionObserver" in window)) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
+  var byId = {};
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute("href").slice(1));
+    if (el) byId[el.id] = { a: a, el: el };
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (l) { l.classList.remove("is-on"); });
+      var hit = byId[e.target.id];
+      if (hit) {
+        hit.a.classList.add("is-on");
+        nav.scrollLeft = Math.max(0, hit.a.offsetLeft - 24);
+      }
+    });
+  }, { rootMargin: "-130px 0px -65% 0px" });
+  Object.keys(byId).forEach(function (id) { io.observe(byId[id].el); });
+})();
+</script>
 
-  <picture>
-    
+<h2 id="see-it-work">See it work</h2>
 
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/moving-work-across-devices/fig1-teaser.png" class="img-fluid rounded z-depth-1" width="auto" height="auto" alt="Illustration of a tablet with floating semi-transparent Applets, including image cards, a color picker, and a red and blue Portfolio case, connected by lines to a desktop monitor, a laptop, and a document page. Labels read Applets, Portfolios, and Promises." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+<p class="pp-lede">The things we work with, such as a clipboard, a colour picker or a photo we still need, are usually tied to one device, one app, one person and the present moment. SurfaceFleet is a working Windows system that loosens all four ties at once, through a few small floating Applets.</p>
 
-  </picture>
+<div class="pp-demo" id="sfl">
+<style>
+#sfl .s-dev { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2; }
+#sfl .s-dev.is-on { stroke: var(--global-theme-color); stroke-width: 3; }
+#sfl .s-stand { stroke: var(--global-text-color); stroke-width: 2; stroke-linecap: round; fill: none; }
+#sfl .s-lab { font-size: 13px; font-weight: 600; text-anchor: middle; }
+#sfl .s-sub { font-size: 12px; fill: var(--pp-muted); text-anchor: middle; }
+#sfl .s-logk { font-size: 13px; font-weight: 600; fill: var(--global-theme-color); }
+#sfl .s-ent { fill: var(--global-bg-color); stroke: var(--global-theme-color); stroke-width: 1.5; }
+#sfl .s-ent.is-new { fill: color-mix(in srgb, var(--global-theme-color) 22%, var(--global-bg-color)); }
+#sfl .s-ent.is-replay { stroke: var(--pp-good); stroke-width: 3; }
+#sfl .s-entt { font-size: 12px; text-anchor: middle; }
+#sfl .s-rail { stroke: var(--global-divider-color); stroke-width: 1.5; stroke-dasharray: 4 4; }
+#sfl .s-pf { fill: var(--global-theme-color); }
+#sfl .s-pfh { fill: none; stroke: var(--global-theme-color); stroke-width: 2; }
+#sfl .s-card, #sfl .s-page { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 1.3; }
+#sfl .s-line { stroke: var(--pp-muted); stroke-width: 1.5; }
+#sfl .s-mtn { fill: var(--pp-good); }
+#sfl .s-ph { fill: none; stroke: var(--global-theme-color); stroke-width: 1.5; stroke-dasharray: 3 2; }
+#sfl .s-q { font-size: 12px; font-weight: 700; fill: var(--global-theme-color); text-anchor: middle; }
+#sfl .s-flash { fill: none; stroke: var(--pp-good); stroke-width: 3; }
+#sfl .s-ptr { stroke: var(--global-bg-color); stroke-width: 1; }
+#sfl .s-ptr.p1 { fill: var(--pp-mode); }
+#sfl .s-ptr.p2 { fill: var(--global-theme-color); }
+#sfl .s-chips { display: flex; flex-wrap: wrap; gap: 0.25rem; justify-content: flex-end; margin-top: 0.35rem; }
+#sfl .s-chip { font-size: 0.72rem; padding: 0.05rem 0.45rem; border-radius: 999px; border: 1px solid var(--global-divider-color); color: var(--pp-muted); }
+#sfl .s-chip.is-on { background: var(--global-theme-color); border-color: var(--global-theme-color); color: #fff; }
+#sfl .pp-cost b { color: var(--global-theme-color); }
+#sfl .pp-demo-stage { max-height: 340px; }
+#sfl .s-logs { font-size: 12px; fill: var(--pp-muted); }
+#sfl .s-nav { display: flex; gap: 0.35rem; justify-content: flex-end; flex-wrap: wrap; }
+@media (max-width: 576px) { #sfl .s-chips, #sfl .s-nav { justify-content: flex-start; } }
+</style>
+<svg class="pp-demo-stage" viewbox="0 4 360 190" role="img" aria-label="Four devices in a row: Alice's tablet on the train, Alice's desktop in the office, John's tablet on site, and a large display in a meeting room. Below them, a cloud log gains one entry per change to shared state. Items such as a Portfolio, a Container of photos, an empty image placeholder and the photo that fills it travel from one device through the log to another.">
+<g id="sfl-devs"></g>
+<line class="s-rail" x1="10" y1="175" x2="350" y2="175"></line>
+<text class="s-logk" x="10" y="155">cloud log</text><text class="s-logs" x="78" y="155">one entry per change to shared state</text>
+<g id="sfl-log"></g>
+<g id="sfl-items"></g>
+<g id="sfl-mover"></g>
+</svg>
+<div class="pp-demo-readout">
+<div>
+<span class="pp-k" id="sfl-k">Step 1</span><p class="pp-how" id="sfl-how"></p>
+</div>
+<div class="pp-cost">
+<span class="pp-k">Mechanism</span><b id="sfl-mech"></b><div class="s-chips" id="sfl-chips">
+<span class="s-chip">Device</span><span class="s-chip">Application</span><span class="s-chip">User</span><span class="s-chip">Time</span>
+</div>
+<div class="s-nav">
+<button type="button" class="pp-demo-play" id="sfl-back">Back</button><button type="button" class="pp-demo-play" id="sfl-play">Pause</button><button type="button" class="pp-demo-play" id="sfl-next">Next</button>
+</div>
+</div>
+</div>
+</div>
+<p class="pp-demo-note">A step-through of the usage scenario in the paper (S1 to S4, Figure 2). Devices, items and timing are illustrative; which of the four cornerstones each step crosses is our reading of the scenario.</p>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("sfl");
+  if (!root) return;
+  function el(tag, cls, par, a) {
+    var e = document.createElementNS(NS, tag), n;
+    if (cls) e.setAttribute("class", cls);
+    for (n in a) if (a.hasOwnProperty(n)) e.setAttribute(n, a[n]);
+    if (par) par.appendChild(e);
+    return e;
+  }
+  var DEV = [
+    { r: [8, 34, 76, 50, 7], c: 46, l: "Tablet", s: "Alice, train" },
+    { r: [94, 20, 96, 62, 4], c: 142, l: "Desktop", s: "Alice, office", stand: [142, 82, 92] },
+    { r: [204, 24, 42, 62, 6], c: 225, l: "Tablet", s: "John, on site" },
+    { r: [258, 12, 94, 70, 3], c: 305, l: "Large display", s: "meeting room", stand: [305, 82, 92] }
+  ];
+  var devs = document.getElementById("sfl-devs"), devR = [];
+  DEV.forEach(function (d) {
+    devR.push(el("rect", "s-dev", devs, { x: d.r[0], y: d.r[1], width: d.r[2], height: d.r[3], rx: d.r[4] }));
+    if (d.stand) el("path", "s-stand", devs, { d: "M" + d.stand[0] + "," + d.stand[1] + " V" + d.stand[2] + " M" + (d.stand[0] - 16) + "," + d.stand[2] + " H" + (d.stand[0] + 16) });
+    el("text", "s-lab", devs, { x: d.c, y: 110 }).textContent = d.l;
+    el("text", "s-sub", devs, { x: d.c, y: 125 }).textContent = d.s;
+  });
+  function shape(kind, par) {
+    var g = el("g", null, par, {});
+    if (kind === "pf") { el("path", "s-pfh", g, { d: "M-4,-7 V-10 H4 V-7" }); el("rect", "s-pf", g, { x: -11, y: -7, width: 22, height: 15, rx: 3 }); }
+    else if (kind === "cont") { [-16, 0, 16].forEach(function (a) { el("rect", "s-card", g, { x: -6, y: -9, width: 12, height: 16, rx: 1.5, transform: "rotate(" + a + " 0 8)" }); }); }
+    else if (kind === "photo") { el("rect", "s-card", g, { x: -11, y: -8, width: 22, height: 16, rx: 1.5 }); el("path", "s-mtn", g, { d: "M-9,6 L-3,-2 L1,3 L4,0 L9,6 Z" }); }
+    else if (kind === "ph") { el("rect", "s-ph", g, { x: -11, y: -8, width: 22, height: 16, rx: 1.5 }); el("text", "s-q", g, { x: 0, y: 4 }).textContent = "?"; }
+    else if (kind === "snap") { el("rect", "s-page", g, { x: -4, y: -12, width: 15, height: 19 }); el("rect", "s-page", g, { x: -10, y: -8, width: 15, height: 19 }); el("path", "s-line", g, { d: "M-7,-3 H2 M-7,1 H2 M-7,5 H0" }); }
+    else if (kind === "page") { el("rect", "s-page", g, { x: -17, y: -21, width: 34, height: 42 }); el("path", "s-line", g, { d: "M-12,-15 H12 M-12,10 H12 M-12,15 H6" }); }
+    else if (kind === "ptr") { el("path", "s-ptr p1", g, { d: "M-14,-10 L-14,4 L-10,0 L-7,6 L-5,5 L-8,-1 L-3,-1 Z" }); el("path", "s-ptr p2", g, { d: "M8,-2 L8,12 L12,8 L15,14 L17,13 L14,7 L19,7 Z" }); }
+    else if (kind === "flash") { el("circle", "s-flash", g, { r: 20 }); }
+    return g;
+  }
+  var items = document.getElementById("sfl-items"), I = {};
+  function item(name, kind, x, y) { var g = shape(kind, items); g.setAttribute("transform", "translate(" + x + "," + y + ")"); I[name] = g; }
+  var PF = [[68, 50], [177, 38], [229, 43], [334, 30]], CT = [[28, 62], [110, 54]], WP = [148, 46], JP = [222, 62];
+  item("pf0", "pf", PF[0][0], PF[0][1]); item("pf1", "pf", PF[1][0], PF[1][1]); item("pf2", "pf", PF[2][0], PF[2][1]); item("pf3", "pf", PF[3][0], PF[3][1]);
+  item("cont0", "cont", 28, 62); item("cont1", "cont", 110, 54);
+  item("page", "page", 148, 52); item("wph", "ph", 148, 46); item("wphoto", "photo", 148, 46);
+  item("jph", "ph", 222, 62); item("jphoto", "photo", 222, 62); item("flash", "flash", 225, 58);
+  item("dpage", "page", 290, 47); item("ptr", "ptr", 290, 47); item("dsnap", "snap", 334, 62);
+  var ENT = ["Portfolio", "Container", "Promise P", "P = photo", "Snapshots"], logG = document.getElementById("sfl-log"), ents = [];
+  ENT.forEach(function (t, i) {
+    var g = el("g", null, logG, {});
+    ents.push({ g: g, r: el("rect", "s-ent", g, { x: 10 + i * 68, y: 164, width: 62, height: 22, rx: 4 }) });
+    el("text", "s-entt", g, { x: 41 + i * 68, y: 179 }).textContent = t;
+  });
+  function ent(i) { return [41 + i * 68, 175]; }
+  var mover = document.getElementById("sfl-mover"), MK = {};
+  ["pf", "cont", "ph", "photo", "snap"].forEach(function (k) { MK[k] = shape(k, mover); });
+  var STEPS = [
+    { k: "S1 · create a Portfolio", mech: "Portfolio", cs: [0], on: [1, 0], n: 1, add: "mid", mv: ["pf", PF[1], ent(0), PF[0]],
+      t: "Alice opens the SurfaceFleet taskbar and creates a Portfolio, an Applet that passes content across devices. It floats above every window, and her other devices can open it." },
+    { k: "S2 · on the train", mech: "Container", cs: [0], on: [0], n: 2, add: "end", mv: ["cont", CT[0], PF[0], ent(1)],
+      t: "On the train, Alice creates a Container on her tablet, drags the site photos she wants into it, and drags the Container into her Portfolio. The change goes to the cloud log." },
+    { k: "S2 · later, in the office", mech: "Container via Portfolio", cs: [0, 3], on: [1], n: 2, replay: [0, 1], mv: ["cont", ent(1), CT[1]],
+      t: "Later, Alice opens the Portfolio on her office desktop. The desktop replays the log, and the Container with the photos from her tablet is there." },
+    { k: "S3 · create a Promise", mech: "Interaction Promise", cs: [1, 2, 3], on: [1, 2], n: 3, add: "mid", mv: ["ph", WP, ent(2), JP],
+      t: "Alice has no photo of the new entrance. She drags an empty image placeholder into her Word document and shares it with John, on site, through a Portfolio." },
+    { k: "S3 · that afternoon", mech: "Interaction Promise", cs: [0, 2, 3], on: [2], n: 4, add: "end", mv: ["photo", JP, ent(3)],
+      t: "That afternoon, John takes a photo of the new entrance with his tablet's camera to fill the placeholder, and it goes back through the Portfolio." },
+    { k: "S3 · the Promise is fulfilled", mech: "Interaction Promise", cs: [1, 3], on: [1], n: 4, replay: [2, 3], mv: ["photo", ent(3), WP],
+      t: "When Alice retrieves the image from the Portfolio, her document updates: SurfaceFleet finds the placeholder's ID in the Word document and replaces it." },
+    { k: "S4 · meeting room", mech: "Tools", cs: [0, 1], on: [3], n: 5, add: "end", mv: ["snap", [334, 62], ent(4)],
+      t: "Two colleagues pass their mouse pointers to the large display through a Portfolio and tele-point at the report. Alice extracts the page, annotates it, extracts it again and drags both snapshots into a shared Portfolio." }
+  ];
+  var DUR = 7000, M0 = 400, M1 = 2600, k = 0;
+  function at(pts, u) {
+    var n = pts.length - 1, f = Math.min(n - 1e-6, u * n), i = Math.floor(f), r = f - i;
+    return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * r, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * r];
+  }
+  function show(name, on) { I[name].style.display = on ? "" : "none"; }
+  function draw(p) {
+    var st = STEPS[k], m = st.mv, e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, done = p >= 1;
+    devR.forEach(function (r, i) { r.setAttribute("class", "s-dev" + (st.on.indexOf(i) >= 0 ? " is-on" : "")); });
+    ents.forEach(function (o, i) {
+      var isNew = i === st.n - 1 && st.add, vis = i < st.n - 1 || (i === st.n - 1 && (!st.add || (st.add === "mid" ? e >= 0.5 : done)));
+      o.g.style.display = vis ? "" : "none";
+      var rp = st.replay && i >= st.replay[0] && i <= st.replay[1] && p > 0;
+      o.r.setAttribute("class", "s-ent" + (rp ? " is-replay" : isNew ? " is-new" : ""));
+    });
+    show("pf0", k > 0 || done); show("pf1", true); show("pf2", k > 3 || (k === 3 && done)); show("pf3", k === 6);
+    show("cont0", k === 1 && p < 0.04); show("cont1", k > 2 || (k === 2 && done));
+    show("page", k >= 2); show("wph", (k === 3 && p > 0) || k === 4 || (k === 5 && !done)); show("wphoto", (k === 5 && done) || k === 6);
+    show("jph", (k === 3 && done) || (k === 4 && p === 0)); show("jphoto", (k === 4 && p > 0) || k === 5 || k === 6);
+    show("flash", k === 4 && p > 0 && p < 0.25); show("dpage", k === 6); show("ptr", k === 6); show("dsnap", k === 6 && p < 0.04);
+    I.ptr.setAttribute("transform", "translate(" + (290 + 10 * Math.sin(p * 6.3)).toFixed(1) + "," + (47 + 8 * Math.cos(p * 4.2)).toFixed(1) + ")");
+    for (var key in MK) if (MK.hasOwnProperty(key)) MK[key].style.display = "none";
+    if (p > 0.04 && !done) {
+      var pts = m.slice(1), xy = at(pts, e);
+      MK[m[0]].style.display = "";
+      MK[m[0]].setAttribute("transform", "translate(" + xy[0].toFixed(1) + "," + xy[1].toFixed(1) + ")");
+    }
+  }
+  function setText() {
+    var st = STEPS[k];
+    document.getElementById("sfl-k").textContent = "Step " + (k + 1) + " of " + STEPS.length + " · " + st.k;
+    document.getElementById("sfl-how").textContent = st.t;
+    document.getElementById("sfl-mech").textContent = st.mech;
+    Array.prototype.forEach.call(root.querySelectorAll(".s-chip"), function (c, i) {
+      c.className = "s-chip" + (st.cs.indexOf(i) >= 0 ? " is-on" : "");
+    });
+  }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playing = !reduce, visible = true, tStep = 0, last = null, raf = null;
+  var playBtn = document.getElementById("sfl-play");
+  function prog() { return Math.max(0, Math.min(1, (tStep - M0) / (M1 - M0))); }
+  function loop(now) {
+    tStep += last === null ? 0 : now - last; last = now;
+    if (playing && tStep >= DUR) go(k + 1, false);
+    draw(prog());
+    if (playing || tStep < M1) raf = requestAnimationFrame(loop); else { raf = null; last = null; }
+  }
+  function kick() { if (raf === null && visible) { last = null; raf = requestAnimationFrame(loop); } }
+  function halt() { if (raf !== null) { cancelAnimationFrame(raf); raf = null; last = null; } }
+  function go(n, user) {
+    k = (n + STEPS.length) % STEPS.length; tStep = reduce ? M1 : 0;
+    if (user) { playing = false; playBtn.textContent = "Play"; }
+    setText(); draw(prog()); kick();
+  }
+  document.getElementById("sfl-back").addEventListener("click", function () { go(k - 1, true); });
+  document.getElementById("sfl-next").addEventListener("click", function () { go(k + 1, true); });
+  playBtn.addEventListener("click", function () {
+    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
+    if (playing) kick();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) kick(); else halt(); }).observe(root);
+  }
+  if (reduce) playBtn.textContent = "Play";
+  go(0, false);
+})();
+</script>
 
-</figure>
+<p>The scenario follows Alice, an architect writing a report on a building under construction at a far-flung site. SurfaceFleet was built at Microsoft Research, led by Frederik Brudy and David Ledo.</p>
 
-<div class="caption">SurfaceFleet unbinds UI elements from the device, the application, the user, and time. Applets unbind controls from applications, Portfolios unbind content and tools from devices and people, and Promises unbind actions from time. Figure from the paper.</div>
+<details class="pp-more"><summary>See the paper's storyboard and overview (Figures 1 and 2)</summary><div class="pp-more-body">
+<div class="pp-figrow">
+<figure><img src="/assets/img/blog/moving-work-across-devices/fig2-usage-scenario.png" alt="Four-row illustrated storyboard: S1, main interface and Portfolio creation from the SurfaceFleet taskbar; S2, dragging images on a tablet into a Container in a Portfolio that syncs to a desktop; S3, Alice drags an empty image Applet into Word and shares it, John takes a photo to fulfill it, and her document auto-updates; S4, colleagues share telepointers on a large display and extract copies of a page." loading="lazy"><figcaption>The usage scenario, spanning devices, applications, users and time with Portfolios, Containers, Interaction Promises and Tools.</figcaption></figure>
+<figure><img src="/assets/img/blog/moving-work-across-devices/fig1-teaser.png" alt="Illustration of a tablet with floating semi-transparent Applets, including image cards, a color picker, and a red and blue Portfolio case, connected by lines to a desktop monitor, a laptop, and a document page. Labels read Applets, Portfolios, and Promises." loading="lazy"><figcaption>Applets unbind controls from applications, Portfolios unbind content and tools from devices and people, and Promises unbind actions from time.</figcaption></figure>
+</div>
+</div></details>
 
-<h2 id="quick-facts">Quick facts</h2>
+<h2 id="how-it-works">How it works</h2>
 
-<p>The things we work with, such as a clipboard, a color picker, or a photo we still need, are usually tied to one device, one app, one person, and the present moment. SurfaceFleet, led by Frederik Brudy (University College London) and David Ledo (University of Calgary) at Microsoft Research, is a working Windows system that loosens all four ties at once. Overall, our work contributes:</p>
-
-<ol>
-  <li>
-<strong>A framing of mobility</strong> as transitions in “place” along four cornerstones of unboundedness: device, application, user, and time.</li>
-  <li>
-<strong>The SurfaceFleet system</strong>, built on a resilient distributed-systems foundation (Ambrosia) that logs every change to shared state, so moving to another device becomes a cross-device fail-over.</li>
-  <li>
-<strong>A preliminary toolkit</strong> for writing SurfaceFleet applications in C# without deep prior expertise in distributed systems.</li>
-  <li>
-<strong>Interaction techniques</strong>, explored as technology probes: Applets, Portfolios, Interaction Promises, Tools, Media Primitives, and Containers.</li>
-</ol>
-
-<h2 id="abstract">Abstract</h2>
-
-<p>Knowledge work increasingly spans multiple computing surfaces. Yet in status quo user experiences, content as well as tools, behaviors, and workflows are largely bound to the current device: running the current application, for the current user, and at the current moment in time. SurfaceFleet is a system and toolkit that uses resilient distributed programming techniques to explore cross-device interactions that are unbounded in these four dimensions of device, application, user, and time. As a reference implementation, we describe an interface built using Surface Fleet that employs lightweight, semi-transparent UI elements known as Applets. Applets appear always-on-top of the operating system, application windows, and (conceptually) above the device itself. But all connections and synchronized data are virtualized and made resilient through the cloud. For example, a sharing Applet known as a Portfolio allows a user to drag and drop unbound Interaction Promises into a document. Such promises can then be fulfilled with content asynchronously, at a later time (or multiple times), from another device, and by the same or a different user.</p>
-
-<h2 id="the-idea-unbind-the-action-not-just-the-file">The idea: unbind the action, not just the file</h2>
-
-<p>Services like Dropbox, OneDrive, and Google Drive synchronize whole files and folders, and Slack and Teams share inside their own app. SurfaceFleet works at a finer grain: single pieces of content, tools, and inputs. Every change to shared state is written to a durable, replayable log in the cloud, so any device in a group (a <em>federation</em>) can catch up by replaying it, right away or later. That one mechanism lets a single drag and drop cross all four boundaries.</p>
+<p>Services like Dropbox, OneDrive and Google Drive sync whole files and folders, and Slack and Teams share inside their own app. SurfaceFleet works at a finer grain: single pieces of content, tools and inputs. Every change to shared state is written to a durable, replayable log in the cloud, so any device in a group (a <em>federation</em>) can catch up by replaying it, right away or later.</p>
 
 <div class="qp-fig">
 <svg viewbox="0 0 440 380" role="img" aria-label="Sequence diagram of one Interaction Promise. Alice, on her desktop in Word, drags an empty image Applet into her document, creating promise P, then drops P into a shared Portfolio; both steps are written to the cloud log. Later, John's device on site replays the log and P appears in the Portfolio. John snaps a photo to fulfill P, which is written to the log. Alice's desktop replays the log and the Word placeholder updates by its ID.">
@@ -324,7 +530,7 @@ Frederik Brudy<sup>†1,2</sup>, David Ledo<sup>†1,3</sup>, Michel Pahud<sup>1
   <text class="qp-small" x="145" y="360" text-anchor="middle">so switching devices is a fail-over</text>
 </svg>
 </div>
-<div class="caption">One Interaction Promise from creation to fulfillment, crossing an application (Word), a second device and user (John, on site), and time (it is filled later). Each step is one change to shared state; the other device catches up by replaying the log. The layer view shows where an Applet sits on a device and where its state lives.</div>
+<div class="caption">One Interaction Promise from creation to fulfillment, crossing an application (Word), a second device and user (John, on site), and time (it is filled later). The layer view shows where an Applet sits on a device and where its state lives.</div>
 
 <p>Each of the four cornerstones maps to one part of the design:</p>
 
@@ -332,158 +538,178 @@ Frederik Brudy<sup>†1,2</sup>, David Ledo<sup>†1,3</sup>, Michel Pahud<sup>1
   <li>
 <strong>Device:</strong> each client keeps a local copy of shared state, and a device that joins replays the log. Moving activity to another machine is a special case of fail-over.</li>
   <li>
-<strong>Application:</strong> Applets are independent programs that float above the window manager. They reach unmodified programs through drag and drop, the system clipboard, and COM plugins, rather than living inside a browser or one sharing app.</li>
+<strong>Application:</strong> Applets are independent programs that float above the window manager. They reach unmodified programs through drag and drop, the system clipboard and COM plugins.</li>
   <li>
 <strong>User:</strong> the Portfolio that carries your own work between devices also passes it to a collaborator. Individual tools are collaborative tools, and vice versa.</li>
   <li>
 <strong>Time:</strong> an Interaction Promise is a placeholder for content that does not exist yet. It can be fulfilled later, and more than once.</li>
 </ul>
 
-<h2 id="system-and-toolkit">System and toolkit</h2>
+<details class="pp-more"><summary>Inside the system and toolkit</summary><div class="pp-more-body">
+<p><b>Platform.</b> SurfaceFleet runs on Windows and is written in C# with the .NET Framework and Windows Presentation Foundation (WPF).</p>
+<p><b>Shared state.</b> We built a custom infrastructure on top of Ambrosia, an open-source system that captures state changes in a deterministically replayable log, persisted through Azure. Ambrosia uses CRA, which virtualizes connections between devices, so the system is robust to IP address changes. Clients in a federation reach the shared state through a federation-specific connection string.</p>
+<p><b>Programming model.</b> Developers tag a property as <code>[Synchronizable]</code> and subscribe to <code>ModelUpdated</code> events for remote changes. They write no extra logic for distributed failure cases. The toolkit handles basic types, images, colours, lists and dictionaries, and developers can add their own classes with a C# <code>DataContract</code>.</p>
+<p><b>Working with existing apps.</b> Dragging an image Applet puts three formats on the drag: a file path to a copy of the image, a bitmap in several formats for unmodified programs, and an internal ID for SurfaceFleet components. Plugins use COM to integrate with Word, Illustrator, Photoshop and PowerPoint. In Word, a Promise is an invisible bookmark with a unique ID around a placeholder image; on fulfillment, SurfaceFleet finds the ID and replaces the content.</p>
+<p><b>Trust.</b> Clients must run an organizationally approved operating system image. Windows device attestation through the CPU's Trusted Platform Module (TPM) checks this before a device receives the key to a federation's shared state.</p>
+<div class="pp-figrow" style="grid-template-columns: minmax(0, 1fr)">
+<figure><img src="/assets/img/blog/moving-work-across-devices/fig5-architecture.png" alt="Layered architecture diagram. Top: Applets such as Portfolios, Tools, and Media primitives. Below: cross-application features (access through WPF, Win32, and COM APIs, multiple formats in the system clipboard, SurfaceFleet plugins) connecting to Word, Illustrator, PowerPoint, and others. Middle: client devices. Bottom: API and tools (Synchronizeable tagging, data contracts, property change notification, state data at about 60 ms latency and transient data at about 15 ms), over Ambrosia, CRA, and Azure." loading="lazy"><figcaption>The system, toolkit and underlying components. State data has a latency of about 60 ms; transient data bypasses the log at about 15 ms.</figcaption></figure>
+</div>
+</div></details>
 
-<p><strong>Platform.</strong> SurfaceFleet runs on Windows and is written in C# with the .NET Framework and Windows Presentation Foundation (WPF).</p>
-
-<p><strong>Shared state.</strong> We built a custom infrastructure on top of Ambrosia, an open-source system that captures state changes in a deterministically replayable log, persisted through Azure. Ambrosia uses CRA, which virtualizes connections between devices, so the system is robust to IP address changes. Clients in a federation reach the shared state through a federation-specific connection string.</p>
-
-<p><strong>Programming model.</strong> Developers tag a property as <code class="language-plaintext highlighter-rouge">[Synchronizable]</code> and subscribe to <code class="language-plaintext highlighter-rouge">ModelUpdated</code> events for remote changes. They write no extra logic for distributed failure cases. The toolkit handles basic types, images, colors, lists, and dictionaries, and developers can add their own classes with a C# <code class="language-plaintext highlighter-rouge">DataContract</code>.</p>
-
-<p><strong>Working with existing apps.</strong> Dragging an image Applet puts three formats on the drag: a file path to a copy of the image, a bitmap in several formats for unmodified programs, and an internal ID for SurfaceFleet components. Plugins use COM to integrate with Word, Illustrator, Photoshop, and PowerPoint. In Word, a Promise is an invisible bookmark with a unique ID around a placeholder image; on fulfillment, SurfaceFleet finds the ID and replaces the content.</p>
-
-<p><strong>Trust.</strong> Clients must run an organizationally approved operating system image. Windows device attestation through the CPU’s Trusted Platform Module (TPM) checks this before a device receives the key to a federation’s shared state.</p>
-
-<figure>
-
-  <picture>
-    
-
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/moving-work-across-devices/fig5-architecture.png" class="img-fluid rounded z-depth-1" width="auto" height="auto" alt="Layered architecture diagram. Top: Applets such as Portfolios, Tools, and Media primitives. Below: cross-application features (access through WPF, Win32, and COM APIs, multiple formats in the system clipboard, SurfaceFleet plugins) connecting to Word, Illustrator, PowerPoint, and others. Middle: client devices. Bottom: API and tools (Synchronizeable tagging, data contracts, property change notification, state data at about 60 ms latency and transient data at about 15 ms), over Ambrosia, CRA, and Azure." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
-
-  </picture>
-
-</figure>
-
-<div class="caption">The system, toolkit, and underlying technical components. The figure lists a latency of about 60 ms for state data and about 15 ms for transient data, which bypasses the log. Figure from the paper.</div>
-
-<h2 id="interaction-techniques">Interaction techniques</h2>
-
-<p>SurfaceFleet has five mechanisms that users combine to unbind content and tools:</p>
-
+<details class="pp-more"><summary>The five mechanisms</summary><div class="pp-more-body">
 <ol>
-  <li>
-<strong>Portfolios:</strong> like an art portfolio case, a shared portal for content and tools. A Portfolio wiggles when something is dragged over it, shows its contents sticking out on every device that has access, and gives an item back as a floating Applet on a double-tap.</li>
-  <li>
-<strong>Interaction Promises:</strong> placeholders for content that is not available yet. All placeholders linked to the same Applet update when it changes, locally, on another device, or by another user. A Promise can also return a Container with several options to choose from.</li>
-  <li>
-<strong>Tools:</strong> Applets for generic commands, such as a Color Picker that samples a pixel from any device, a Camera tool, Tele-point and Tele-type for passing your mouse or keyboard to another device, Screen Grab, Extract (a snapshot of the visible page), and a Clipboard tool.</li>
-  <li>
-<strong>Media Primitives:</strong> single pieces of content (images, rich text, or colors) lifted into floating Applets that can be dropped into Word, Illustrator, PowerPoint, Photoshop, File Explorer, or other Applets.</li>
-  <li>
-<strong>Containers:</strong> a fanned-out sheaf of items that works as a multi-object visual clipboard. Linked to the Clipboard tool and shared through a Portfolio, it becomes a distributed clipboard.</li>
+<li>
+<b>Portfolios:</b> like an art portfolio case, a shared portal for content and tools. A Portfolio wiggles when something is dragged over it, shows its contents sticking out on every device that has access, and gives an item back as a floating Applet on a double-tap.</li>
+<li>
+<b>Interaction Promises:</b> placeholders for content that is not available yet. All placeholders linked to the same Applet update when it changes, locally, on another device or by another user. A Promise can also return a Container with several options to choose from.</li>
+<li>
+<b>Tools:</b> Applets for generic commands, such as a Color Picker that samples a pixel from any device, a Camera tool, Tele-point and Tele-type for passing your mouse or keyboard to another device, Screen Grab, Extract (a snapshot of the visible page), and a Clipboard tool.</li>
+<li>
+<b>Media Primitives:</b> single pieces of content (images, rich text or colours) lifted into floating Applets that can be dropped into Word, Illustrator, PowerPoint, Photoshop, File Explorer or other Applets.</li>
+<li>
+<b>Containers:</b> a fanned-out sheaf of items that works as a multi-object visual clipboard. Linked to the Clipboard tool and shared through a Portfolio, it becomes a distributed clipboard.</li>
 </ol>
+<div class="pp-figrow" style="grid-template-columns: minmax(0, 1fr)">
+<figure><img src="/assets/img/blog/moving-work-across-devices/fig8-promises.png" alt="Three steps. Instantiation: an empty image Applet is dragged into a Word document, creating a dynamic link. First fulfillment: an image is dropped from File Explorer onto the Applet. Update: all placeholders in the Word document show the new image." loading="lazy"><figcaption>Interaction Promises: (1) drag an empty placeholder into a document, (2) populate it with an initial image, or (3) receive updates when the linked Applet is fulfilled from other devices or by other users.</figcaption></figure>
+</div>
+</div></details>
 
-<figure>
+<h2 id="what-the-system-shows">What the system shows</h2>
 
-  <picture>
-    
+<p>The paper presents design probes rather than a controlled study. These lessons come from building and using the system ourselves and from preliminary pilot feedback.</p>
 
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/moving-work-across-devices/fig8-promises.png" class="img-fluid rounded z-depth-1" width="auto" height="auto" alt="Three steps. Instantiation: an empty image Applet is dragged into a Word document, creating a dynamic link. First fulfillment: an image is dropped from File Explorer onto the Applet. Update: all placeholders in the Word document show the new image." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+<div class="pp-findings">
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">1</span><h3 id="finding-combine">A few concepts combine into many workflows</h3>
+</div>
+<p>The four steps of the scenario draw on four of the five mechanisms. Because sharing is split into small Applets and Tools rather than whole files, people can share parts of documents and other intermediate work, and defer actions to later or hand them to someone else.</p>
+<div class="pp-pair">
+<div class="pp-stat">
+<span class="pp-v">4 of 5</span><span class="pp-l">mechanisms used in one four-step scenario</span>
+</div>
+<div class="pp-stat">
+<span class="pp-v">Same</span><span class="pp-l">interactions for your own devices and for collaborators</span>
+</div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">2</span><h3 id="finding-failover">Moving to another device is a fail-over</h3>
+</div>
+<p>Every change to shared state lands in a replayable log, so a device that joins simply replays it, now or later. Developers tag a property <code>[Synchronizable]</code> and write no code for distributed failures. Transient data bypasses the log.</p>
+<div class="pp-pair">
+<div class="pp-stat">
+<span class="pp-v">~60 ms</span><span class="pp-l">latency for state data, through the log</span>
+</div>
+<div class="pp-stat is-good">
+<span class="pp-v">~15 ms</span><span class="pp-l">latency for transient data, bypassing the log</span>
+</div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">3</span><h3 id="finding-apps">It works with the apps people already use</h3>
+</div>
+<p>Applets float above the window manager instead of living inside a browser or one sharing app, and they reach unmodified programs through drag and drop, clipboard formats and COM plugins.</p>
+<div class="pp-pair">
+<div class="pp-stat">
+<span class="pp-v">3</span><span class="pp-l">formats on every image drag: file path, bitmap, internal ID</span>
+</div>
+<div class="pp-stat">
+<span class="pp-v">4</span><span class="pp-l">apps with COM plugins: Word, Illustrator, Photoshop, PowerPoint</span>
+</div>
+</div>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">4</span><h3 id="finding-gap">Current tools each cover only part of the problem</h3>
+</div>
+<p>File sync (Dropbox, OneDrive, Google Drive), messaging silos (Slack, Teams), handoff (Apple Continuity) and editing inside one app (Office 365, Google Docs) each handle one kind of unbinding. SurfaceFleet is the first distributed system to address all four cornerstones at once, for both tools and pieces of content.</p>
+</div>
+<div class="pp-finding">
+<div class="pp-finding-head">
+<span class="pp-n">5</span><h3 id="finding-scale">The current design suits small, active work</h3>
+</div>
+<p>The probes are meant for transient work-objects in active use: a single active project rather than an archive, small groups rather than large meetings, and semi-private sharing among trusted peers. A messy desk of Applets might not scale to hundreds of them. These choices belong to the probes, not to the cornerstones, the log or the toolkit.</p>
+</div>
+</div>
 
-  </picture>
+<details class="pp-more"><summary>Compare SurfaceFleet with current tools (Figure 3)</summary><div class="pp-more-body">
+<div class="pp-figrow" style="grid-template-columns: minmax(0, 1fr)">
+<figure><img src="/assets/img/blog/moving-work-across-devices/fig3-comparison.png" alt="Comparison grid with four columns: Device unbound, App unbound, User unbound, Time unbound. The top row shows SurfaceFleet's approach in each (Portfolios and Containers, Applets, Promises, Promises). The bottom row shows current approaches: file-centric sync such as Dropbox, application-centric silos, separate tools for single and multiple users, and collaboration within application silos." loading="lazy"><figcaption>SurfaceFleet (top row) compared with current approaches (bottom row) for each cornerstone.</figcaption></figure>
+</div>
+</div></details>
 
-</figure>
+<h2 id="what-this-means">What this means</h2>
 
-<div class="caption">Interaction Promises: (1) the user drags an empty placeholder into a document, then (2) populates it with an initial image, or (3) receives updates when the linked Applet is fulfilled from other devices or by other users. Figure from the paper.</div>
-
-<h2 id="what-do-we-learn">What do we learn?</h2>
-
-<p>The paper presents design probes rather than a controlled study. The lessons below come from building and using the system ourselves and from preliminary pilot feedback.</p>
-
-<h3 id="1-a-few-concepts-combine-into-many-workflows">1. A few concepts combine into many workflows</h3>
-
-<p>In our usage scenario, an architect named Alice creates a Portfolio, collects site photos into a Container on her tablet on the train and opens them on her office desktop, inserts a placeholder that her on-site co-worker John fills with a photo, and, in a meeting, works with two colleagues who pass their mouse pointers to a large display. The four steps draw on four of the five mechanisms: Portfolios, Containers, Interaction Promises and Tools. Because sharing is split into small Applets and Tools rather than whole files, people can share parts of documents and other intermediate work.</p>
-
-<figure>
-
-  <picture>
-    
-
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/moving-work-across-devices/fig2-usage-scenario.png" class="img-fluid rounded z-depth-1" width="auto" height="auto" alt="Four-row illustrated storyboard: S1, main interface and Portfolio creation from the SurfaceFleet taskbar; S2, dragging images on a tablet into a Container in a Portfolio that syncs to a desktop; S3, Alice drags an empty image Applet into Word and shares it, John takes a photo to fulfill it, and her document auto-updates; S4, colleagues share telepointers on a large display and extract copies of a page." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
-
-  </picture>
-
-</figure>
-
-<div class="caption">The usage scenario spans devices, applications, users, and time with Portfolios, Containers, Interaction Promises, and Tools. Figure from the paper.</div>
-
-<h3 id="2-current-tools-each-cover-only-part-of-the-problem">2. Current tools each cover only part of the problem</h3>
-
-<p>Each kind of unbinding has precedents, but existing services handle them separately: file and folder sync (Dropbox, OneDrive, Google Drive), messaging silos (Slack, Teams), second screens and handoff (Apple Continuity), and collaborative editing inside one app (Office 365, Google Docs). SurfaceFleet is the first distributed system to address all four cornerstones simultaneously, for both tools and pieces of content, with only a few toolkit abstractions and interactions.</p>
-
-<figure>
-
-  <picture>
-    
-
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/blog/moving-work-across-devices/fig3-comparison.png" class="img-fluid rounded z-depth-1" width="auto" height="auto" alt="Comparison grid with four columns: Device unbound, App unbound, User unbound, Time unbound. The top row shows SurfaceFleet's approach in each (Portfolios and Containers, Applets, Promises, Promises). The bottom row shows current approaches: file-centric sync such as Dropbox, application-centric silos, separate tools for single and multiple users, and collaboration within application silos." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
-
-  </picture>
-
-</figure>
-
-<div class="caption">SurfaceFleet (top row) compared with current approaches (bottom row) for each cornerstone. Figure from the paper.</div>
-
-<h3 id="3-the-current-design-suits-small-active-work">3. The current design suits small, active work</h3>
-
-<p>The interface is meant for transient work-objects in active use, not the long tail of items in cold storage: a single active project rather than an archive, small groups rather than large meetings, and semi-private sharing among trusted peers rather than open participation. Leaving Applets around like papers on a messy desk might not scale to hundreds of them. These choices belong to the current probes, not to the four cornerstones, the distributed-systems foundation, or the toolkit.</p>
+<div class="pp-use">
+<div class="pp-use-card is-yes">
+<p class="pp-use-k">For designers</p>
+<ul>
+<li>Use the same drag and drop for moving your own work between devices and handing it to a collaborator.</li>
+<li>Let people insert placeholders for content they do not have yet, to be filled later, by someone else, or more than once.</li>
+</ul>
+</div>
+<div class="pp-use-card is-next">
+<p class="pp-use-k">For toolkit builders</p>
+<ul>
+<li>Build on a replayable log of state changes, so moving devices needs no extra failure logic.</li>
+<li>Interoperate with existing apps through drag and drop, clipboard formats and plugins rather than replacing them.</li>
+</ul>
+</div>
+<div class="pp-use-card is-no">
+<p class="pp-use-k">Still missing</p>
+<ul>
+<li>Feedback on who a Portfolio is shared with and who is connected.</li>
+<li>Sensing nearby devices to form federations automatically.</li>
+</ul>
+</div>
+</div>
 
 <h2 id="limitations">Limitations</h2>
 
-<ul>
-  <li>
-<strong>No formal evaluation.</strong> We make no strong claims that SurfaceFleet makes distributed work “better”, and it is not yet developed enough to deploy for real work or longitudinal studies.</li>
-  <li>
-<strong>Feedback and awareness.</strong> The interface does not show which devices or users a Portfolio is shared with, or who is connected. We rely on social protocol, which leaves room for dragging something private into the wrong Applet.</li>
-  <li>
-<strong>No device discovery.</strong> The system does not sense nearby devices or services to form federations automatically.</li>
-  <li>
-<strong>Packaging.</strong> The technical foundation has many layers that would need better packaging to be usable and maintainable, and the system runs on Windows only. At the time, we were investigating distributed interactions for JavaScript and Android through Ambrosia and CRA.</li>
-</ul>
+<div class="pp-note"><p>There is no formal evaluation: we make no strong claims that SurfaceFleet makes distributed work "better", and it is not yet developed enough to deploy for real work or longitudinal studies. The interface does not show which devices or users a Portfolio is shared with, so we rely on social protocol, which leaves room for dragging something private into the wrong Applet. The system does not discover nearby devices, runs on Windows only, and its many technical layers would need better packaging to be usable and maintainable. At the time, we were investigating distributed interactions for JavaScript and Android through Ambrosia and CRA.</p></div>
 
-<h2 id="publication">Publication</h2>
+<h2 id="cite-this-paper">Cite this paper</h2>
 
-<p>Frederik Brudy, David Ledo, Michel Pahud, Nathalie Henry Riche, Christian Holz, Anandghan Waghmare, Hemant Bhaskar Surale, Marcus Peinado, Xiaokuan Zhang, Shannon Joyner, Badrish Chandramouli, Umar Farooq Minhas, Jonathan Goldstein, William Buxton, and Ken Hinckley. 2020. SurfaceFleet: Exploring Distributed Interactions Unbounded from Device, Application, User, and Time. In <em>Proceedings of the 33rd Annual ACM Symposium on User Interface Software and Technology (UIST ‘20)</em>, Virtual Event, USA. ACM, 7-21. <a href="https://doi.org/10.1145/3379337.3415874" rel="external nofollow noopener" target="_blank">https://doi.org/10.1145/3379337.3415874</a></p>
+<div class="pp-cite">
+<p>Frederik Brudy, David Ledo, Michel Pahud, Nathalie Henry Riche, Christian Holz, Anandghan Waghmare, Hemant Bhaskar Surale, Marcus Peinado, Xiaokuan Zhang, Shannon Joyner, Badrish Chandramouli, Umar Farooq Minhas, Jonathan Goldstein, William Buxton, and Ken Hinckley. 2020. SurfaceFleet: Exploring Distributed Interactions Unbounded from Device, Application, User, and Time. In <em>Proceedings of the 33rd Annual ACM Symposium on User Interface Software and Technology (UIST '20)</em>, Virtual Event, USA. ACM, 7-21. <a href="https://doi.org/10.1145/3379337.3415874" rel="external nofollow noopener" target="_blank">https://doi.org/10.1145/3379337.3415874</a></p>
+<details class="pp-bib"><summary>BibTeX</summary>
+<div class="pp-bib-body">
+<button type="button" class="pp-copy">Copy</button><pre><code>@inproceedings{brudy2020surfacefleet,
+  title     = {SurfaceFleet: Exploring Distributed Interactions Unbounded from Device, Application, User, and Time},
+  author    = {Brudy, Frederik and Ledo, David and Pahud, Michel and Henry Riche, Nathalie and Holz, Christian and Waghmare, Anandghan and Surale, Hemant Bhaskar and Peinado, Marcus and Zhang, Xiaokuan and Joyner, Shannon and Chandramouli, Badrish and Minhas, Umar Farooq and Goldstein, Jonathan and Buxton, William and Hinckley, Ken},
+  booktitle = {Proceedings of the 33rd Annual ACM Symposium on User Interface Software and Technology},
+  series    = {UIST '20},
+  location  = {Virtual Event, USA},
+  pages     = {7--21},
+  year      = {2020},
+  publisher = {ACM},
+  doi       = {10.1145/3379337.3415874}
+}</code></pre>
+</div>
+</details>
+</div>
+<script>
+(function () {
+  var btn = document.querySelector(".pp-copy");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var code = btn.parentNode.querySelector("code");
+    var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code.textContent).then(done, function () { selectText(code); });
+    } else { selectText(code); }
+  });
+  function selectText(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+})();
+</script>
 
-<h3 id="bibtex">BibTeX</h3>
-
-<div class="language-bibtex highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">brudy2020surfacefleet</span><span class="p">,</span>
-  <span class="na">title</span>     <span class="p">=</span> <span class="s">{SurfaceFleet: Exploring Distributed Interactions Unbounded from Device, Application, User, and Time}</span><span class="p">,</span>
-  <span class="na">author</span>    <span class="p">=</span> <span class="s">{Brudy, Frederik and Ledo, David and Pahud, Michel and Henry Riche, Nathalie and Holz, Christian and Waghmare, Anandghan and Surale, Hemant Bhaskar and Peinado, Marcus and Zhang, Xiaokuan and Joyner, Shannon and Chandramouli, Badrish and Minhas, Umar Farooq and Goldstein, Jonathan and Buxton, William and Hinckley, Ken}</span><span class="p">,</span>
-  <span class="na">booktitle</span> <span class="p">=</span> <span class="s">{Proceedings of the 33rd Annual ACM Symposium on User Interface Software and Technology}</span><span class="p">,</span>
-  <span class="na">series</span>    <span class="p">=</span> <span class="s">{UIST '20}</span><span class="p">,</span>
-  <span class="na">location</span>  <span class="p">=</span> <span class="s">{Virtual Event, USA}</span><span class="p">,</span>
-  <span class="na">pages</span>     <span class="p">=</span> <span class="s">{7--21}</span><span class="p">,</span>
-  <span class="na">year</span>      <span class="p">=</span> <span class="s">{2020}</span><span class="p">,</span>
-  <span class="na">publisher</span> <span class="p">=</span> <span class="s">{ACM}</span><span class="p">,</span>
-  <span class="na">doi</span>       <span class="p">=</span> <span class="s">{10.1145/3379337.3415874}</span>
-<span class="p">}</span>
-</code></pre></div></div>
-
-<h2 id="contact">Contact</h2>
-
-<p>Questions? Feel free to contact:</p>
-
-<ul>
-  <li>
-<strong>Frederik Brudy</strong>, Microsoft Research and University College London: f.brudy [at] cs.ucl.ac.uk</li>
-  <li>
-<strong>David Ledo</strong>, Microsoft Research and University of Calgary: david.ledo [at] ucalgary.ca</li>
-  <li>
-<strong>Hemant Bhaskar Surale</strong>, Microsoft Research and University of Waterloo: hemant.surale [at] gmail.com</li>
-</ul>
+<p class="pp-contact">Questions? Email Frederik Brudy (f.brudy [at] cs.ucl.ac.uk), David Ledo (david.ledo [at] ucalgary.ca) or Hemant Bhaskar Surale (hemant.surale [at] gmail.com).</p>
 
 <p class="caption">Figures are from the paper (© 2020 ACM) and are reproduced here by the authors.</p>
 

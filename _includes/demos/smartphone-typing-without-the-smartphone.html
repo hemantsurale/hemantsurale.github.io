@@ -1,8 +1,11 @@
+{% include pp/d3.html %}
 <div class="pp-demo" id="st">
 <style>
 #st .pp-demo-stage { max-height: 420px; }
-#st .st-skin { fill: color-mix(in srgb, var(--global-text-color) 12%, var(--global-bg-color)); stroke: color-mix(in srgb, var(--global-text-color) 30%, transparent); stroke-width: 1.5; }
-#st .st-phone { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2; }
+#st .st-skin { fill: url(#st-sk); stroke: #7a4c34; stroke-opacity: 0.5; stroke-width: 1.5; }
+#st .st-crease { fill: none; stroke: #7a4c34; stroke-opacity: 0.28; stroke-width: 1.5; }
+#st .st-phone { fill: #17181c; stroke: #000; stroke-width: 1.5; }
+#st .st-scr { fill: var(--global-bg-color); }
 #st .st-field { fill: var(--global-bg-color); stroke: var(--global-divider-color); stroke-width: 1.5; }
 #st .st-key { fill: color-mix(in srgb, var(--global-bg-color) 55%, transparent); stroke: color-mix(in srgb, var(--global-text-color) 45%, transparent); stroke-width: 1; }
 #st .st-key.is-hover { fill: color-mix(in srgb, var(--global-theme-color) 25%, var(--global-bg-color)); }
@@ -10,10 +13,6 @@
 #st .st-kl { font-size: 13px; pointer-events: none; }
 #st .st-txt { font-size: 15px; }
 #st .st-caret { fill: var(--global-theme-color); }
-#st .st-thumb { fill: none; stroke: var(--pp-good); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-#st .st-joint { fill: var(--pp-good); }
-#st .st-tip { fill: var(--global-bg-color); stroke: var(--pp-good); stroke-width: 3; }
-#st .st-tip.is-down { fill: var(--pp-good); }
 #st .st-s { font-size: 12px; fill: var(--pp-muted); }
 #st .st-n { font-size: 13px; }
 #st .st-n.is-on { font-weight: 700; }
@@ -27,11 +26,11 @@
 <button type="button" data-t="b5" aria-pressed="true">STAR, last block</button>
 <button type="button" data-t="ph" aria-pressed="false">Smartphone</button>
 </div>
-<svg class="pp-demo-stage" viewBox="0 0 360 316" role="img" aria-label="Front view of two-thumb typing. With STAR, a QWERTY keyboard is overlaid on the sides of both index fingers and two thumbs, drawn as three tracked joints, tap the keys while a phrase appears in the text field. With the smartphone, the same keyboard is on a phone screen. Below, three bars race to type the same phrase at the measured pace of the first STAR block, the last STAR block and the smartphone.">
-<defs><clipPath id="st-clip"><rect x="0" y="0" width="360" height="204"/></clipPath></defs>
+<svg class="pp-demo-stage" viewBox="0 0 360 316" role="img" aria-label="Front view of two-thumb typing. With STAR, a QWERTY keyboard is overlaid on the sides of both index fingers and two thumbs tap the keys while a phrase appears in the text field. With the smartphone, the same keyboard is on a phone screen. Below, three bars race to type the same phrase at the measured pace of the first STAR block, the last STAR block and the smartphone.">
+<defs><clipPath id="st-clip"><rect x="0" y="0" width="360" height="204"/></clipPath><linearGradient id="st-sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eabb9a"/><stop offset="1" stop-color="#c9906d"/></linearGradient></defs>
 <g clip-path="url(#st-clip)">
-<g id="st-skin"><rect class="st-skin" x="22" y="40" width="156" height="200" rx="40"/><rect class="st-skin" x="182" y="40" width="156" height="200" rx="40"/></g>
-<rect class="st-phone" id="st-phone" x="14" y="2" width="332" height="230" rx="20"/>
+<g id="st-skin"><rect class="st-skin" x="22" y="40" width="156" height="200" rx="40"/><rect class="st-skin" x="182" y="40" width="156" height="200" rx="40"/><path class="st-crease" d="M74,42 v160 M126,42 v160 M234,42 v160 M286,42 v160"/></g>
+<g id="st-phone"><rect class="st-phone" x="14" y="2" width="332" height="230" rx="20"/><rect class="st-scr" x="20" y="7" width="320" height="222" rx="15"/></g>
 <rect class="st-field" x="30" y="8" width="300" height="28" rx="5"/>
 <text class="st-txt" x="40" y="27"><tspan id="st-typed"></tspan><tspan class="st-caret">|</tspan></text>
 <g id="st-keys"></g>
@@ -46,7 +45,7 @@
 </div>
 <p class="pp-demo-note">The pace of each condition is set by its measured mean inter-key interval and key press duration, and the WPM values are measured means (10 participants). The phrase, key layout and thumb paths are illustrative; the three bars start together on the same phrase.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("st");
   if (!root) return;
@@ -77,10 +76,8 @@
     EVH[h].push({ i: i, k: KEY[ch] }); last = h;
   }
   var BASE = { L: [40, 228], R: [320, 228] }, REST = { L: [110, 184], R: [250, 184] }, TH = {};
-  ["L", "R"].forEach(function (s) {
-    var g = el("g", {}, $("thumbs"));
-    TH[s] = { line: el("polyline", { "class": "st-thumb" }, g), j0: el("circle", { "class": "st-joint", r: 5 }, g), j1: el("circle", { "class": "st-joint", r: 5 }, g), tip: el("circle", { "class": "st-tip", r: 6 }, g) };
-  });
+  var DF = PP.defs(d3.select(root).select("svg"));
+  ["L", "R"].forEach(function (s) { TH[s] = PP.limb(d3.select($("thumbs")).append("g").attr("filter", DF.url("soft")), 24, { nail: true }); });
   var race = [];
   ORDER.forEach(function (k, j) {
     var y = 226 + j * 34, c = C[k];
@@ -128,12 +125,8 @@
     keyList.forEach(function (k) { k.el.setAttribute("class", "st-key"); });
     ["L", "R"].forEach(function (s) {
       var p = thumbAt(s, t, c), b = BASE[s], dx = p.x - b[0], dy = p.y - b[1], len = Math.sqrt(dx * dx + dy * dy) || 1, sg = s === "L" ? -1 : 1;
-      var mx = b[0] + dx * 0.5 - dy / len * 22 * sg, my = b[1] + dy * 0.5 + dx / len * 22 * sg, T = TH[s];
-      T.line.setAttribute("points", b[0] + "," + b[1] + " " + mx.toFixed(1) + "," + my.toFixed(1) + " " + p.x.toFixed(1) + "," + p.y.toFixed(1));
-      T.j0.setAttribute("cx", b[0]); T.j0.setAttribute("cy", b[1]);
-      T.j1.setAttribute("cx", mx.toFixed(1)); T.j1.setAttribute("cy", my.toFixed(1));
-      T.tip.setAttribute("cx", p.x.toFixed(1)); T.tip.setAttribute("cy", p.y.toFixed(1));
-      T.tip.setAttribute("class", "st-tip" + (p.press ? " is-down" : ""));
+      var mx = b[0] + dx * 0.5 - dy / len * 22 * sg, my = b[1] + dy * 0.5 + dx / len * 22 * sg;
+      TH[s]([b[0], b[1] + 40, b[0], b[1], mx, my, p.x, p.y + 9]);
       if (p.press) p.press.el.setAttribute("class", "st-key is-hit");
       else if (c.star) {
         var best = null, bd = 400;
@@ -143,40 +136,7 @@
     });
     race.forEach(function (rw) { rw.fill.setAttribute("width", (340 * count(C[rw.k], t) / N).toFixed(1)); });
   }
-  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var playBtn = $("play");
-  function frame(now) {
-    if (t0 === null) t0 = now - tPaused;
-    render((now - t0) % TOTAL);
-    raf = requestAnimationFrame(frame);
-  }
-  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
-  function stop() {
-    if (raf === null) return;
-    cancelAnimationFrame(raf); raf = null;
-    if (t0 !== null) tPaused = (performance.now() - t0) % TOTAL;
-  }
-  function still() { tPaused = LEAD + 12 * C[cur].iki + 40; render(tPaused); }
-  function select(name) {
-    cur = name; build();
-    Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-t") === name ? "true" : "false");
-    });
-    stop(); tPaused = 0;
-    if (playing) start(); else still();
-  }
-  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-    b.addEventListener("click", function () { select(b.getAttribute("data-t")); });
-  });
-  playBtn.addEventListener("click", function () {
-    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
-    if (playing) start(); else stop();
-  });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
-  }
-  build();
-  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { start(); }
-})();
+  var L = PP.loop(root, { btn: $("play"), total: function () { return TOTAL; }, render: render, still: function () { return LEAD + 12 * C[cur].iki + 40; } });
+  PP.tabs(root, function (name) { cur = name; build(); L.restart(); });
+});
 </script>

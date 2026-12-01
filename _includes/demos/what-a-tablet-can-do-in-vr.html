@@ -1,6 +1,7 @@
+{% include pp/d3.html %}
 <div class="pp-demo" id="tiv">
 <style>
-#tiv .t-mv { transform-origin: 0 0; transform-box: view-box; transition: transform 0.8s ease, opacity 0.5s ease; }
+#tiv .t-mv { transform-origin: 0 0; transform-box: view-box; }
 #tiv .t-grid { stroke: var(--pp-muted); stroke-width: 1; opacity: 0.45; }
 #tiv .t-ft, #tiv .t-fl, #tiv .t-fr { stroke: var(--global-text-color); stroke-width: 1.2; stroke-linejoin: round; }
 #tiv .t-ft { fill: color-mix(in srgb, var(--global-text-color) 8%, var(--global-bg-color)); }
@@ -12,8 +13,8 @@
 #tiv .t-ax { stroke: var(--pp-mode); stroke-width: 3; stroke-linecap: round; fill: none; }
 #tiv .t-axl { fill: var(--pp-mode); font-weight: 600; font-size: 14px; }
 #tiv .t-axd { fill: var(--pp-mode); }
-#tiv .t-frame { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2.5; }
-#tiv .t-scr { fill: var(--pp-faint); }
+#tiv .t-frame { fill: #1b1d21; stroke: #000; stroke-width: 1.5; }
+#tiv .t-scr { fill: var(--global-bg-color); }
 #tiv .t-ln { stroke: var(--pp-muted); stroke-width: 1.5; fill: none; }
 #tiv .pp-demo-stage { max-height: 330px; }
 #tiv .t-key { fill: color-mix(in srgb, var(--global-text-color) 22%, transparent); }
@@ -21,9 +22,6 @@
 #tiv .t-touch { fill: var(--global-theme-color); stroke: var(--global-bg-color); stroke-width: 2; }
 #tiv .t-corner { fill: var(--pp-good); }
 #tiv .t-icon { fill: var(--global-theme-color); }
-#tiv .t-hand { color: color-mix(in srgb, var(--global-text-color) 72%, transparent); }
-#tiv .t-hand rect { fill: currentColor; }
-#tiv .t-hand polyline { fill: none; stroke: currentColor; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; }
 #tiv .t-note rect { fill: var(--global-bg-color); stroke: var(--global-theme-color); stroke-width: 1.5; }
 #tiv .t-small { fill: var(--pp-muted); font-size: 12px; }
 #tiv .tiv-dims { margin: 0.35rem 0 0; font-size: 0.8rem; color: var(--pp-muted); }
@@ -34,7 +32,6 @@
 #tiv .tiv-ch i.is-on[data-c="H"] { background: var(--pp-good); border-color: var(--pp-good); }
 #tiv .tiv-nav .pp-demo-play + .pp-demo-play { margin-left: 0.3rem; }
 @media (max-width: 576px) { #tiv .tiv-ch { justify-content: flex-start; } }
-@media (prefers-reduced-motion: reduce) { #tiv .t-mv { transition: none !important; } }
 </style>
 <div class="pp-demo-tabs" role="group" aria-label="Choose an interaction">
 <button type="button" data-t="create" aria-pressed="true">Create</button>
@@ -76,7 +73,7 @@
 </div>
 <p class="pp-demo-note">A step-through of the prototype's interaction vocabulary for 3D modeling, as described in the paper. The motion and layout are illustrative; the design dimensions under each step come from the paper's Table 3. Steps advance on their own; Back and Next step manually.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("tiv");
   if (!root) return;
@@ -120,12 +117,8 @@
     point: [-12, -12, -13, -30, -14, -47, -4, -13, -4, -22, -3, -16, 4, -13, 4, -21, 5, -15, 12, -11, 12, -18, 12, -13, -16, 6, -25, -4, -27, -14],
     knuckle: [-12, -12, -12, -21, -11, -15, -4, -13, -4, -22, -3, -16, 4, -13, 4, -21, 5, -15, 12, -11, 12, -18, 12, -13, -16, 6, -23, -4, -13, -9]
   };
-  var hp = {};
-  for (var n in PH) {
-    g = el("g", { "class": "t-mv" }, $("hand")); hp[n] = g;
-    el("rect", { x: -17, y: -13, width: 34, height: 30, rx: 9 }, g);
-    for (i = 0; i < 30; i += 6) el("polyline", { points: PH[n].slice(i, i + 6).join(",") }, g);
-  }
+  var D = PP.defs(d3.select(root).select("svg")), hp = {};
+  for (var n in PH) { hp[n] = PP.poseHand(d3.select($("hand")), D).set(PH[n]).node; hp[n].setAttribute("class", "t-mv"); }
   var D3 = "D3 sit or stand", D4 = "D4 attention on the device", D6b = "D6 bimanual", D9c = "D9 continuous";
   var TABS = {
     create: { dims: "D1 tap on tablet · D2 dominant hand · D6 bimanual · D9 discrete", steps: [
@@ -165,38 +158,50 @@
       { c: "Press Enter to commit the text. Typing stays on the tablet, so you need not look at the object.", ch: "T", note: 1, kb: 1, tc: [[18, 33]] }] }
   };
   var TP = { port: [0, 1, 1, 0], land: [-90, 1, 1, 0], up: [0, 1.05, 0.5, -30], flip: [0, -1, 1, 0], tilt: [30, 1, 1, 0], twist: [-14, 1, 1, 0] };
-  function tr(x, y, r, sx, sy, k) { return "translate(" + x + "px," + y + "px) rotate(" + (r || 0) + "deg) scale(" + (sx === undefined ? 1 : sx) + "," + (sy === undefined ? 1 : sy) + ") skewX(" + (k || 0) + "deg)"; }
-  function op(e, on) { e.style.opacity = on ? 1 : 0; }
+  function str(v) { return "translate(" + v[0] + "px," + v[1] + "px) rotate(" + v[2] + "deg) scale(" + v[3] + "," + v[4] + ") skewX(" + v[5] + "deg)"; }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, first = true;
+  // Tween the numeric pose, so an interrupted move carries on from where it is.
+  function mv(e, x, y, r, sx, sy, k) {
+    var to = [x, y, r || 0, sx === undefined ? 1 : sx, sy === undefined ? 1 : sy, k || 0], from = e.__v || to;
+    d3.select(e).interrupt("m").transition("m").duration(reduce || first ? 0 : 800).ease(d3.easeCubicInOut).styleTween("transform", function () {
+      var i = d3.interpolateArray(from, to);
+      return function (u) { e.__v = i(u).slice(); return str(e.__v); };
+    });
+  }
+  function op(e, on, ms) {
+    d3.select(e).interrupt("o").transition("o").duration(reduce || first ? 0 : ms || 500).style("opacity", typeof on === "number" ? on : (on ? 1 : 0));
+  }
   var tab = "create", step = 0, timer = null, playing = true, visible = true;
   var chips = root.querySelectorAll(".tiv-ch i");
   function apply() {
     var T = TABS[tab], s = T.steps[step], tp = s.tp || [130, 135], pz = TP[s.tab || "port"], j, c = s.cx || [0, 0];
-    $("tab").style.transform = tr(tp[0], tp[1], pz[0], pz[1], pz[2], pz[3]); $("tab").style.opacity = s.ta || 1;
-    $("ray").style.transform = tr(tp[0], tp[1], s.ray ? s.ray[0] : 0, s.ray ? s.ray[1] / 100 : 0.01, 1); op($("ray"), s.ray);
-    for (j = 0; j < 5; j++) { var t = s.tc && s.tc[j]; op(dots[j], t); if (t) dots[j].style.transform = tr(t[0], t[1]); }
-    if (s.hand) { $("hand").style.transform = tr(s.hand[0], s.hand[1], 0, 0.7, 0.7); for (var n in hp) op(hp[n], n === s.hand[2]); }
-    op($("hand"), s.hand);
-    $("cube").style.transform = tr(330 + c[0], 140 + c[1]); op($("cube"), !s.gone);
-    $("cs").style.transform = tr(0, 0, 0, s.cs || 1, s.cs || 1);
+    mv($("tab"), tp[0], tp[1], pz[0], pz[1], pz[2], pz[3]); op($("tab"), s.ta || 1);
+    mv($("ray"), tp[0], tp[1], s.ray ? s.ray[0] : 0, s.ray ? s.ray[1] / 100 : 0.01, 1); op($("ray"), !!s.ray);
+    for (j = 0; j < 5; j++) { var t = s.tc && s.tc[j]; op(dots[j], !!t); if (t) mv(dots[j], t[0], t[1]); }
+    if (s.hand) { mv($("hand"), s.hand[0], s.hand[1], 0, 0.7, 0.7); for (var n in hp) op(hp[n], n === s.hand[2]); }
+    op($("hand"), !!s.hand);
+    mv($("cube"), 330 + c[0], 140 + c[1]); op($("cube"), !s.gone);
+    mv($("cs"), 0, 0, 0, s.cs || 1, s.cs || 1);
     $("cs").setAttribute("class", "t-mv" + (s.cube ? " is-" + s.cube : ""));
-    op($("up"), !s.cut); op($("ext"), !s.cut); $("up").style.transform = tr(0, s.ext ? -26 : 0);
+    op($("up"), !s.cut); op($("ext"), !s.cut); mv($("up"), 0, s.ext ? -26 : 0);
     topF.setAttribute("class", "t-ft" + (s.face ? " is-face" : ""));
     for (var a in axes) op(axes[a], s.ax === a);
     $("far").setAttribute("class", s.far ? "is-sel" : "");
-    op($("nw"), s.nw); op($("na"), s.na); op($("note"), s.note);
-    $("world").style.transition = "opacity " + (s.wt || 0.6) + "s ease";
-    $("world").style.opacity = s.w || 1;
-    op($("list"), s.list); op($("icon"), s.icon); op($("kb"), s.kb); op($("vp"), !(s.list || s.kb || s.novp));
-    var v = s.vp || [0, 0]; $("vp").style.transform = tr(v[0], v[1]);
+    op($("nw"), !!s.nw); op($("na"), !!s.na); op($("note"), !!s.note);
+    op($("world"), s.w || 1, (s.wt || 0.6) * 1000);
+    op($("list"), !!s.list); op($("icon"), !!s.icon); op($("kb"), !!s.kb); op($("vp"), !(s.list || s.kb || s.novp));
+    var v = s.vp || [0, 0]; mv($("vp"), v[0], v[1]);
     Array.prototype.forEach.call(chips, function (ch) { ch.className = s.ch.indexOf(ch.getAttribute("data-c")) >= 0 ? "is-on" : ""; });
     $("k").textContent = "Step " + (step + 1) + " of " + T.steps.length;
     $("how").textContent = s.c;
     $("dims").textContent = "Design dimensions: " + T.dims;
+    first = false;
   }
   function schedule() {
-    clearTimeout(timer); timer = null;
+    if (timer) timer.stop();
+    timer = null;
     if (!playing || !visible) return;
-    timer = setTimeout(function () { step = (step + 1) % TABS[tab].steps.length; apply(); schedule(); }, TABS[tab].steps[step].d || 3400);
+    timer = d3.timeout(function () { step = (step + 1) % TABS[tab].steps.length; apply(); schedule(); }, TABS[tab].steps[step].d || 3400);
   }
   var playBtn = $("play");
   function setPlaying(p) { playing = p; playBtn.textContent = p ? "Pause" : "Play"; schedule(); }
@@ -214,8 +219,9 @@
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; schedule(); }).observe(root);
   }
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce) { step = 1; playing = false; playBtn.textContent = "Play"; }
+  // ?step=N opens a given step, paused.
+  var qs = /[?&]step=(\d+)/.exec(location.search);
+  if (qs || reduce) { step = qs ? +qs[1] % TABS[tab].steps.length : 1; playing = false; playBtn.textContent = "Play"; }
   apply(); schedule();
-})();
+});
 </script>

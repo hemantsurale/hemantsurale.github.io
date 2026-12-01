@@ -1,9 +1,10 @@
+{% include pp/d3.html %}
 <div class="pp-demo" id="q3d">
 <style>
 #q3d .pp-demo-stage { max-height: 340px; }
 #q3d .d-tgt { fill: color-mix(in srgb, var(--pp-default) 30%, transparent); stroke: var(--pp-default); stroke-width: 2; }
 #q3d .d-tgt.is-hover { fill: color-mix(in srgb, var(--pp-default) 58%, transparent); stroke: var(--global-text-color); }
-#q3d .d-ray { stroke: var(--pp-mode); stroke-width: 2; stroke-dasharray: 6 5; opacity: 0.6; }
+#q3d .d-ray { stroke: var(--pp-mode); stroke-width: 2.5; stroke-linecap: round; opacity: 0.75; filter: drop-shadow(0 0 3px var(--pp-mode)); }
 #q3d .d-pl { fill: none; stroke: var(--pp-mode); stroke-width: 1.6; opacity: 0.55; }
 #q3d .d-pd, #q3d .d-cur, #q3d .d-k-ray { fill: var(--pp-mode); }
 #q3d .d-gl { fill: none; stroke: var(--global-theme-color); stroke-width: 1.6; stroke-dasharray: 3 3; opacity: 0.7; }
@@ -31,6 +32,7 @@
 <svg class="pp-demo-stage" viewBox="0 6 400 232" role="img" aria-label="Front view of a spherical target. A pointer aims at it, then during the click, from press to release, its hit point leaves one dot per sensor sample. For techniques that do not point with gaze, the gaze hit points are shown too, and a green ring marks the sample where pointer and gaze were closest, the alignment-adjusted endpoint.">
 <line class="d-ray" id="q3d-ray" x1="215" y1="250" x2="120" y2="100"/>
 <circle class="d-tgt" id="q3d-tgt" cx="120" cy="100" r="64"/>
+<circle id="q3d-sh" cx="120" cy="100" r="64"/>
 <g id="q3d-al"></g>
 <polyline class="d-gl" id="q3d-gl"/>
 <g id="q3d-gd"></g>
@@ -60,7 +62,7 @@
 </div>
 <p class="pp-demo-note">Throughput is each technique's measured mean. The 0.17 s click and its 12 sensor samples are the study averages (about 10 for Handray, tracked at 60 Hz instead of 72 Hz), shown 20 times slower. The traces are illustrative: their lengths follow the paper's ranking of pointer movement during the click (Handray least, Controller and Ring most), and the near miss is one example, not a typical trial.</p>
 <script>
-(function () {
+(window.PPDQ = window.PPDQ || []).push(function (PP, d3) {
   var NS = "http://www.w3.org/2000/svg";
   var root = document.getElementById("q3d");
   if (!root) return;
@@ -161,42 +163,15 @@
     $("std").textContent = done ? std : ""; $("std").setAttribute("class", "d-r is-" + std.toLowerCase());
     $("adj").textContent = done ? adj : ""; $("adj").setAttribute("class", "d-r" + (adj === "Hit" ? " is-hit" : (adj === "Miss" ? " is-miss" : " d-m")));
   }
-  var playing = true, visible = true, t0 = null, tPaused = 0, raf = null;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var playBtn = $("play"), nearBtn = $("near");
-  function frame(now) {
-    if (t0 === null) t0 = now - tPaused;
-    render((now - t0) % total);
-    raf = requestAnimationFrame(frame);
-  }
-  function start() { if (raf === null && playing && visible) { t0 = null; raf = requestAnimationFrame(frame); } }
-  function stop() {
-    if (raf === null) return;
-    cancelAnimationFrame(raf); raf = null;
-    if (t0 !== null) tPaused = (performance.now() - t0) % total;
-  }
-  function still() { tPaused = APP + CLK + 600; render(tPaused); }
-  function reset() { build(); stop(); tPaused = 0; if (playing) start(); else still(); }
-  Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (b) {
-    b.addEventListener("click", function () {
-      tech = b.getAttribute("data-t");
-      Array.prototype.forEach.call(root.querySelectorAll(".pp-demo-tabs button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      reset();
-    });
-  });
+  // Light the target as the sphere it is.
+  d3.select($("sh")).attr("fill", PP.defs(d3.select(root).select("svg")).url("shade")).style("pointer-events", "none");
+  var nearBtn = $("near");
+  var L = PP.loop(root, { btn: $("play"), total: function () { return total; }, render: render, still: function () { return APP + CLK + 600; } });
+  PP.tabs(root, function (name) { tech = name; build(); L.restart(); });
   nearBtn.addEventListener("click", function () {
     near = !near; nearBtn.setAttribute("aria-pressed", near ? "true" : "false");
     nearBtn.textContent = near ? "Show a typical click" : "Show a near miss";
-    reset();
+    build(); L.restart();
   });
-  playBtn.addEventListener("click", function () {
-    playing = !playing; playBtn.textContent = playing ? "Pause" : "Play";
-    if (playing) start(); else stop();
-  });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(root);
-  }
-  build();
-  if (reduce) { playing = false; playBtn.textContent = "Play"; still(); } else { start(); }
-})();
+});
 </script>
